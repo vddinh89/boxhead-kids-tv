@@ -1,0 +1,624 @@
+{
+  "seriesTitle": "Chú Đầu Hộp & Bé Cún Vàng — Phiêu Lưu Tự Lập",
+  "shortSeries": "PHIÊU LƯU TỰ LẬP",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+2%",
+  "pitch": "+4Hz",
+  "episodes": [
+    {
+      "episode": 1,
+      "slug": "bi-mat-5-phut-nua",
+      "title": "Bí Mật \"5 Phút Nữa\"",
+      "habit": "gọn gàng",
+      "dilemma": "chơi game",
+      "room": "bedroom_play",
+      "bgm": "bgm-carefree.mp3",
+      "wallSign": "PHÒNG GỌN GÀNG",
+      "choiceA": { "label": "Tắt game, dọn phòng trước!", "icon": "✨" },
+      "choiceB": { "label": "Chơi thêm 5 phút nữa!", "icon": "🎮" },
+      "branchBLabel": "NẾU CHỌN B: CHƠI THÊM 5 PHÚT",
+      "branchALabel": "NẾU CHỌN A: DỌN PHÒNG TRƯỚC",
+      "badgeTitle": "SIÊU SAO GỌN GÀNG",
+      "lines": {
+        "hook": {
+          "text": "Chiều rồi, đồ chơi bày khắp sàn nhưng máy game vẫn réo gọi Chú Đầu Hộp!",
+          "captions": ["Chiều rồi, đồ chơi bày khắp sàn,", "mà máy game vẫn réo gọi Đầu Hộp!"]
+        },
+        "dilemma": {
+          "text": "Bé Cún Vàng khẽ hích chân nhắc dọn phòng trước khi trời tối.",
+          "captions": ["Bé Cún Vàng khẽ hích chân nhắc", "dọn phòng trước khi trời tối."]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Ối! Càng chơi thêm càng lộn xộn, giẫm trúng khối gỗ nảy tưng tưng! Bé Cún cũng bị vùi luôn rồi!",
+          "captions": ["Ối! Càng chơi càng lộn xộn,", "giẫm khối gỗ nảy tưng tưng!", "Bé Cún cũng bị vùi luôn rồi!"]
+        },
+        "branch_a": {
+          "text": "Hay quá! Hai bạn cất vội đồ chơi vào rương, phòng thoáng sạch lấp lánh, nhận ngay Ngôi Sao Tự Lập!",
+          "captions": ["Hay quá! Hai bạn cất đồ vào rương,", "phòng sạch thoáng sáng lấp lánh,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Chơi vui nhưng cất đúng chỗ! Hẹn gặp bé ở tập tiếp theo nhé!",
+          "captions": ["Chơi vui nhưng cất đúng chỗ!", "Hẹn gặp bé ở tập tiếp theo nhé!"]
+        }
+      }
+    },
+    {
+      "episode": 2,
+      "slug": "chiec-tivi-bi-thuat",
+      "title": "Chiếc Tivi Bí Thuật",
+      "habit": "chăm chỉ",
+      "dilemma": "xem tivi",
+      "room": "living_tv",
+      "bgm": "bgm-easy-lemon.mp3",
+      "wallSign": "PHÒNG KHÁCH VUI",
+      "choiceA": { "label": "Tắt tivi, gấp chăn giúp nhà!", "icon": "🌟" },
+      "choiceB": { "label": "Xem nốt một tập nữa thôi!", "icon": "📺" },
+      "branchBLabel": "NẾU CHỌN B: XEM THÊM MỘT TẬP",
+      "branchALabel": "NẾU CHỌN A: LÀM VIỆC NHÀ TRƯỚC",
+      "badgeTitle": "DŨNG SĨ CHĂM CHỈ",
+      "lines": {
+        "hook": {
+          "text": "Hoạt hình trên tivi hay quá chừng, mà gối và sách vẫn rơi đầy sofa!",
+          "captions": ["Hoạt hình trên tivi hay quá chừng,", "mà gối sách rơi đầy sofa!"]
+        },
+        "dilemma": {
+          "text": "Bé Cún Vàng mang chiếc gối nhỏ lại gần, mắt long lanh chờ bạn nhỏ.",
+          "captions": ["Bé Cún mang gối nhỏ lại gần,", "mắt long lanh chờ bạn nhỏ."]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Ôi chao! Xem mãi quên giờ, vấp cả chồng gối ngã bật ngửa, còn hết giờ chơi ngoài sân mất tiêu!",
+          "captions": ["Ôi! Xem mãi quên cả giờ,", "vấp chồng gối ngã bật ngửa,", "hết mất giờ chơi ngoài sân!"]
+        },
+        "branch_a": {
+          "text": "Tuyệt vời! Tắt tivi đúng lúc, xếp gối gọn gàng, phòng khách sáng bừng niềm vui và có Ngôi Sao Tự Lập!",
+          "captions": ["Tuyệt vời! Tắt tivi đúng lúc,", "xếp gối gọn, phòng khách sáng bừng,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Làm xong việc nhà rồi xem tivi càng thích! Hẹn gặp bé tập sau!",
+          "captions": ["Làm xong rồi xem càng thích!", "Hẹn gặp bé ở tập tiếp theo!"]
+        }
+      }
+    },
+    {
+      "episode": 3,
+      "slug": "trang-vo-bi-lang-quen",
+      "title": "Trang Vở Bị Lãng Quên",
+      "habit": "ham học hỏi",
+      "dilemma": "lười học",
+      "room": "study_desk",
+      "bgm": "bgm-carefree.mp3",
+      "wallSign": "GÓC VUI HỌC",
+      "choiceA": { "label": "Mở sách khám phá trước nhé!", "icon": "📚" },
+      "choiceB": { "label": "Để mai học, chơi máy đã!", "icon": "😴" },
+      "branchBLabel": "NẾU CHỌN B: ĐỂ MAI HÃY HỌC",
+      "branchALabel": "NẾU CHỌN A: MỞ SÁCH KHÁM PHÁ",
+      "badgeTitle": "NHÀ THÁM HIỂM TÍ HON",
+      "lines": {
+        "hook": {
+          "text": "Trên bàn có quyển sách đầy điều kỳ diệu, nhưng chiếc máy cầm tay cứ nhấp nháy!",
+          "captions": ["Quyển sách đầy điều kỳ diệu,", "nhưng chiếc máy cứ nhấp nháy!"]
+        },
+        "dilemma": {
+          "text": "Chú Đầu Hộp gãi đầu: mở sách khám phá hay lười học thêm chút nữa đây?",
+          "captions": ["Đầu Hộp gãi đầu phân vân:", "mở sách hay lười học đây?"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Trời ơi! Để mai dồn lại thành núi bài tập cao ngất, bút chì lăn lốc cốc khắp cả sàn luôn!",
+          "captions": ["Trời ơi! Núi bài tập cao ngất,", "bút chì lăn lốc cốc khắp sàn!"]
+        },
+        "branch_a": {
+          "text": "Woa! Mỗi trang sách mở ra một bí mật vui, xếp gọn bàn học và bừng sáng Ngôi Sao Tự Lập!",
+          "captions": ["Woa! Sách mở ra bí mật vui,", "bàn học gọn gàng tinh tươm,", "bừng sáng Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Học mỗi ngày một chút sẽ thật giỏi! Hẹn gặp bé tập tiếp theo!",
+          "captions": ["Học mỗi ngày một chút thật vui!", "Hẹn gặp bé ở tập sau nhé!"]
+        }
+      }
+    },
+    {
+      "episode": 4,
+      "slug": "doi-ban-tay-xa-phong",
+      "title": "Đôi Bàn Tay Xà Phòng",
+      "habit": "sạch sẽ",
+      "dilemma": "ngại việc nhà",
+      "room": "kitchen_garden",
+      "bgm": "bgm-easy-lemon.mp3",
+      "wallSign": "BẾP NHỎ VUI VẺ",
+      "choiceA": { "label": "Rửa tay, dọn sạch ngay nào!", "icon": "🫧" },
+      "choiceB": { "label": "Tay bẩn tí có sao đâu!", "icon": "🙈" },
+      "branchBLabel": "NẾU CHỌN B: BỎ QUA RỬA TAY",
+      "branchALabel": "NẾU CHỌN A: SẠCH SẼ THƠM THO",
+      "badgeTitle": "HIỆP SĨ SẠCH SẼ",
+      "lines": {
+        "hook": {
+          "text": "Vừa chơi cát xong, hai tay lấm lem mà đĩa bánh thơm đã chờ trên bàn!",
+          "captions": ["Vừa chơi xong, tay còn lấm lem,", "mà bánh thơm đã chờ trên bàn!"]
+        },
+        "dilemma": {
+          "text": "Bé Cún Vàng vẫy đuôi cạnh bồn rửa đầy bong bóng xà phòng lấp lánh.",
+          "captions": ["Bé Cún vẫy đuôi cạnh bồn rửa", "đầy bong bóng xà phòng xinh!"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Ái chà! Vết bẩn dính khắp bàn, cốc và cả mũi Bé Cún, giờ phải lau dọn gấp đôi luôn!",
+          "captions": ["Ái chà! Vết bẩn dính khắp nơi,", "giờ phải lau dọn gấp đôi luôn!"]
+        },
+        "branch_a": {
+          "text": "Bong bóng bay rộn ràng! Tay sạch thơm tho, góc bếp gọn gàng và nhận ngay Ngôi Sao Tự Lập!",
+          "captions": ["Bong bóng bay thật rộn ràng!", "Tay sạch thơm, bếp gọn gàng,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Sạch sẽ giúp bé luôn khỏe mạnh! Hẹn gặp bé ở tập tiếp theo!",
+          "captions": ["Sạch sẽ giúp bé luôn khỏe!", "Hẹn gặp bé ở tập sau nhé!"]
+        }
+      }
+    },
+    {
+      "episode": 5,
+      "slug": "chiec-giuong-ngu-nuong",
+      "title": "Chiếc Giường Ngủ Nướng",
+      "habit": "gọn gàng",
+      "dilemma": "lười việc nhà",
+      "room": "bedroom_play",
+      "bgm": "bgm-carefree.mp3",
+      "wallSign": "BUỔI SÁNG VUI",
+      "choiceA": { "label": "Gấp chăn gọn ngay khi dậy!", "icon": "🛏️" },
+      "choiceB": { "label": "Để chăn tung tóe đi chơi!", "icon": "🏃" },
+      "branchBLabel": "NẾU CHỌN B: ĐỂ TUNG TÓE",
+      "branchALabel": "NẾU CHỌN A: GẤP CHĂN GỌN GÀNG",
+      "badgeTitle": "CHỦ NHÂN GỌN GÀNG",
+      "lines": {
+        "hook": {
+          "text": "Nắng mai gõ cửa rồi, chiếc chăn nhỏ vẫn cuộn tròn như chú sâu lười!",
+          "captions": ["Nắng mai gõ cửa phòng rồi,", "chăn vẫn cuộn như chú sâu lười!"]
+        },
+        "dilemma": {
+          "text": "Chú Đầu Hộp nên gấp chăn trước hay chạy đi chơi luôn đây nhỉ?",
+          "captions": ["Gấp chăn ngay khi thức dậy,", "hay chạy đi chơi luôn đây nhỉ?"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Bộp! Chạy vội vướng chăn ngã nhào xuống thảm, đồ chơi bay tứ tung hài ơi là hài!",
+          "captions": ["Bộp! Vướng chăn ngã nhào xuống thảm,", "đồ chơi bay tung tóe luôn!"]
+        },
+        "branch_a": {
+          "text": "Chỉ một phút thôi, giường êm ngay ngắn, cả căn phòng tươi tắn đón Ngôi Sao Tự Lập!",
+          "captions": ["Chỉ một phút, giường êm ngay ngắn,", "phòng tươi tắn đón Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Buổi sáng gọn gàng, cả ngày vui vẻ! Hẹn gặp bé tập sau nhé!",
+          "captions": ["Sáng gọn gàng, cả ngày vui!", "Hẹn gặp bé tập sau nhé!"]
+        }
+      }
+    },
+    {
+      "episode": 6,
+      "slug": "chiec-dieu-khien-tron-tim",
+      "title": "Chiếc Điều Khiển Trốn Tìm",
+      "habit": "gọn gàng",
+      "dilemma": "xem tivi",
+      "room": "living_tv",
+      "bgm": "bgm-easy-lemon.mp3",
+      "wallSign": "GÓC SUM VẦY",
+      "choiceA": { "label": "Cất điều khiển đúng khay gỗ!", "icon": "🧺" },
+      "choiceB": { "label": "Vứt bừa lên ghế ngồi xem!", "icon": "🛋️" },
+      "branchBLabel": "NẾU CHỌN B: VỨT BỪA LÊN GHẾ",
+      "branchALabel": "NẾU CHỌN A: CẤT ĐÚNG CHỖ",
+      "badgeTitle": "THÁM TỬ NGĂN NẮP",
+      "lines": {
+        "hook": {
+          "text": "Đến giờ tắt tivi đi dạo rồi, mà điều khiển cứ nằm lăn lóc trên sàn!",
+          "captions": ["Đến giờ tắt tivi rồi,", "mà điều khiển lăn lóc trên sàn!"]
+        },
+        "dilemma": {
+          "text": "Bé Cún Vàng chạy lại chiếc khay gỗ như muốn rủ bạn cất gọn.",
+          "captions": ["Bé Cún đứng cạnh chiếc khay gỗ,", "rủ Đầu Hộp cất gọn đồ."]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Ối! Đồ đạc lẫn vào nhau khiến cả hai tìm mãi không ra, nảy tưng tưng như trò trốn tìm!",
+          "captions": ["Ối! Đồ đạc lẫn hết vào nhau,", "tìm mãi không ra đâu mất tiêu!"]
+        },
+        "branch_a": {
+          "text": "Xong ngay! Mọi món đồ về đúng nhà của nó, sáng bừng Ngôi Sao Tự Lập rực rỡ!",
+          "captions": ["Mọi món đồ về đúng chỗ,", "sáng bừng Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Đồ vật cũng thích về đúng nhà đấy! Hẹn gặp bé tập tiếp!",
+          "captions": ["Đồ vật cũng thích về đúng nhà!", "Hẹn gặp bé ở tập tiếp!"]
+        }
+      }
+    },
+    {
+      "episode": 7,
+      "slug": "cuoc-dua-voi-cay-but-chi",
+      "title": "Cuộc Đua Với Cây Bút Chì",
+      "habit": "ham học hỏi",
+      "dilemma": "chơi game",
+      "room": "study_desk",
+      "bgm": "bgm-carefree.mp3",
+      "wallSign": "BÀN HỌC XINH",
+      "choiceA": { "label": "Hoàn thành bài vẽ rồi chơi!", "icon": "✏️" },
+      "choiceB": { "label": "Bỏ dở để bấm game tiếp!", "icon": "🎮" },
+      "branchBLabel": "NẾU CHỌN B: BỎ DỞ ĐỂ CHƠI GAME",
+      "branchALabel": "NẾU CHỌN A: LÀM XONG RỒI CHƠI",
+      "badgeTitle": "NGÔI SAO KIÊN TRÌ",
+      "lines": {
+        "hook": {
+          "text": "Bức tranh đang tô dở rất đẹp, thì tiếng chuông game lại kêu tí tách!",
+          "captions": ["Bức tranh đang tô dở rất đẹp,", "thì máy game lại kêu tí tách!"]
+        },
+        "dilemma": {
+          "text": "Bé Cún Vàng nghiêng đầu cổ vũ Đầu Hộp kiên trì hoàn thành.",
+          "captions": ["Bé Cún nghiêng đầu cổ vũ,", "bạn nhỏ có kiên trì không?"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Chà! Chạy qua chạy lại làm đổ cả hộp bút màu, bức tranh bị lem một vệt to đùng!",
+          "captions": ["Chà! Đổ mất cả hộp bút màu,", "bức tranh lem một vệt to đùng!"]
+        },
+        "branch_a": {
+          "text": "Woa! Hoàn thành tranh xong vừa đẹp vừa tự hào, nhận ngay Ngôi Sao Tự Lập vàng óng!",
+          "captions": ["Tranh xong vừa đẹp vừa tự hào,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Làm việc gì cũng xong đến nơi đến chốn nhé bé!",
+          "captions": ["Làm xong đến nơi đến chốn nhé!", "Hẹn gặp bé ở tập sau!"]
+        }
+      }
+    },
+    {
+      "episode": 8,
+      "slug": "chau-cay-khat-nuoc",
+      "title": "Chậu Cây Khát Nước",
+      "habit": "chăm chỉ",
+      "dilemma": "ngại việc nhà",
+      "room": "kitchen_garden",
+      "bgm": "bgm-easy-lemon.mp3",
+      "wallSign": "VƯỜN NHỎ XANH",
+      "choiceA": { "label": "Tưới nước chăm cây xanh ngay!", "icon": "🌱" },
+      "choiceB": { "label": "Ngại quá, để sau cũng được!", "icon": "💤" },
+      "branchBLabel": "NẾU CHỌN B: QUÊN TƯỚI CÂY",
+      "branchALabel": "NẾU CHỌN A: CHĂM CÂY XANH TỐT",
+      "badgeTitle": "BÀN TAY XANH",
+      "lines": {
+        "hook": {
+          "text": "Chậu hoa nhỏ bên cửa sổ đang rủ lá vì khát nước quá chừng!",
+          "captions": ["Chậu hoa nhỏ bên cửa sổ", "đang rủ lá vì khát nước!"]
+        },
+        "dilemma": {
+          "text": "Chú Đầu Hộp cầm bình tưới, Bé Cún Vàng chạy vòng quanh háo hức.",
+          "captions": ["Đầu Hộp cầm bình tưới nhỏ,", "Bé Cún vẫy đuôi chờ đón."]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Úi! Mải chơi quên bẵng, gió thổi làm lá khô bay lả tả khắp sân luôn rồi!",
+          "captions": ["Úi! Mải chơi quên tưới cây,", "lá rơi lả tả khắp cả sân!"]
+        },
+        "branch_a": {
+          "text": "Kìa! Vừa tưới xong, hoa cúc nở vàng rực rỡ, trao tặng Ngôi Sao Tự Lập lung linh!",
+          "captions": ["Hoa nở vàng rực rỡ ngay!", "Trao tặng Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Chăm chỉ mỗi ngày, niềm vui nở hoa! Hẹn bé tập tiếp!",
+          "captions": ["Chăm chỉ giúp niềm vui nở hoa!", "Hẹn gặp bé tập sau nhé!"]
+        }
+      }
+    },
+    {
+      "episode": 9,
+      "slug": "chiec-ba-lo-nang-trich",
+      "title": "Chiếc Ba Lô Nặng Trịch",
+      "habit": "gọn gàng",
+      "dilemma": "chơi game",
+      "room": "bedroom_play",
+      "bgm": "bgm-carefree.mp3",
+      "wallSign": "GÓC SẴN SÀNG",
+      "choiceA": { "label": "Soạn cặp sẵn từ tối nay!", "icon": "🎒" },
+      "choiceB": { "label": "Sáng mai dậy vội soạn sau!", "icon": "🎮" },
+      "branchBLabel": "NẾU CHỌN B: ĐỂ SÁNG MAI SOẠN",
+      "branchALabel": "NẾU CHỌN A: SOẠN CẶP TỪ TỐI",
+      "badgeTitle": "BÉ CHỦ ĐỘNG",
+      "lines": {
+        "hook": {
+          "text": "Tối rồi mà sách vở, hộp bút và đồ chơi vẫn chưa phân loại xong!",
+          "captions": ["Tối rồi mà sách vở hộp bút", "vẫn nằm rải rác trên sàn!"]
+        },
+        "dilemma": {
+          "text": "Soạn cặp gọn gàng từ tối hay chơi game rồi mai tính?",
+          "captions": ["Soạn cặp ngay từ tối nay,", "hay để sáng mai cuống cuồng?"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Ái chà! Quên vở, sót bút, sáng chạy loạn làm đồ chơi văng tưng bừng như pháo hoa!",
+          "captions": ["Ái chà! Quên vở lại sót bút,", "sáng chạy loạn khắp cả phòng!"]
+        },
+        "branch_a": {
+          "text": "Thật thảnh thơi! Sách vở ngay ngắn trong cặp, ngủ ngon mơ đẹp cùng Ngôi Sao Tự Lập!",
+          "captions": ["Sách vở ngay ngắn trong cặp,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Chủ động chuẩn bị giúp ngày mới thật vui! Hẹn bé tập sau!",
+          "captions": ["Chủ động giúp ngày mới thật vui!", "Hẹn gặp bé tập sau nhé!"]
+        }
+      }
+    },
+    {
+      "episode": 10,
+      "slug": "su-tich-tieng-tv-qua-to",
+      "title": "Quái Vật Màn Hình Sáng",
+      "habit": "sạch sẽ",
+      "dilemma": "xem tivi",
+      "room": "living_tv",
+      "bgm": "bgm-easy-lemon.mp3",
+      "wallSign": "GIỜ THƯ GIÃN",
+      "choiceA": { "label": "Tắt màn hình, dọn góc ngồi!", "icon": "🧹" },
+      "choiceB": { "label": "Ngồi sát tivi xem mãi thôi!", "icon": "📺" },
+      "branchBLabel": "NẾU CHỌN B: XEM SÁT QUÁ LÂU",
+      "branchALabel": "NẾU CHỌN A: NGHỈ MẮT, DỌN SẠCH",
+      "badgeTitle": "BÉ TINH MẮT",
+      "lines": {
+        "hook": {
+          "text": "Mắt mỏi rồi, vỏ bánh rơi trên thảm nhưng tivi vẫn nhấp nháy vui nhộn!",
+          "captions": ["Mắt mỏi, vỏ bánh rơi trên thảm,", "nhưng tivi vẫn sáng nhấp nháy!"]
+        },
+        "dilemma": {
+          "text": "Bé Cún Vàng kéo nhẹ áo nhắc Đầu Hộp giữ mắt sáng và phòng sạch.",
+          "captions": ["Bé Cún nhắc bạn nhỏ nghỉ mắt", "và dọn sạch góc ngồi xem."]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Ui da! Hoa mắt vấp phải gối, đổ cả khay vụn bánh hài không nhặt được miệng!",
+          "captions": ["Ui da! Hoa mắt vấp phải gối,", "vụn bánh đổ khắp cả thảm!"]
+        },
+        "branch_a": {
+          "text": "Thật dễ chịu! Tắt tivi nghỉ mắt, thảm sạch tinh tươm và đón Ngôi Sao Tự Lập!",
+          "captions": ["Nghỉ mắt thật dễ chịu quá!", "Thảm sạch tinh, sáng Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Đôi mắt sáng là kho báu của bé! Hẹn gặp bé tập sau!",
+          "captions": ["Đôi mắt sáng là kho báu quý!", "Hẹn gặp bé tập tiếp theo!"]
+        }
+      }
+    },
+    {
+      "episode": 11,
+      "slug": "cau-hoi-vi-sao-ky-dieu",
+      "title": "Câu Hỏi \"Vì Sao\" Kỳ Diệu",
+      "habit": "ham học hỏi",
+      "dilemma": "lười học",
+      "room": "study_desk",
+      "bgm": "bgm-carefree.mp3",
+      "wallSign": "GÓC TÒ MÒ",
+      "choiceA": { "label": "Tự tìm đáp án trong sách!", "icon": "🔍" },
+      "choiceB": { "label": "Khó quá, bỏ qua cho nhanh!", "icon": "🙄" },
+      "branchBLabel": "NẾU CHỌN B: BỎ QUA CÂU HỎI",
+      "branchALabel": "NẾU CHỌN A: TÒ MÒ KHÁM PHÁ",
+      "badgeTitle": "BÉ THÔNG THÁI",
+      "lines": {
+        "hook": {
+          "text": "Tại sao mây lại trôi nhỉ? Một câu hỏi thú vị đang chờ trong trang sách!",
+          "captions": ["Tại sao mây lại trôi nhỉ?", "Câu hỏi đang chờ trong trang sách!"]
+        },
+        "dilemma": {
+          "text": "Tự mở sách tìm hiểu hay lắc đầu bỏ qua cho đỡ mệt?",
+          "captions": ["Tự mở sách tìm câu trả lời,", "hay bỏ qua cho nhanh đây nhỉ?"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Hơ! Bỏ qua rồi vẫn tò mò, loay hoay làm rơi cả chồng sách tung tóe buồn cười quá!",
+          "captions": ["Bỏ qua mà lòng vẫn tò mò,", "đánh rơi cả chồng sách luôn!"]
+        },
+        "branch_a": {
+          "text": "A ha! Tìm ra đáp án siêu hay, đầu sáng như sao băng cùng Ngôi Sao Tự Lập!",
+          "captions": ["A ha! Đáp án hay tuyệt vời!", "Nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Mỗi câu hỏi mở ra một thế giới mới! Hẹn gặp bé tập sau!",
+          "captions": ["Mỗi câu hỏi mở thế giới mới!", "Hẹn gặp bé ở tập sau!"]
+        }
+      }
+    },
+    {
+      "episode": 12,
+      "slug": "chiec-choi-nho-than-ky",
+      "title": "Chiếc Chổi Nhỏ Thần Kỳ",
+      "habit": "sạch sẽ",
+      "dilemma": "ngại việc nhà",
+      "room": "kitchen_garden",
+      "bgm": "bgm-easy-lemon.mp3",
+      "wallSign": "GÓC BẾP SÁNG",
+      "choiceA": { "label": "Quét sạch lá khô cùng cún!", "icon": "🧹" },
+      "choiceB": { "label": "Gió thổi mà, kệ đi thôi!", "icon": "💨" },
+      "branchBLabel": "NẾU CHỌN B: KỆ RÁC ĐÓ THÔI",
+      "branchALabel": "NẾU CHỌN A: QUÉT SẠCH CÙNG CÚN",
+      "badgeTitle": "ĐẠI SỨ SẠCH ĐẸP",
+      "lines": {
+        "hook": {
+          "text": "Gió chiều thổi lá rơi khắp hiên nhà, làm sao để góc sân đẹp lại đây?",
+          "captions": ["Gió chiều thổi lá rơi khắp hiên,", "làm sao cho sân đẹp lại đây?"]
+        },
+        "dilemma": {
+          "text": "Bé Cún Vàng chạy đi lấy chiếc chổi nhỏ mời Đầu Hộp cùng làm.",
+          "captions": ["Bé Cún mời bạn cùng quét lá,", "bạn nhỏ chọn cách nào nhỉ?"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Gió vù vù gom cả đống lá bay ngược vào mặt, Bé Cún hắt xì nhảy tưng tưng!",
+          "captions": ["Gió thổi lá bay ngược vào mặt,", "Bé Cún hắt xì nhảy tưng tưng!"]
+        },
+        "branch_a": {
+          "text": "Sân sạch bóng mát rượi! Hai bạn đập tay ăn mừng dưới Ngôi Sao Tự Lập sáng ngời!",
+          "captions": ["Sân sạch bóng mát rượi luôn!", "Đón ngay Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Việc nhà vui hơn khi cùng làm! Hẹn gặp bé ở tập tiếp!",
+          "captions": ["Việc nhà vui khi cùng nhau làm!", "Hẹn gặp bé tập sau nhé!"]
+        }
+      }
+    },
+    {
+      "episode": 13,
+      "slug": "thap-khoi-go-cao-nhat",
+      "title": "Tháp Khối Gỗ Cao Nhất",
+      "habit": "chăm chỉ",
+      "dilemma": "chơi game",
+      "room": "bedroom_play",
+      "bgm": "bgm-carefree.mp3",
+      "wallSign": "XƯỞNG SÁNG TẠO",
+      "choiceA": { "label": "Xếp lại tháp thật khéo tay!", "icon": "🧱" },
+      "choiceB": { "label": "Bỏ cuộc sang bấm game thôi!", "icon": "🎮" },
+      "branchBLabel": "NẾU CHỌN B: VỘI BỎ CUỘC",
+      "branchALabel": "NẾU CHỌN A: KIÊN TRÌ XẾP LẠI",
+      "badgeTitle": "KIẾN TRÚC SƯ NHÍ",
+      "lines": {
+        "hook": {
+          "text": "Tòa tháp đồ chơi vừa nghiêng đổ, mảnh gỗ lăn tròn quanh đôi chân!",
+          "captions": ["Tòa tháp đồ chơi vừa nghiêng đổ,", "mảnh gỗ lăn tròn quanh chân!"]
+        },
+        "dilemma": {
+          "text": "Chú Đầu Hộp kiên trì xếp lại hay bỏ cuộc chạy sang chơi game?",
+          "captions": ["Kiên trì xếp lại từ đầu,", "hay bỏ cuộc sang chơi game?"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Ôi! Chơi vội mà giẫm trúng khối vuông đỏ, nảy lên trần rồi rơi đánh bịch!",
+          "captions": ["Ôi! Giẫm trúng khối vuông đỏ,", "nảy lên cao rồi rơi đánh bịch!"]
+        },
+        "branch_a": {
+          "text": "Xuất sắc! Tháp gỗ gọn đẹp hơn cả ban đầu, rạng rỡ Ngôi Sao Tự Lập!",
+          "captions": ["Tháp gỗ gọn đẹp hơn ban đầu,", "rạng rỡ Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Ngã thì xếp lại, bé làm được mà! Hẹn gặp bé tập sau!",
+          "captions": ["Ngã thì xếp lại, bé làm được!", "Hẹn gặp bé tập sau nhé!"]
+        }
+      }
+    },
+    {
+      "episode": 14,
+      "slug": "doc-sach-cung-be-cun",
+      "title": "Đọc Sách Cùng Bé Cún",
+      "habit": "ham học hỏi",
+      "dilemma": "xem tivi",
+      "room": "living_tv",
+      "bgm": "bgm-easy-lemon.mp3",
+      "wallSign": "GÓC SÁCH HAY",
+      "choiceA": { "label": "Tắt tivi, đọc một câu chuyện!", "icon": "📖" },
+      "choiceB": { "label": "Cứ để tivi chạy suốt tối!", "icon": "📺" },
+      "branchBLabel": "NẾU CHỌN B: XEM TIVI SUỐT TỐI",
+      "branchALabel": "NẾU CHỌN A: ĐỌC MỘT TRANG SÁCH",
+      "badgeTitle": "BẠN CỦA SÁCH HAY",
+      "lines": {
+        "hook": {
+          "text": "Ngoài trời mát dịu, quyển truyện tranh mới đang đợi trên ghế sofa!",
+          "captions": ["Quyển truyện tranh mới rất hay", "đang đợi trên ghế sofa!"]
+        },
+        "dilemma": {
+          "text": "Bé Cún Vàng nằm ngay bên cạnh, muốn nghe một câu chuyện trước khi ngủ.",
+          "captions": ["Bé Cún nằm ngay bên cạnh,", "chờ nghe một câu chuyện vui."]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Ồn ào quá! Cả hai ngáp ngắn ngáp dài, chẳng nghe rõ truyện mà đồ vẫn ngổn ngang!",
+          "captions": ["Ồn ào quá, ngáp ngắn ngáp dài,", "chẳng đọc được trang sách nào!"]
+        },
+        "branch_a": {
+          "text": "Êm ái làm sao! Từng trang sách mở ra đầy mơ mộng cùng Ngôi Sao Tự Lập!",
+          "captions": ["Từng trang sách đầy mơ mộng,", "lấp lánh Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Mỗi tối một câu chuyện nhỏ, trí tưởng tượng bay cao!",
+          "captions": ["Mỗi tối đọc một chuyện nhỏ,", "trí tưởng tượng bay thật cao!"]
+        }
+      }
+    },
+    {
+      "episode": 15,
+      "slug": "ban-nho-tu-lap-xuat-sac",
+      "title": "Ngày Hội Tự Lập Rực Rỡ",
+      "habit": "chăm chỉ",
+      "dilemma": "ngại việc nhà",
+      "room": "kitchen_garden",
+      "bgm": "bgm-carefree.mp3",
+      "wallSign": "NHÀ MÌNH VUI",
+      "choiceA": { "label": "Tự làm hết việc nhỏ của mình!", "icon": "⭐" },
+      "choiceB": { "label": "Chờ người lớn làm giúp hết!", "icon": "🛋️" },
+      "branchBLabel": "NẾU CHỌN B: CHỜ NGƯỜI LỚN GIÚP",
+      "branchALabel": "NẾU CHỌN A: TỰ GIÁC, TỰ LẬP",
+      "badgeTitle": "QUÁN QUÂN TỰ LẬP",
+      "lines": {
+        "hook": {
+          "text": "Hôm nay có nhiều việc nhỏ thú vị, Đầu Hộp có tự làm được không nào?",
+          "captions": ["Hôm nay có nhiều việc nhỏ vui,", "Đầu Hộp có tự làm được không?"]
+        },
+        "dilemma": {
+          "text": "Tự giác làm phần việc của mình hay ngồi chờ người lớn làm hộ?",
+          "captions": ["Tự giác làm việc của mình,", "hay ngồi chờ ai đó làm hộ?"]
+        },
+        "choice_prompt": {
+          "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
+          "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
+        },
+        "branch_b": {
+          "text": "Chờ mãi chẳng xong, mọi thứ dồn đống làm hai bạn nhảy lò cò tránh đồ hài quá!",
+          "captions": ["Chờ mãi chẳng xong việc gì,", "hai bạn nhảy lò cò tránh đồ!"]
+        },
+        "branch_a": {
+          "text": "Hoan hô! Tự tay làm xong thấy mình lớn thật nhiều, rực sáng Ngôi Sao Tự Lập!",
+          "captions": ["Hoan hô! Mình lớn thêm rồi!", "Rực sáng Ngôi Sao Tự Lập!"]
+        },
+        "takeaway": {
+          "text": "Bé tự lập là bé thật ngầu! Hẹn gặp bé ở hành trình mới!",
+          "captions": ["Bé tự lập là bé thật ngầu!", "Hẹn gặp bé chặng tiếp theo!"]
+        }
+      }
+    }
+  ]
+}

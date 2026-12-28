@@ -1,0 +1,22 @@
+{
+  "name": "video-man",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vddinh89/video-man.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/vddinh89/video-man/issues"
+  },
+  "homepage": "https://github.com/vddinh89/video-man#readme",
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

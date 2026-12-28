@@ -1,0 +1,15 @@
+node_modules/
+output/
+assets/audio/
+*.mp4
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.ogg
+*.jpg
+*.jpeg
+*.png
+__pycache__/
+*.pyc
+.DS_Store

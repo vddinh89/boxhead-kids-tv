@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chú Đầu Hộp &amp; Bé Cún Vàng — Phiêu Lưu Tự Lập</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #dff3ff;
+      font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+    }
+    canvas#webgl {
+      display: block;
+      width: 1280px;
+      height: 720px;
+    }
+    #ep-badge {
+      position: absolute;
+      top: 22px;
+      left: 26px;
+      padding: 10px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 252, 238, 0.94), rgba(255, 236, 184, 0.92));
+      border: 3px solid #FF9F1C;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      opacity: 0;
+    }
+    #ep-badge .kicker {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: #D9480F;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    #ep-badge .title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #262338;
+    }
+
+    #branch-banner {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 30px;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #FFFDF7;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      border: 3px solid rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #branch-banner.mode-b {
+      background: linear-gradient(135deg, #FF6B35, #7B2CBF);
+    }
+    #branch-banner.mode-a {
+      background: linear-gradient(135deg, #10B981, #F59E0B);
+    }
+
+    #choice-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 30px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .choice-header {
+      padding: 10px 30px;
+      border-radius: 999px;
+      background: rgba(30, 27, 56, 0.86);
+      border: 3px solid #FFD166;
+      color: #FFF6CC;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30);
+    }
+    .choice-row {
+      width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-top: 30px;
+    }
+    .choice-card {
+      width: 440px;
+      padding: 20px 24px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.30);
+      transform-origin: center;
+    }
+    .choice-card.card-a {
+      background: linear-gradient(135deg, #12B886, #0CA678);
+      border: 5px solid #FFE066;
+      color: #FFFFFF;
+    }
+    .choice-card.card-b {
+      background: linear-gradient(135deg, #FF7B3B, #845EF7);
+      border: 5px solid #FFD8A8;
+      color: #FFFFFF;
+    }
+    .choice-letter {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #FFF9DB;
+      color: #1F2430;
+      font-size: 38px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+    .choice-card.card-a .choice-letter { color: #087F5B; }
+    .choice-card.card-b .choice-letter { color: #D9480F; }
+    .choice-body .choice-tag {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      opacity: 0.92;
+      margin-bottom: 4px;
+    }
+    .choice-body .choice-text {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    #countdown-wrap {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(25, 22, 48, 0.90);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+    }
+    #countdown-ring {
+      position: absolute;
+      inset: 0;
+      width: 116px;
+      height: 116px;
+      transform: rotate(-90deg);
+    }
+    #countdown-num {
+      font-size: 52px;
+      font-weight: 900;
+      color: #FFE066;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    #star-badge {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      padding: 12px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFD43B, #FF922B);
+      border: 4px solid #FFF9DB;
+      color: #2B1D08;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      box-shadow: 0 10px 28px rgba(255, 168, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #takeaway-card {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 1080px;
+      padding: 12px 36px;
+      border-radius: 22px;
+      background: rgba(255, 250, 232, 0.96);
+      border: 4px solid #12B886;
+      color: #1B2A24;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #takeaway-card .t-main {
+      font-size: 26px;
+      font-weight: 900;
+      color: #087F5B;
+      white-space: nowrap;
+    }
+    #takeaway-card .t-sub {
+      font-size: 16px;
+      font-weight: 700;
+      color: #D9480F;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    #caption-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    #caption-bar {
+      max-width: 1120px;
+      padding: 9px 26px;
+      border-radius: 999px;
+      background: rgba(24, 22, 42, 0.84);
+      border: 2.5px solid #FFD166;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+      color: #FFFDF7;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+    }
+    #flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: #FFF9DB;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #fade-overlay {
+      position: absolute;
+      inset: 0;
+      background: #141226;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl" width="1280" height="720"></canvas>
+
+    <div id="ep-badge">
+      <div class="kicker" id="ep-kicker">TẬP 01 · PHIÊU LƯU TỰ LẬP</div>
+      <div class="title" id="ep-title">Bí Mật "5 Phút Nữa"</div>
+    </div>
+
+    <div id="branch-banner"></div>
+
+    <div id="choice-overlay">
+      <div class="choice-header">BÉ HÃY CHỌN NHANH! (A HAY B?)</div>
+      <div class="choice-row">
+        <div class="choice-card card-a" id="card-a">
+          <div class="choice-letter">A</div>
+          <div class="choice-body">
+            <div class="choice-tag">LỰA CHỌN TỰ LẬP</div>
+            <div class="choice-text" id="text-a">Tắt game, dọn phòng trước!</div>
+          </div>
+        </div>
+
+        <div id="countdown-wrap">
+          <svg id="countdown-ring" viewBox="0 0 116 116">
+            <circle cx="58" cy="58" r="50" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="10"/>
+            <circle id="countdown-arc" cx="58" cy="58" r="50" fill="none" stroke="#FFD43B" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="0"/>
+          </svg>
+          <div id="countdown-num">5</div>
+        </div>
+
+        <div class="choice-card card-b" id="card-b">
+          <div class="choice-letter">B</div>
+          <div class="choice-body">
+            <div class="choice-tag">THỬ XEM SAO?</div>
+            <div class="choice-text" id="text-b">Chơi thêm 5 phút nữa!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="star-badge">★ HUY HIỆU: SIÊU SAO GỌN GÀNG ★</div>
+
+    <div id="takeaway-card">
+      <div class="t-main" id="takeaway-main">Chú Đầu Hộp &amp; Bé Cún Vàng</div>
+      <div class="t-sub" id="takeaway-sub">Hẹn gặp bé ở tập tiếp theo nhé!</div>
+    </div>
+
+    <div id="caption-wrap">
+      <div id="caption-bar"></div>
+    </div>
+
+    <div id="flash-overlay"></div>
+    <div id="fade-overlay"></div>
+  </div>
+  <script type="module" src="/src/kids-episode/kids-director.js"></script>
+</body>
+</html>
