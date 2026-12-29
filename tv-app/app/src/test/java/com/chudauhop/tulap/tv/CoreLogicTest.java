@@ -119,7 +119,7 @@ public final class CoreLogicTest {
         assertTrue(!pm.isDailyLimitReached("2026-12-30"), "resets automatically next day");
 
         // Remote feed HTTPS enforcement & built-in default
-        assertEq(ProfileManager.DEFAULT_REMOTE_FEED_URL, pm.getRemoteFeedUrl(), "defaults to vddinh89/video-man main/docs");
+        assertEq(ProfileManager.DEFAULT_REMOTE_FEED_URL, pm.getRemoteFeedUrl(), "defaults to vddinh89/boxhead-kids-tv main/docs");
         assertTrue(!pm.setRemoteFeedUrl("http://not-https.example/catalog.json"), "rejects http feed URL");
         assertTrue(pm.setRemoteFeedUrl("https://ok.example/catalog.json"), "accepts https feed URL");
         assertEq("https://ok.example/catalog.json", pm.getRemoteFeedUrl(), "updated custom https feed URL");
@@ -135,10 +135,10 @@ public final class CoreLogicTest {
             assertEq(15, feedEps.size(), "docs/catalog.json must have 15 episodes");
             Episode f1 = feedEps.get(0);
             assertTrue(f1.isPlayable(), "docs/catalog.json Ep 1 must be playable");
-            assertTrue(f1.introSource.startsWith("https://raw.githubusercontent.com/vddinh89/video-man/main/docs/"),
-                    "docs Ep 1 intro URL must point to main/docs");
-            assertTrue(f1.thumbUrl.startsWith("https://raw.githubusercontent.com/vddinh89/video-man/main/docs/"),
-                    "docs Ep 1 thumbUrl must point to main/docs");
+            assertTrue(f1.introSource.startsWith("https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/"),
+                    "docs Ep 1 intro URL must point to boxhead-kids-tv main/docs");
+            assertTrue(f1.thumbUrl.startsWith("https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/"),
+                    "docs Ep 1 thumbUrl must point to boxhead-kids-tv main/docs");
             System.out.println("  [extra] Live main/docs/catalog.json validated OK (15 episodes, Ep 1 HTTPS playable)");
         }
 

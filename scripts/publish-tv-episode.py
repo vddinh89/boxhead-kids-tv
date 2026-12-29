@@ -216,7 +216,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--episode", type=int, default=None, help="Episode number to encode & publish")
     parser.add_argument("--apk", type=str, default=None, help="Path to signed APK to publish as latest")
-    parser.add_argument("--repo", default="vddinh89/video-man")
+    parser.add_argument("--repo", default="vddinh89/boxhead-kids-tv")
     parser.add_argument("--branch", default="main")
     parser.add_argument("--no-push", action="store_true")
     args = parser.parse_args()

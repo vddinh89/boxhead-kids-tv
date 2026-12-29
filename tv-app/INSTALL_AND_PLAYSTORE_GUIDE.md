@@ -7,14 +7,14 @@ Phiên bản mới nhất: **`ChuDauHop-TuLap-TV-v1.0.2.apk`** (`versionCode 3`,
 
 ## Các đường dẫn GitHub (1 nhánh `main` duy nhất)
 
-Repository: **`https://github.com/vddinh89/video-man`** (nhánh duy nhất: **`main`**)
+Repository: **`https://github.com/vddinh89/boxhead-kids-tv`** (nhánh duy nhất: **`main`**)
 - Thư mục dữ liệu TV & web tĩnh: **`docs/`**
 - Link **`catalog.json` mặc định (đã gắn cứng trong bản `v1.0.2`):**  
-  `https://raw.githubusercontent.com/vddinh89/video-man/main/docs/catalog.json`
+  `https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/catalog.json`
 - Link tải trực tiếp file APK mới nhất (cho app *Downloader* trên TV):  
-  `https://raw.githubusercontent.com/vddinh89/video-man/main/docs/apk/ChuDauHop-TuLap-TV-latest.apk`
+  `https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/apk/ChuDauHop-TuLap-TV-latest.apk`
 - Link Chính sách Quyền riêng tư (bật trong **Settings → Pages → Branch: `main`, Folder: `/docs` → Save**):  
-  `https://vddinh89.github.io/video-man/privacy-policy.html`
+  `https://vddinh89.github.io/boxhead-kids-tv/privacy-policy.html`
 
 ---
 
@@ -39,7 +39,7 @@ Repository: **`https://github.com/vddinh89/video-man`** (nhánh duy nhất: **`m
 
 ### Cách 3 — Tải trực tiếp trên TV (*Downloader by AFTVnews*)
 Mở app **Downloader** trên TV và nhập thẳng:  
-`https://raw.githubusercontent.com/vddinh89/video-man/main/docs/apk/ChuDauHop-TuLap-TV-latest.apk`
+`https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/apk/ChuDauHop-TuLap-TV-latest.apk`
 
 ---
 
@@ -62,5 +62,5 @@ Mở app **Downloader** trên TV và nhập thẳng:
    - **Cá nhân (Personal):** Xác minh CCCD/Hộ chiếu; tài khoản tạo sau 13/11/2023 bắt buộc chạy **Closed Testing ≥ 12 tester liên tục trong 14 ngày** trước khi mở Production.
    - **Tổ chức / Doanh nghiệp (Organization):** Cần giấy phép & mã **D-U-N-S**, được miễn 12 tester / 14 ngày.
 2. **Đóng gói file `.aab`:** Mở thư mục `tv-app/` bằng **Android Studio** (đã cấu hình sẵn `targetSdk 36`, `versionCode 3`), chạy `python3 scripts/generate-tv-assets.py`, rồi vào **Build → Generate Signed Bundle / APK → Android App Bundle (`.aab`)** với Upload Keystore riêng & bật **Play App Signing**.
-3. **Bật Android TV & điền hồ sơ:** *Advanced settings → Form factors → **Android TV***; dùng sẵn `icon_512.png`, `tv_banner_1280x720.png`, `feature_graphic_1024x500.png` (trong Google Drive `TV-App-Android`), ≥ 2 ảnh chụp màn hình TV 16:9, và URL `https://vddinh89.github.io/video-man/privacy-policy.html`.
+3. **Bật Android TV & điền hồ sơ:** *Advanced settings → Form factors → **Android TV***; dùng sẵn `icon_512.png`, `tv_banner_1280x720.png`, `feature_graphic_1024x500.png` (trong Google Drive `TV-App-Android`), ≥ 2 ảnh chụp màn hình TV 16:9, và URL `https://vddinh89.github.io/boxhead-kids-tv/privacy-policy.html`.
 4. **Tuân thủ Families Policy:** Không quảng cáo, không chat, không IAP, Data safety *"Không thu thập dữ liệu"*, Cổng Phụ huynh toán học đã tích hợp sẵn, giữ ghi công CC BY 4.0 cho nhạc nền (*Kevin MacLeod, incompetech.com*).
