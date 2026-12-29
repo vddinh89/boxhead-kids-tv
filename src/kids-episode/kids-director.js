@@ -123,14 +123,14 @@ async function init() {
       stickman.headPivot.rotation.y = Math.sin((t - A.choice.start) * 3.1) * 0.42;
       const wave = Math.sin((t - holdStart) * 5.2) * 0.16;
       stickman.leftArm.pivot.rotation.set(
-        lerp(-0.35, -0.55, waveBlend),
+        lerp(-0.35, -0.25, waveBlend),
         0,
-        lerp(-0.45, -0.95 - wave, waveBlend)
+        lerp(-0.45, -2.05 - wave, waveBlend)
       );
       stickman.rightArm.pivot.rotation.set(
-        lerp(-0.35, -0.55, waveBlend),
+        lerp(-0.35, -0.25, waveBlend),
         0,
-        lerp(0.45, 0.95 + wave, waveBlend)
+        lerp(0.45, 2.05 + wave, waveBlend)
       );
 
       dog.root.position.set(lerp(1.15, 0.72, shift), 0, 0.85);
