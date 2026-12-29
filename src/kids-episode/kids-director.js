@@ -101,6 +101,7 @@ async function init() {
     let chestLidAngle = 0.0;
     let showStar = false;
     let starY = 2.75;
+    let starScale = 1.0;
     let confProgress = -1.0;
 
     // Reset overlays
@@ -456,7 +457,8 @@ async function init() {
       victoryGlow = 1.0;
       chestLidAngle = 0.0;
       showStar = true;
-      starY = 2.95; // hover slightly higher to keep generous breathing room above #moral-card
+      starY = 2.58;
+      starScale = 0.78;
       confProgress = 0.4 + u * 0.35;
       for (const ty of world.toys) ty.mesh.visible = false;
 
@@ -477,8 +479,8 @@ async function init() {
       dog.root.rotation.set(0, Math.PI + 0.28, 0);
       dog.setSit(t, 0.26);
 
-      camPos.set(lerp(0.0, -0.05, u), 2.18, lerp(-5.55, -5.15, u));
-      camLook.set(0.05, 1.44, 1.18);
+      camPos.set(lerp(0.0, -0.05, u), 2.15, lerp(-5.70, -5.90, u));
+      camLook.set(0.05, 1.56, 1.18);
     } else {
       // === ACT 4B: Positive Takeaway & Cheerful Wave Goodbye ===
       const tt = t - A.takeaway.start;
@@ -487,7 +489,8 @@ async function init() {
       victoryGlow = 1.0;
       chestLidAngle = 0.0;
       showStar = true;
-      starY = 2.75;
+      starY = 2.56;
+      starScale = 0.78;
       confProgress = 0.6 + u * 0.4;
       for (const ty of world.toys) ty.mesh.visible = false;
 
@@ -504,15 +507,16 @@ async function init() {
       dog.root.rotation.set(0, Math.PI + 0.22, 0);
       dog.setSit(t, 0.15);
 
-      camPos.set(lerp(0.0, 0.2, u), 2.15, lerp(-5.5, -5.9, u));
-      camLook.set(0.1, 1.42, 1.15);
+      camPos.set(lerp(0.0, 0.15, u), 2.12, lerp(-5.75, -6.05, u));
+      camLook.set(0.1, 1.56, 1.15);
     }
 
     // Update hinges, star, confetti, room mood & camera
     world.chestLidPivot.rotation.x = chestLidAngle;
     world.starGroup.visible = showStar;
     if (showStar) {
-      world.starGroup.position.set(-0.35, starY + Math.sin(t * 3.8) * 0.12, 1.05);
+      world.starGroup.position.set(-0.35, starY + Math.sin(t * 3.8) * 0.09, 1.05);
+      world.starGroup.scale.setScalar(starScale);
       // Gentle playful front-facing sway so the 5-point star silhouette always shines clearly!
       world.starMesh.rotation.y = Math.sin(t * 2.2) * 0.42;
       world.starMesh.rotation.z = Math.sin(t * 3.1) * 0.14;
