@@ -31,3 +31,5 @@ tv-app/store-assets/
 !docs/episodes/**/*.jpg
 !docs/apk/
 !docs/apk/*.apk
+!webos/icon.png
+!webos/largeIcon.png

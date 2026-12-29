@@ -25,7 +25,7 @@ Repository: **`https://github.com/vddinh89/boxhead-kids-tv`** (nhánh duy nhất
 - **TV Box / Stick:** Xiaomi Mi Box / TV Stick, FPT Play Box, Viettel TV360 Box (Android TV), Chromecast with Google TV, Amazon Fire TV Stick.
 - **Điện thoại / Máy tính bảng Android** (cài thử nhanh được vì `leanback` không bắt buộc).
 
-> **Lưu ý:** TV **Samsung (Tizen)** và **LG (WebOS)** không chạy file `.apk` Android (cần gắn thêm TV Box / Chromecast with Google TV, hoặc mở file `tap-01-tuong-tac.html` qua trình duyệt TV).
+> **LG webOS** dùng [trình duyệt hoặc gói IPK](../webos.md). Phần cài APK bên dưới dành cho Android.
 
 ### Cách 1 — USB (dễ & ổn định nhất)
 1. Chép `ChuDauHop-TuLap-TV-v1.0.2.apk` vào USB (FAT32/exFAT) → cắm vào TV.

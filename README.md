@@ -1,4 +1,4 @@
-# Chú Đầu Hộp & Bé Cún Vàng — Phiêu Lưu Tự Lập (Android TV)
+# Chú Đầu Hộp & Bé Cún Vàng — Phiêu Lưu Tự Lập (Android TV và LG webOS)
 
 **Chú Đầu Hộp & Bé Cún Vàng — Phiêu Lưu Tự Lập** là ứng dụng phim hoạt hình tương tác 3D Voxel dành cho bé từ **3–7 tuổi** trên Smart TV. Thay vì chỉ ngồi xem thụ động, bé sẽ tự tay bấm điều khiển chọn **A hoặc B** để giúp Chú Đầu Hộp và Bé Cún Vàng vượt qua các tình huống quen thuộc hằng ngày, từ đó hình thành **4 thói quen tốt**: **gọn gàng**, **chăm chỉ**, **sạch sẽ** và **ham học hỏi**.
 
@@ -9,7 +9,7 @@ Mỗi tập đều có tình huống hài hước nếu chọn chưa hợp lý, 
 ## ✨ Tính năng nổi bật
 
 - **Giao diện thân thiện cho TV (kiểu Netflix Kids):** Hình ảnh lớn, chữ rõ nét, tối ưu hoàn toàn cho remote TV với thao tác đơn giản (**◀ Trái = A · ▶ Phải = B · OK = Xác nhận**).
-- **Xem ngay cả khi không có mạng:** Tập 1 (HD 720p) đã được tích hợp sẵn trong ứng dụng để cài xong mở lên là xem được ngay. Các tập mới sẽ được tự động cập nhật khi TV kết nối Internet.
+- **Xem ngay cả khi không có mạng:** Tập 1 (HD 720p) đã được tích hợp sẵn trong ứng dụng để cài xong mở lên là xem được ngay. Android tự cập nhật danh mục qua Internet. Bản web đọc danh mục khi tải trang. Gói IPK cần đóng gói lại khi thêm tập.
 - **Bảng sưu tầm ⭐ Ngôi Sao Tự Lập:** Khích lệ bé hoàn thành đủ 15 tập để nhận trọn bộ huy hiệu tự lập.
 - **Hỗ trợ nhiều hồ sơ bé:** Chuyển đổi nhanh hồ sơ cho từng bé trong nhà (*Bé Ngoan*, *Bé Bi*, *Bé Bống*, *Bé Na*, *Bé Bắp*), lưu sao riêng biệt trên thiết bị.
 - **Cổng Phụ huynh & Hẹn giờ xem:** Bảo vệ cài đặt bằng câu hỏi phép nhân đơn giản, cho phép bố mẹ giới hạn thời gian xem hằng ngày (`10 / 20 / 30 phút/ngày` hoặc không giới hạn).
@@ -17,7 +17,20 @@ Mỗi tập đều có tình huống hài hước nếu chọn chưa hợp lý, 
 
 ---
 
-## 📥 Tải file APK & Cài đặt lên TV
+## LG webOS · Xem trên TV
+
+Mở [bản web trên GitHub Pages](https://vddinh89.github.io/boxhead-kids-tv/tv/) trong trình duyệt TV và lưu dấu trang. Chỉ cần kết nối Internet. [Tải gói IPK và APK trên GitHub Releases](https://github.com/vddinh89/boxhead-kids-tv/releases/latest) để cài trên thiết bị tương ứng.
+
+
+Ưu tiên **LG 50UP7550PTC** chạy webOS 6.x. Dùng trình duyệt tích hợp hoặc cài gói IPK qua Developer Mode. Không cần TV Box.
+
+### Chạy thử trên mạng nội bộ (tùy chọn)
+
+Từ thư mục có `package.json`, dùng Node.js 22 và chạy `npm ci` rồi `npm run tv:serve`. Trên TV cùng mạng, mở **Web Browser** và nhập địa chỉ HTTP của máy tính mà lệnh in ra (bỏ qua 127.0.0.1). Giữ máy tính hoạt động trong lúc xem. Chỉ mở trên mạng tin cậy, nhấn Ctrl+C để dừng.
+
+[Hướng dẫn cài IPK, kiểm tra remote và chạy test](webos.md)
+
+## 📥 Android TV · Tải file APK & cài đặt
 
 - **Tải trực tiếp APK mới nhất (`v1.0.2` · `13,2 MB`):**  
   [ChuDauHop-TuLap-TV-latest.apk](https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/apk/ChuDauHop-TuLap-TV-latest.apk)
@@ -31,7 +44,6 @@ Mỗi tập đều có tình huống hài hước nếu chọn chưa hợp lý, 
 - **TV Box / Stick:** Xiaomi Mi Box / TV Stick, FPT Play Box, Viettel TV360 Box (Android TV), Chromecast with Google TV, Amazon Fire TV Stick.
 - **Điện thoại / Máy tính bảng Android** (Android 7.0 trở lên, `minSdk 24`, `targetSdk 36`).
 
-> **Lưu ý:** Smart TV chạy **Samsung (Tizen)** hoặc **LG (WebOS)** gốc không hỗ trợ cài trực tiếp file `.apk` Android; cần sử dụng kèm TV Box hoặc Chromecast with Google TV.
 
 ### 3 cách cài đặt nhanh lên TV
 

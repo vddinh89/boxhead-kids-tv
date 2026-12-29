@@ -33,7 +33,7 @@ def landing_html(repo: str, branch: str) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chú Đầu Hộp &amp; Bé Cún Vàng — Android TV</title>
+  <title>Chú Đầu Hộp &amp; Bé Cún Vàng — Android TV &amp; LG webOS</title>
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
@@ -76,11 +76,13 @@ def landing_html(repo: str, branch: str) -> str:
 </head>
 <body>
   <div class="card">
-    <div class="badge">ANDROID TV · GOOGLE TV · FIRE TV</div>
+    <div class="badge">ANDROID TV · GOOGLE TV · FIRE TV · LG WEBOS</div>
     <h1>Chú Đầu Hộp &amp; Bé Cún Vàng</h1>
     <p>Phim hoạt hình tương tác 3D Voxel rèn thói quen tự lập cho bé (gọn gàng, chăm chỉ, sạch sẽ, ham học hỏi). Không quảng cáo · Không thu thập dữ liệu.</p>
     <div class="links">
-      <a class="btn primary" href="{raw_base}/apk/ChuDauHop-TuLap-TV-latest.apk">⬇ Tải file cài đặt TV mới nhất (APK)</a>
+      <a class="btn primary" href="./tv/">▶ Xem ngay trên LG webOS</a>
+      <a class="btn secondary" href="https://github.com/vddinh89/boxhead-kids-tv/releases/download/v1.0.2/com.chudauhop.tulap.tv_1.0.2_all.ipk">Tải IPK cho LG · Cài từ máy tính qua Developer Mode</a>
+      <a class="btn secondary" href="{raw_base}/apk/ChuDauHop-TuLap-TV-latest.apk">⬇ Tải Android TV (APK)</a>
       <a class="btn secondary" href="{raw_base}/catalog.json">📡 Danh mục tập tự động (catalog.json)</a>
       <a class="btn muted" href="./privacy-policy.html">🔒 Chính sách Quyền riêng tư (Privacy Policy)</a>
     </div>
