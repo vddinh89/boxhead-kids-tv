@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chú Đầu Hộp TV</string>
+    <string name="series_title">Chú Đầu Hộp &amp; Bé Cún Vàng — Phiêu Lưu Tự Lập</string>
+    <string name="btn_watch">▶  XEM &amp; TƯƠNG TÁC NGAY</string>
+    <string name="btn_upcoming">🕒  Sắp ra mắt · Đồng bộ trong Phụ huynh</string>
+    <string name="btn_stars">⭐  Sưu Tầm Sao</string>
+    <string name="btn_parents">🔒  Phụ huynh</string>
+    <string name="remote_hint">◀ ▶ Chọn tập   ·   [OK] Xem ngay   ·   ▲ Lên thanh menu</string>
+</resources>

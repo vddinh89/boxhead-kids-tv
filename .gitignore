@@ -13,3 +13,13 @@ assets/audio/
 __pycache__/
 *.pyc
 .DS_Store
+*.apk
+*.aab
+*.jks
+*.keystore
+tv-app/build/
+tv-app/app/build/
+tv-app/.gradle/
+tv-app/app/src/main/assets/episodes/
+tv-app/app/src/main/assets/sfx/
+tv-app/store-assets/
