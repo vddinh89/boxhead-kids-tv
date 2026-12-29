@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Package all 6 deliverables for a kids interactive voxel episode:
+"""Package all 7 deliverables for a kids interactive voxel episode:
   1. tap-NN-<slug>-full.mp4             (1280x720 24fps complete interactive quiz MP4)
-  2. tap-NN-01-cau-chuyen-va-chon.mp4   (Act 1 + Act 2 for YouTube End Screen)
+  2. tap-NN-01-cau-chuyen-va-chon.mp4   (Act 1 + Act 2 + End Screen hold >=27s for YouTube End Screen)
   3. tap-NN-02-ket-qua-A.mp4            (Act 3A + Act 4 Takeaway)
   4. tap-NN-03-ket-qua-B.mp4            (Act 3B Funny Consequence)
-  5. tap-NN-tuong-tac.html              (100% self-contained clickable offline HTML5 player!)
-  6. CREDITS.md                         (Full CC BY 4.0 & CC0 1.0 attributions)
-Also extracts thumbnail.png and contact_sheet.png from the encoded full MP4.
+  5. tap-NN-<slug>-reels-tiktok-9x16.mp4 (1080x1920 24fps vertical Reels/TikTok/Shorts export)
+  6. tap-NN-tuong-tac.html              (100% self-contained clickable offline HTML5 player!)
+  7. CREDITS.md                         (Full CC BY 4.0 & CC0 1.0 attributions)
+Also extracts thumbnail.png, contact_sheet.png, and vertical_preview.png.
 """
 import argparse
 import base64
 import html
 import json
+import os
+import shutil
 import subprocess
 from pathlib import Path
+
+from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_BASE = ROOT / "output" / "kids"
@@ -353,6 +358,186 @@ Series: **Chú Đầu Hộp & Bé Cún Vàng — Phiêu Lưu Tự Lập** (A9 ·
     out_md.write_text(md, encoding="utf-8")
 
 
+def validate_frames(frames_dir: Path, idx_range: list[int], label: str) -> None:
+    missing, bad = [], []
+    for i in idx_range:
+        p = frames_dir / f"frame_{i:05d}.jpg"
+        if not p.exists():
+            missing.append(i)
+            continue
+        b = p.read_bytes()
+        if len(b) < 3000 or not b.startswith(b"\xff\xd8") or not b.endswith(b"\xff\xd9"):
+            bad.append((i, len(b)))
+    assert not missing and not bad, f"{label} frame integrity failed: missing={len(missing)} bad={len(bad)} {bad[:5]}"
+    print(f"Verified {len(idx_range)}/{len(idx_range)} valid {label} JPEG frames.")
+
+
+def render_vertical_overlay(tl: dict, out_png: Path) -> None:
+    ep_pad = f"{tl['episode']:02d}"
+    title_esc = html.escape(tl["title"])
+    a_lbl = html.escape(f"{tl['choiceA']['icon']} {tl['choiceA']['label']}")
+    b_lbl = html.escape(f"{tl['choiceB']['icon']} {tl['choiceB']['label']}")
+    overlay_html = f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html, body {{
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+      overflow: hidden;
+      font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+      position: relative;
+    }}
+    .top-area {{
+      position: absolute;
+      top: 210px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }}
+    .series-badge {{
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FF9F1C, #FF6B35);
+      border: 4px solid #FFF9DB;
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+    }}
+    .ep-title {{
+      color: #FFFFFF;
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.18;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 2px 4px rgba(0, 0, 0, 0.8);
+      padding: 8px 20px;
+    }}
+    .ep-sub {{
+      display: inline-block;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: rgba(24, 22, 42, 0.82);
+      border: 3px solid #FFD166;
+      color: #FFE066;
+      font-size: 28px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+    }}
+    .video-frame {{
+      position: absolute;
+      top: 650px;
+      left: 0;
+      width: 1080px;
+      height: 620px;
+      border-top: 6px solid #FFD43B;
+      border-bottom: 6px solid #FFD43B;
+      background: transparent;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }}
+    .bottom-area {{
+      position: absolute;
+      top: 1300px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }}
+    .cta-pill {{
+      padding: 16px 34px;
+      border-radius: 999px;
+      background: rgba(24, 22, 42, 0.90);
+      border: 4px solid #FFE066;
+      color: #FFF6CC;
+      font-size: 31px;
+      font-weight: 900;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    }}
+    .ab-row {{
+      width: 100%;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }}
+    .ab-pill {{
+      flex: 1;
+      padding: 18px 20px;
+      border-radius: 26px;
+      color: #FFFFFF;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.28;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }}
+    .pill-a {{
+      background: linear-gradient(135deg, rgba(18, 184, 134, 0.95), rgba(12, 166, 120, 0.95));
+      border: 4px solid #FFE066;
+    }}
+    .pill-b {{
+      background: linear-gradient(135deg, rgba(255, 123, 59, 0.95), rgba(132, 94, 247, 0.95));
+      border: 4px solid #FFD8A8;
+    }}
+    .ab-letter {{
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      color: #FFF9DB;
+    }}
+  </style>
+</head>
+<body>
+  <div class="top-area">
+    <div class="series-badge">TẬP {ep_pad} · CHÚ ĐẦU HỘP &amp; BÉ CÚN VÀNG</div>
+    <div class="ep-title">{title_esc}</div>
+    <div class="ep-sub">PHIÊU LƯU TỰ LẬP · BÉ CHỌN A HAY B?</div>
+  </div>
+  <div class="video-frame"></div>
+  <div class="bottom-area">
+    <div class="cta-pill">👆 BÉ CHỌN A HAY B? BÌNH LUẬN NGAY NHÉ!</div>
+    <div class="ab-row">
+      <div class="ab-pill pill-a">
+        <span class="ab-letter">CHỌN A</span>
+        <span>{a_lbl}</span>
+      </div>
+      <div class="ab-pill pill-b">
+        <span class="ab-letter">CHỌN B</span>
+        <span>{b_lbl}</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+"""
+    html_path = out_png.with_suffix(".html")
+    html_path.write_text(overlay_html, encoding="utf-8")
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+        page.goto(html_path.as_uri(), wait_until="load", timeout=30000)
+        page.screenshot(path=str(out_png), type="png", omit_background=True)
+        browser.close()
+    print(f"Rendered vertical overlay: {out_png.name} ({out_png.stat().st_size / 1024:.1f} KB)")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--episode", type=int, required=True)
@@ -361,23 +546,18 @@ def main():
     ep_pad = f"{args.episode:02d}"
     ep_dir = OUT_BASE / f"tap-{ep_pad}"
     frames_dir = ep_dir / "frames"
+    es_frames_dir = ep_dir / "endscreen_frames"
     tl = json.loads((ep_dir / "timeline.json").read_text(encoding="utf-8"))
     fps = int(tl["fps"])
     total_frames = int(round(tl["totalDuration"] * fps))
     A = tl["acts"]
+    es = tl["clip1EndScreen"]
+    join_idx = int(round(es["joinStart"] * fps))
+    clip1_total_frames = int(round(es["totalDuration"] * fps))
 
     # Validate frame integrity (allow dark ending fade frames >= 3000 bytes)
-    missing, bad = [], []
-    for i in range(total_frames):
-        p = frames_dir / f"frame_{i:05d}.jpg"
-        if not p.exists():
-            missing.append(i)
-            continue
-        b = p.read_bytes()
-        if len(b) < 3000 or not b.startswith(b"\xff\xd8") or not b.endswith(b"\xff\xd9"):
-            bad.append((i, len(b)))
-    assert not missing and not bad, f"Frame integrity failed: missing={len(missing)} bad={len(bad)} {bad[:5]}"
-    print(f"Verified {total_frames}/{total_frames} valid JPEG frames.")
+    validate_frames(frames_dir, list(range(total_frames)), "main")
+    validate_frames(es_frames_dir, list(range(join_idx, clip1_total_frames)), "endscreen")
 
     bgm_label = "Carefree" if "carefree" in tl["bgm"] else "Easy Lemon"
     comment = f"Series: Chu Dau Hop & Be Cun Vang - Phieu Luu Tu Lap. Music: '{bgm_label}' by Kevin MacLeod (incompetech.com), CC BY 4.0."
@@ -387,42 +567,86 @@ def main():
     p1_mp4 = ep_dir / f"tap-{ep_pad}-01-cau-chuyen-va-chon.mp4"
     pA_mp4 = ep_dir / f"tap-{ep_pad}-02-ket-qua-A.mp4"
     pB_mp4 = ep_dir / f"tap-{ep_pad}-03-ket-qua-B.mp4"
+    vert_mp4 = ep_dir / f"tap-{ep_pad}-{tl['slug']}-reels-tiktok-9x16.mp4"
 
     # Full MP4
     encode_clip(frames_dir, 0, total_frames, fps, ep_dir / "master_audio.m4a", full_mp4, title_full, comment)
 
-    # Exact frame ranges for 3 interactive branch clips
-    p1_start = 0
-    p1_cnt = int(round(A["choice"]["end"] * fps))
+    # Extended Clip 01 (>= 27.0s) for YouTube End Screen branching
+    c1_tmp = ep_dir / "clip1_frames_tmp"
+    if c1_tmp.exists():
+        shutil.rmtree(c1_tmp)
+    c1_tmp.mkdir(exist_ok=True)
+    try:
+        for i in range(join_idx):
+            os.symlink((frames_dir / f"frame_{i:05d}.jpg").resolve(), c1_tmp / f"frame_{i:05d}.jpg")
+        for i in range(join_idx, clip1_total_frames):
+            os.symlink((es_frames_dir / f"frame_{i:05d}.jpg").resolve(), c1_tmp / f"frame_{i:05d}.jpg")
+        encode_clip(c1_tmp, 0, clip1_total_frames, fps, ep_dir / "part1_intro.m4a", p1_mp4, f"{title_full} (Mở đầu & Chọn)", comment)
+    finally:
+        if c1_tmp.exists():
+            shutil.rmtree(c1_tmp)
+
+    # Branch A & B clips
     pB_start = int(round(A["branchB"]["start"] * fps))
     pB_cnt = int(round((A["branchB"]["end"] - A["branchB"]["start"]) * fps))
     pA_start = int(round(A["branchA"]["start"] * fps))
     pA_cnt = total_frames - pA_start
 
-    encode_clip(frames_dir, p1_start, p1_cnt, fps, ep_dir / "part1_intro.m4a", p1_mp4, f"{title_full} (Mở đầu & Chọn)", comment)
     encode_clip(frames_dir, pA_start, pA_cnt, fps, ep_dir / "part2_branchA.m4a", pA_mp4, f"{title_full} (Kết quả A)", comment)
     encode_clip(frames_dir, pB_start, pB_cnt, fps, ep_dir / "part3_branchB.m4a", pB_mp4, f"{title_full} (Kết quả B)", comment)
 
-    # Self-contained HTML5 clickable interactive player (640x360 embedded MP4 data URIs)
+    # Self-contained HTML5 clickable interactive player (640x360 embedded MP4 data URIs with snappy intro)
     web_dir = ep_dir / "web_tmp"
     web_dir.mkdir(exist_ok=True)
+    p1_crisp_cnt = int(round(A["choice"]["end"] * fps))
+    p1_crisp = web_dir / "p1_crisp.mp4"
+    encode_clip(frames_dir, 0, p1_crisp_cnt, fps, ep_dir / "part1_web.m4a", p1_crisp, f"{title_full} (Web Intro)", comment)
     w1, wA, wB = web_dir / "p1.mp4", web_dir / "pA.mp4", web_dir / "pB.mp4"
-    encode_web_copy(p1_mp4, w1)
+    encode_web_copy(p1_crisp, w1)
     encode_web_copy(pA_mp4, wA)
     encode_web_copy(pB_mp4, wB)
     out_html = ep_dir / f"tap-{ep_pad}-tuong-tac.html"
     build_interactive_html(tl, b64_mp4(w1), b64_mp4(wA), b64_mp4(wB), out_html)
 
-    # Poster thumbnail & 4x3 contact sheet directly from encoded full MP4
+    # 9:16 Vertical Export for TikTok, Facebook Reels & YouTube Shorts
+    vert_overlay = web_dir / "vertical_overlay.png"
+    render_vertical_overlay(tl, vert_overlay)
+    run([
+        "ffmpeg", "-v", "error", "-y",
+        "-i", str(full_mp4),
+        "-i", str(vert_overlay),
+        "-filter_complex", (
+            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+            "gblur=sigma=24,eq=brightness=-0.06[bg];"
+            "[0:v]scale=1080:608:flags=lanczos[fg];"
+            "[bg][fg]overlay=0:656[base];"
+            "[base][1:v]overlay=0:0,format=yuv420p[outv]"
+        ),
+        "-map", "[outv]", "-map", "0:a",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:a", "copy", "-movflags", "+faststart",
+        "-metadata", f"title={title_full} (9:16 Reels/TikTok)",
+        "-metadata", f"comment={comment}",
+        str(vert_mp4),
+    ])
+
+    # Poster thumbnail, 4x3 contact sheet & 9:16 vertical preview directly from encoded MP4s
     thumb_t = A["branchA"]["start"] + (A["branchA"]["end"] - A["branchA"]["start"]) * 0.80
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{thumb_t:.2f}", "-i", str(full_mp4), "-vframes", "1", str(ep_dir / "thumbnail.png")])
     run(["ffmpeg", "-v", "error", "-y", "-i", str(full_mp4), "-vf", f"fps=12/{tl['totalDuration']:.2f},scale=320:180,tile=4x3", "-frames:v", "1", str(ep_dir / "contact_sheet.png")])
+    vert_t = A["choice"]["countdownStart"] + 1.4
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{vert_t:.2f}", "-i", str(vert_mp4), "-vframes", "1", str(ep_dir / "vertical_preview.png")])
 
     write_credits(tl, ep_dir / "CREDITS.md")
 
-    # Summary & sizes
-    for f in [full_mp4, p1_mp4, pA_mp4, pB_mp4, out_html, ep_dir / "CREDITS.md", ep_dir / "thumbnail.png", ep_dir / "contact_sheet.png"]:
-        print(f"  {f.name:38s} {f.stat().st_size / (1024*1024):6.2f} MB")
+    # Summary & sizes (7 deliverables + visual QA artifacts)
+    for f in [
+        full_mp4, p1_mp4, pA_mp4, pB_mp4, vert_mp4, out_html,
+        ep_dir / "CREDITS.md", ep_dir / "thumbnail.png",
+        ep_dir / "contact_sheet.png", ep_dir / "vertical_preview.png",
+    ]:
+        print(f"  {f.name:44s} {f.stat().st_size / (1024*1024):6.2f} MB")
 
 
 if __name__ == "__main__":

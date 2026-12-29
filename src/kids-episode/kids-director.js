@@ -53,6 +53,11 @@ async function init() {
   const elTextB = document.getElementById('text-b');
   const elCountNum = document.getElementById('countdown-num');
   const elCountArc = document.getElementById('countdown-arc');
+  const elEndscreen = document.getElementById('endscreen-overlay');
+  const elEsSlotA = document.getElementById('es-slot-a');
+  const elEsSlotB = document.getElementById('es-slot-b');
+  const elEsTextA = document.getElementById('es-text-a');
+  const elEsTextB = document.getElementById('es-text-b');
   const elStarBadge = document.getElementById('star-badge');
   const elTakeaway = document.getElementById('takeaway-card');
   const elTakeMain = document.getElementById('takeaway-main');
@@ -66,6 +71,8 @@ async function init() {
   elEpTitle.textContent = tl.title;
   elTextA.textContent = `${tl.choiceA.icon} ${tl.choiceA.label}`;
   elTextB.textContent = `${tl.choiceB.icon} ${tl.choiceB.label}`;
+  elEsTextA.textContent = `${tl.choiceA.icon} ${tl.choiceA.label}`;
+  elEsTextB.textContent = `${tl.choiceB.icon} ${tl.choiceB.label}`;
   elStarBadge.textContent = `★ HUY HIỆU: ${tl.badgeTitle} ★`;
   elTakeMain.textContent = `${tl.badgeTitle} — ĐẦU HỘP & BÉ CÚN`;
   elTakeSub.textContent = 'Chăm chỉ · Gọn gàng · Sạch sẽ · Ham học hỏi';
@@ -85,7 +92,7 @@ async function init() {
     }
   }
 
-  function updateScene(t) {
+  function updateScene(t, mode = 'main') {
     let duskAmount = 0.0;
     let victoryGlow = 0.0;
     let chestLidAngle = 0.0;
@@ -96,9 +103,94 @@ async function init() {
     elEpBadge.style.opacity = '0';
     elBanner.style.opacity = '0';
     elChoice.style.opacity = '0';
+    elEndscreen.style.opacity = '0';
     elStarBadge.style.opacity = '0';
     elTakeaway.style.opacity = '0';
     elFlash.style.opacity = '0';
+
+    if (mode === 'endscreen') {
+      const es = tl.clip1EndScreen;
+      const holdStart = es ? es.holdStart : A.branchB.start;
+      const clip1TotalDur = es ? es.totalDuration : (A.branchB.start + 8.5);
+      setToysScattered(0, 0);
+      chestLidAngle = 0.85;
+
+      const shift = smoothstep(holdStart - 0.2, holdStart + 0.5, t);
+      const waveBlend = smoothstep(holdStart, holdStart + 0.45, t);
+      stickman.root.position.set(0.0, 0.0, 0.55);
+      stickman.root.rotation.set(0, Math.PI, 0);
+      stickman.resetPose();
+      stickman.headPivot.rotation.y = Math.sin((t - A.choice.start) * 3.1) * 0.42;
+      const wave = Math.sin((t - holdStart) * 5.2) * 0.16;
+      stickman.leftArm.pivot.rotation.set(
+        lerp(-0.35, -0.55, waveBlend),
+        0,
+        lerp(-0.45, -0.95 - wave, waveBlend)
+      );
+      stickman.rightArm.pivot.rotation.set(
+        lerp(-0.35, -0.55, waveBlend),
+        0,
+        lerp(0.45, 0.95 + wave, waveBlend)
+      );
+
+      dog.root.position.set(lerp(1.15, 0.72, shift), 0, 0.85);
+      dog.root.rotation.set(0, Math.PI - lerp(0.35, 0.20, shift), 0);
+      dog.setSit(t, 0.22);
+      dog.root.position.y = Math.abs(Math.sin(t * 4.5)) * 0.08;
+
+      camPos.set(0.0, 2.25, -5.2);
+      camLook.set(0.0, 1.38, 1.25);
+
+      const pulse = 1.0 + Math.sin((t - A.choice.start) * 5.2) * 0.025;
+      elCardA.style.transform = `scale(${pulse.toFixed(3)})`;
+      elCardB.style.transform = `scale(${(2 - pulse).toFixed(3)})`;
+
+      const cdStart = A.choice.countdownStart;
+      const cdDur = 5.0;
+      const remain = THREE.MathUtils.clamp(cdStart + cdDur - t, 0, cdDur);
+      const shown = t < cdStart ? 5 : Math.max(1, Math.ceil(remain));
+      elCountNum.textContent = String(shown);
+      const frac = t < cdStart ? 0 : (cdDur - remain) / cdDur;
+      elCountArc.style.strokeDashoffset = String(frac * RING_CIRC);
+
+      if (t < holdStart) {
+        elChoice.style.opacity = '1';
+        elEndscreen.style.opacity = '0';
+      } else {
+        const xf = smoothstep(holdStart, holdStart + 0.45, t);
+        elChoice.style.opacity = String(1 - xf);
+        elEndscreen.style.opacity = String(xf);
+        const ep = Math.sin((t - holdStart) * 4.2) * 0.018;
+        elEsSlotA.style.transform = `scale(${(1.0 + ep).toFixed(4)})`;
+        elEsSlotB.style.transform = `scale(${(1.0 - ep).toFixed(4)})`;
+      }
+
+      world.chestLidPivot.rotation.x = chestLidAngle;
+      world.starGroup.visible = false;
+      for (const c of world.confetti) c.mesh.visible = false;
+
+      world.updateMood(t, duskAmount, victoryGlow);
+      camera.position.copy(camPos);
+      camera.lookAt(camLook);
+
+      let capText = '';
+      let capAlpha = 0;
+      if (t < holdStart) {
+        for (const c of tl.captions) {
+          if (t >= c.start - 0.06 && t <= c.end + 0.08) {
+            capText = c.text;
+            const fi = smoothstep(c.start - 0.06, c.start + 0.08, t);
+            const fo = 1.0 - smoothstep(c.end - 0.05, c.end + 0.08, t);
+            capAlpha = Math.min(fi, fo);
+            break;
+          }
+        }
+      }
+      elCaption.textContent = capText;
+      elCaption.style.opacity = String(capAlpha);
+      elFade.style.opacity = String(smoothstep(clip1TotalDur - 0.55, clip1TotalDur - 0.04, t));
+      return;
+    }
 
     if (t < A.choice.start) {
       // === ACT 1: Story Hook & Dilemma ===
@@ -396,9 +488,12 @@ async function init() {
   }
 
   window.__TIMELINE__ = tl;
-  window.renderAt = function renderAt(timeSec) {
-    const t = THREE.MathUtils.clamp(timeSec, 0, tl.totalDuration);
-    updateScene(t);
+  window.renderAt = function renderAt(timeSec, mode = 'main') {
+    const maxDur = (mode === 'endscreen' && tl.clip1EndScreen)
+      ? tl.clip1EndScreen.totalDuration
+      : tl.totalDuration;
+    const t = THREE.MathUtils.clamp(timeSec, 0, maxDur);
+    updateScene(t, mode);
     renderer.render(scene, camera);
     return true;
   };

@@ -171,18 +171,59 @@ def main() -> None:
     place_add(mix, synth_star_fanfare(), A["branchA"]["start"] + ad * 0.68, gain=0.72, pan=0.0)
 
     # Soft peak ceiling (<= -1.2 dBFS)
-    mix = np.where(np.abs(mix) > 0.72, np.sign(mix) * (0.72 + 0.16 * np.tanh((np.abs(mix) - 0.72) / 0.16)), mix)
-    peak = float(np.max(np.abs(mix)))
-    if peak > 0.86:
-        mix *= 0.86 / peak
+    def apply_limiter(arr: np.ndarray) -> tuple[np.ndarray, float]:
+        out = np.where(np.abs(arr) > 0.72, np.sign(arr) * (0.72 + 0.16 * np.tanh((np.abs(arr) - 0.72) / 0.16)), arr)
+        pk = float(np.max(np.abs(out)))
+        if pk > 0.86:
+            out *= 0.86 / pk
+            pk = 0.86
+        return out, pk
+
+    mix, peak = apply_limiter(mix)
 
     save_wav_and_m4a(ep_dir / "master_audio.wav", ep_dir / "master_audio.m4a", mix)
-    # Branch-sliced audio tracks for YouTube End Screens & clickable HTML5 player
-    save_wav_and_m4a(ep_dir / "part1_intro.wav", ep_dir / "part1_intro.m4a", slice_with_fade(mix, A["hook"]["start"], A["choice"]["end"]))
+    # Crisp branch-sliced audio tracks for clickable HTML5 player & YouTube branches
+    save_wav_and_m4a(ep_dir / "part1_web.wav", ep_dir / "part1_web.m4a", slice_with_fade(mix, A["hook"]["start"], A["choice"]["end"]))
     save_wav_and_m4a(ep_dir / "part2_branchA.wav", ep_dir / "part2_branchA.m4a", slice_with_fade(mix, A["branchA"]["start"], A["takeaway"]["end"]))
     save_wav_and_m4a(ep_dir / "part3_branchB.wav", ep_dir / "part3_branchB.m4a", slice_with_fade(mix, A["branchB"]["start"], A["branchB"]["end"]))
 
-    print(f"Kids audio master & 3 branch tracks ready under {ep_dir} (dur={total_dur:.3f}s, peak={20*np.log10(max(peak, 1e-6)):.2f} dBFS)")
+    # Dedicated phase-continuous Clip 01 audio track extended for YouTube End Screens (>= 27.0s)
+    es = tl["clip1EndScreen"]
+    clip1_total_dur = float(es["totalDuration"])
+    n_c1 = int(round(clip1_total_dur * SR))
+    t_c1 = np.arange(n_c1, dtype=np.float32) / SR
+    mix_c1 = np.zeros((n_c1, 2), dtype=np.float32)
+
+    reps_c1 = int(np.ceil(n_c1 / len(bgm_raw)))
+    bgm_c1 = np.tile(bgm_raw, (reps_c1, 1))[:n_c1].copy()
+    vo_c1 = [v for v in tl["vo"] if v["id"] in ("hook", "dilemma", "choice_prompt")]
+    duck_c1 = build_duck_env(n_c1, vo_c1, base=0.25, duck=0.105, fade_s=0.30)
+    fi_c1 = np.clip(t_c1 / 0.8, 0.0, 1.0)
+    fo_c1 = np.clip((clip1_total_dur - t_c1) / 1.0, 0.0, 1.0)
+    bgm_c1 *= (duck_c1 * fi_c1 * fo_c1)[:, None]
+    mix_c1 += bgm_c1
+
+    for v in vo_c1:
+        clip = load_f32(ROOT / v["wav"], channels=1, af=vocal_eq)
+        rms = float(np.sqrt(np.mean(clip ** 2))) + 1e-6
+        gain = np.clip(0.20 / rms, 0.55, 1.85)
+        place_add(mix_c1, clip, v["start"], gain=gain, pan=0.0)
+
+    place_add(mix_c1, bark1, A["hook"]["start"] + 2.6, gain=0.14, pan=-0.2)
+    for s in range(5):
+        place_add(mix_c1, pluck, cd0 + s, gain=0.34, pan=0.0)
+    place_add(mix_c1, bong, cd0 + 5.0, gain=0.36, pan=0.0)
+    place_add(mix_c1, pluck, A["choice"]["end"] + 2.5, gain=0.14, pan=0.0)
+    place_add(mix_c1, pluck, A["choice"]["end"] + 5.0, gain=0.14, pan=0.0)
+
+    mix_c1, peak_c1 = apply_limiter(mix_c1)
+    save_wav_and_m4a(ep_dir / "part1_intro.wav", ep_dir / "part1_intro.m4a", mix_c1)
+
+    print(
+        f"Kids audio master, web intro & extended Clip 01 ready under {ep_dir} "
+        f"(full={total_dur:.3f}s peak={20*np.log10(max(peak, 1e-6)):.2f} dBFS | "
+        f"clip1={clip1_total_dur:.3f}s peak={20*np.log10(max(peak_c1, 1e-6)):.2f} dBFS)"
+    )
 
 
 if __name__ == "__main__":

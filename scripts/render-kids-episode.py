@@ -67,34 +67,36 @@ def render_smoke(tl: dict, smoke_dir: Path, port: int):
     bd = A["branchB"]["end"] - A["branchB"]["start"]
     ad = A["branchA"]["end"] - A["branchA"]["start"]
     shots = [
-        ("01_hook.png", A["hook"]["start"] + 1.5),
-        ("02_dilemma.png", A["choice"]["start"] - 1.2),
-        ("03_choice_overlay.png", A["choice"]["countdownStart"] + 1.4),
-        ("04_branchB_boing.png", A["branchB"]["start"] + bd * 0.43),
-        ("05_branchB_mess.png", A["branchB"]["start"] + bd * 0.80),
-        ("06_branchA_tidy.png", A["branchA"]["start"] + ad * 0.35),
-        ("07_branchA_star.png", A["branchA"]["start"] + ad * 0.82),
-        ("08_takeaway.png", A["takeaway"]["start"] + 1.8),
+        ("01_hook.png", A["hook"]["start"] + 1.5, "main"),
+        ("02_dilemma.png", A["choice"]["start"] - 1.2, "main"),
+        ("03_choice_overlay.png", A["choice"]["countdownStart"] + 1.4, "main"),
+        ("04_branchB_boing.png", A["branchB"]["start"] + bd * 0.43, "main"),
+        ("05_branchB_mess.png", A["branchB"]["start"] + bd * 0.80, "main"),
+        ("06_branchA_tidy.png", A["branchA"]["start"] + ad * 0.35, "main"),
+        ("07_branchA_star.png", A["branchA"]["start"] + ad * 0.82, "main"),
+        ("08_takeaway.png", A["takeaway"]["start"] + 1.8, "main"),
+        ("09_clip1_endscreen.png", tl["clip1EndScreen"]["holdStart"] + 2.5, "endscreen"),
     ]
     with sync_playwright() as p:
         browser, page, errors = open_page(p, port)
         times = []
-        for name, ts in shots:
+        for name, ts, mode in shots:
             t0 = time.perf_counter()
-            page.evaluate(f"window.renderAt({ts:.6f})")
+            page.evaluate(f"window.renderAt({ts:.6f}, '{mode}')")
             page.screenshot(path=str(smoke_dir / name), type="png")
             dt = time.perf_counter() - t0
             times.append(dt)
-            print(f"  {name:22s} t={ts:6.2f}s ({dt:.2f}s)")
+            print(f"  {name:24s} t={ts:6.2f}s ({mode:9s}) ({dt:.2f}s)")
         browser.close()
         if errors:
             print("Browser console errors:", errors)
     avg = sum(times) / len(times)
-    print(f"Smoke done! Avg: {avg:.2f}s/frame (est. 4-worker total: {avg * tl['totalDuration'] * tl['fps'] / 4:.0f}s)")
+    es_tail = max(0.0, tl["clip1EndScreen"]["totalDuration"] - tl["clip1EndScreen"]["joinStart"])
+    print(f"Smoke done! Avg: {avg:.2f}s/frame (est. 4-worker total: {avg * (tl['totalDuration'] + es_tail) * tl['fps'] / 4:.0f}s)")
 
 
 def render_chunk(args):
-    wid, port, indices, fps, frames_dir_s = args
+    wid, port, indices, fps, frames_dir_s, mode = args
     frames_dir = Path(frames_dir_s)
     t0 = time.perf_counter()
     with sync_playwright() as p:
@@ -103,16 +105,44 @@ def render_chunk(args):
             ts = idx / fps
             fin = frames_dir / f"frame_{idx:05d}.jpg"
             tmp = frames_dir / f"frame_{idx:05d}.jpg.tmp"
-            page.evaluate(f"window.renderAt({ts:.6f})")
+            page.evaluate(f"window.renderAt({ts:.6f}, '{mode}')")
             page.screenshot(path=str(tmp), type="jpeg", quality=93)
             os.replace(tmp, fin)
             if (k + 1) % 35 == 0 or (k + 1) == len(indices):
                 el = time.perf_counter() - t0
-                print(f"[w{wid}] {k+1}/{len(indices)} ({(k+1)/el:.2f} fps)", flush=True)
+                print(f"[w{wid}:{mode}] {k+1}/{len(indices)} ({(k+1)/el:.2f} fps)", flush=True)
         browser.close()
         if errors:
-            print(f"[w{wid}] warnings: {errors[:2]}", flush=True)
+            print(f"[w{wid}:{mode}] warnings: {errors[:2]}", flush=True)
     return len(indices)
+
+
+def render_batch(port: int, frames_dir: Path, idx_range: list[int], fps: int, max_workers: int, resume: bool, limit: int, mode: str):
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    total = len(idx_range)
+    if resume:
+        targets = [
+            i for i in idx_range
+            if not (frames_dir / f"frame_{i:05d}.jpg").exists()
+            or (frames_dir / f"frame_{i:05d}.jpg").stat().st_size < 3000
+        ]
+    else:
+        targets = list(idx_range)
+    if limit > 0:
+        targets = targets[:limit]
+    if not targets:
+        print(f"All {total} {mode} frames already rendered!")
+        return
+    workers = max(1, min(max_workers, os.cpu_count() or 2, len(targets)))
+    chunks = [targets[w::workers] for w in range(workers)]
+    print(f"Rendering {len(targets)} {mode} frames (total={total}, resume={resume}, limit={limit}) across {workers} workers ...")
+    t0 = time.perf_counter()
+    payloads = [(w, port, ch, fps, str(frames_dir), mode) for w, ch in enumerate(chunks)]
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        res = list(ex.map(render_chunk, payloads))
+    el = time.perf_counter() - t0
+    present = sum(1 for i in idx_range if (frames_dir / f"frame_{i:05d}.jpg").exists())
+    print(f"Wave done ({mode})! Rendered {sum(res)} frames in {el:.1f}s ({sum(res)/el:.2f} eff fps). Present: {present}/{total}")
 
 
 def main():
@@ -133,36 +163,20 @@ def main():
     httpd, port = start_server()
     try:
         if args.smoke:
-            print(f"Rendering 8 kids smoke frames for Tập {ep_pad} ...")
+            print(f"Rendering 9 kids smoke frames for Tập {ep_pad} ...")
             render_smoke(tl, ep_dir / "smoke", port)
         else:
-            frames_dir = ep_dir / "frames"
-            frames_dir.mkdir(parents=True, exist_ok=True)
             fps = int(tl["fps"])
             total = int(round(tl["totalDuration"] * fps))
-            if args.resume:
-                targets = [
-                    i for i in range(total)
-                    if not (frames_dir / f"frame_{i:05d}.jpg").exists()
-                    or (frames_dir / f"frame_{i:05d}.jpg").stat().st_size < 3000
-                ]
-            else:
-                targets = list(range(total))
-            if args.limit > 0:
-                targets = targets[:args.limit]
-            if not targets:
-                print(f"All {total} frames already rendered!")
-                return
-            workers = max(1, min(args.workers, os.cpu_count() or 2, len(targets)))
-            chunks = [targets[w::workers] for w in range(workers)]
-            print(f"Rendering {len(targets)} frames (total={total}, resume={args.resume}, limit={args.limit}) across {workers} workers ...")
-            t0 = time.perf_counter()
-            payloads = [(w, port, ch, fps, str(frames_dir)) for w, ch in enumerate(chunks)]
-            with ProcessPoolExecutor(max_workers=workers) as ex:
-                res = list(ex.map(render_chunk, payloads))
-            el = time.perf_counter() - t0
-            present = sum(1 for i in range(total) if (frames_dir / f"frame_{i:05d}.jpg").exists())
-            print(f"Wave done! Rendered {sum(res)} frames in {el:.1f}s ({sum(res)/el:.2f} eff fps). Present: {present}/{total}")
+            render_batch(port, ep_dir / "frames", list(range(total)), fps, args.workers, args.resume, args.limit, "main")
+
+            es = tl["clip1EndScreen"]
+            join_idx = int(round(es["joinStart"] * fps))
+            clip1_total = int(round(es["totalDuration"] * fps))
+            render_batch(
+                port, ep_dir / "endscreen_frames", list(range(join_idx, clip1_total)),
+                fps, args.workers, args.resume, args.limit, "endscreen",
+            )
     finally:
         httpd.shutdown()
 

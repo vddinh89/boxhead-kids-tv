@@ -139,6 +139,9 @@ async def main() -> None:
     take_vo_start = round(takeaway_start + 0.40, 3)
     total_dur = round(max(takeaway_start + 4.4, take_vo_start + durs["takeaway"] + 1.15), 3)
 
+    clip1_join = round(branch_b_start - 0.40, 3)  # just before Full MP4 fades out #choice-overlay at branch_b_start - 0.35
+    clip1_total_dur = round(max(27.0, branch_b_start + 8.5), 3)  # guaranteed >= 27.0s (> 25.0s YouTube End Screen minimum; >= 8.5s End Screen hold)
+
     starts = {
         "hook": hook_vo_start,
         "dilemma": dilemma_vo_start,
@@ -194,6 +197,13 @@ async def main() -> None:
         "rate": rate,
         "pitch": pitch,
         "totalDuration": total_dur,
+        "clip1EndScreen": {
+            "joinStart": clip1_join,
+            "holdStart": branch_b_start,
+            "totalDuration": clip1_total_dur,
+            "endScreenWindowStart": round(branch_b_start, 3),
+            "endScreenWindowDuration": round(clip1_total_dur - branch_b_start, 3),
+        },
         "acts": {
             "hook": {"start": hook_start, "end": choice_start},
             "choice": {"start": choice_start, "countdownStart": countdown_start, "end": branch_b_start},
@@ -216,6 +226,12 @@ async def main() -> None:
     print(f"\nEpisode {ep_pad} ({ep['title']}) timeline ready: {total_dur:.2f}s ({int(round(total_dur*24))} frames @ 24fps)")
     for name, val in tl["acts"].items():
         print(f"  {name:10s}: {val['start']:.2f}s -> {val['end']:.2f}s ({val['end']-val['start']:.2f}s)")
+    es = tl["clip1EndScreen"]
+    print(
+        f"  clip1 ES  : 0.00s -> {es['totalDuration']:.2f}s "
+        f"({int(round(es['totalDuration']*24))} frames, "
+        f"End Screen window {es['endScreenWindowStart']:.2f}s -> {es['totalDuration']:.2f}s = {es['endScreenWindowDuration']:.2f}s)"
+    )
 
 
 if __name__ == "__main__":
