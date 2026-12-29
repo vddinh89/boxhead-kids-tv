@@ -25,7 +25,7 @@ public final class ProfileManager {
     private static final String KEY_REMOTE_FEED_URL = "remote_feed_url";
 
     public static final String DEFAULT_REMOTE_FEED_URL =
-            "https://raw.githubusercontent.com/vddinh89/video-man/tv-feed/catalog.json";
+            "https://raw.githubusercontent.com/vddinh89/video-man/main/docs/catalog.json";
     public static final int DEFAULT_DAILY_LIMIT_MIN = 20;
 
     private final KeyValueStore store;

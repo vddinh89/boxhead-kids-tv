@@ -15,7 +15,7 @@ APP_MAIN="${ROOT}/tv-app/app/src/main"
 TEST_SRC="${ROOT}/tv-app/app/src/test/java"
 BUILD_DIR="${ROOT}/tv-app/build/offline-apk"
 OUT_DIR="${ROOT}/output/tv-app"
-APK_NAME="ChuDauHop-TuLap-TV-v1.0.1.apk"
+APK_NAME="ChuDauHop-TuLap-TV-v1.0.2.apk"
 
 # Local sideload testing keystore only (never used for Play Store production releases).
 KEYSTORE="${TV_KEYSTORE_PATH:-${HOME}/.android/chudauhop-tv-sideload.jks}"
@@ -60,8 +60,8 @@ echo "=== [3/7] Compiling Android resources with aapt2 ==="
   -0 .mp4 -0 .wav \
   --min-sdk-version 24 \
   --target-sdk-version 36 \
-  --version-code 2 \
-  --version-name 1.0.1 \
+  --version-code 3 \
+  --version-name 1.0.2 \
   --auto-add-overlay \
   "${BUILD_DIR}/res.zip"
 

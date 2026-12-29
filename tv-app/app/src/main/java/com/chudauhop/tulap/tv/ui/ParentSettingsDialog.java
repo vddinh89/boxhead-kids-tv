@@ -214,7 +214,7 @@ public final class ParentSettingsDialog {
             if (sfx != null) sfx.playSelect();
             profiles.resetRemoteFeedUrlToDefault();
             feedInput.setText(ProfileManager.DEFAULT_REMOTE_FEED_URL);
-            syncStatus.setText("Đã khôi phục đường dẫn mặc định GitHub (tv-feed). Bấm Lưu & Đồng bộ!");
+            syncStatus.setText("Đã khôi phục đường dẫn mặc định GitHub (main/docs). Bấm Lưu & Đồng bộ!");
             syncStatus.setTextColor(TvUiHelper.COLOR_GOLD);
         });
         TvUiHelper.attachFocusScale(defaultBtn, 1.05f, sfx, null);

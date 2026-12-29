@@ -23,3 +23,11 @@ tv-app/.gradle/
 tv-app/app/src/main/assets/episodes/
 tv-app/app/src/main/assets/sfx/
 tv-app/store-assets/
+!docs/
+!docs/**
+!docs/episodes/
+!docs/episodes/**
+!docs/episodes/**/*.mp4
+!docs/episodes/**/*.jpg
+!docs/apk/
+!docs/apk/*.apk
