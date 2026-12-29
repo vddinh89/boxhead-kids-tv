@@ -30,7 +30,10 @@ import com.chudauhop.tulap.tv.model.Episode;
 import com.chudauhop.tulap.tv.ui.SoundFx;
 import com.chudauhop.tulap.tv.ui.TvUiHelper;
 
+import java.net.HttpURLConnection;
+import java.net.URI;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Hardware-accelerated interactive branching video player for Android TV.
@@ -58,6 +61,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private long activePlayStartMs = 0L;
     private int pendingVideoW = 1280;
     private int pendingVideoH = 720;
+    private final AtomicInteger playSession = new AtomicInteger(0);
 
     private MediaPlayer mediaPlayer;
     private FrameLayout root;
@@ -524,9 +528,35 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         releasePlayer();
         if (!surfaceReady) return;
 
+        final int sessionId = playSession.incrementAndGet();
         boolean isHttps = source.startsWith("https://");
         spinner.setVisibility(isHttps ? View.VISIBLE : View.GONE);
 
+        if (isHttps) {
+            new Thread(() -> {
+                final String resolved = resolveHttpsRedirects(source, 4);
+                runOnUiThread(() -> {
+                    if (playSession.get() != sessionId || isFinishing() || !surfaceReady) {
+                        return;
+                    }
+                    if (resolved == null) {
+                        spinner.setVisibility(View.GONE);
+                        stage = Stage.ERROR;
+                        hideAllOverlays();
+                        errorMsgView.setText("Không kết nối được video HTTPS. Bố mẹ kiểm tra mạng hoặc thử lại nhé.");
+                        errorOverlay.setVisibility(View.VISIBLE);
+                        retryErrBtn.post(retryErrBtn::requestFocus);
+                        return;
+                    }
+                    startMediaPlayer(resolved, true);
+                });
+            }, "video-redirect").start();
+        } else {
+            startMediaPlayer(source, false);
+        }
+    }
+
+    private void startMediaPlayer(String source, boolean isHttps) {
         try {
             mediaPlayer = new MediaPlayer();
             mediaPlayer.setDisplay(surfaceView.getHolder());
@@ -577,6 +607,45 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             errorOverlay.setVisibility(View.VISIBLE);
             retryErrBtn.post(retryErrBtn::requestFocus);
         }
+    }
+
+    private String resolveHttpsRedirects(String startUrl, int maxHops) {
+        String current = startUrl;
+        for (int hop = 0; hop <= maxHops; hop++) {
+            if (current == null || !current.toLowerCase().startsWith("https://")) {
+                return null;
+            }
+            HttpURLConnection conn = null;
+            try {
+                URI uri = new URI(current);
+                conn = (HttpURLConnection) uri.toURL().openConnection();
+                conn.setRequestMethod("HEAD");
+                conn.setInstanceFollowRedirects(false);
+                conn.setConnectTimeout(8000);
+                conn.setReadTimeout(8000);
+                int code = conn.getResponseCode();
+                if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                    String loc = conn.getHeaderField("Location");
+                    if (loc == null || loc.trim().isEmpty()) return null;
+                    current = uri.resolve(loc.trim()).toString();
+                    continue;
+                }
+                if (code >= 200 && code < 300) {
+                    return current;
+                }
+                // Some CDNs reject HEAD with 403/405; hand off original HTTPS URL to MediaPlayer directly.
+                if (code == 403 || code == 405) {
+                    return current;
+                }
+                return null;
+            } catch (Exception ex) {
+                // Fall back to passing the HTTPS URL directly so MediaPlayer handles transient quirks.
+                return hop == 0 ? startUrl : current;
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        }
+        return current;
     }
 
     private void onClipCompleted() {

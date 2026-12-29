@@ -24,6 +24,8 @@ public final class ProfileManager {
     private static final String KEY_WATCH_SECONDS = "watch_seconds";
     private static final String KEY_REMOTE_FEED_URL = "remote_feed_url";
 
+    public static final String DEFAULT_REMOTE_FEED_URL =
+            "https://raw.githubusercontent.com/vddinh89/video-man/tv-feed/catalog.json";
     public static final int DEFAULT_DAILY_LIMIT_MIN = 20;
 
     private final KeyValueStore store;
@@ -176,7 +178,11 @@ public final class ProfileManager {
     }
 
     public String getRemoteFeedUrl() {
-        return store.getString(KEY_REMOTE_FEED_URL, "");
+        return store.getString(KEY_REMOTE_FEED_URL, DEFAULT_REMOTE_FEED_URL);
+    }
+
+    public void resetRemoteFeedUrlToDefault() {
+        store.putString(KEY_REMOTE_FEED_URL, DEFAULT_REMOTE_FEED_URL);
     }
 
     public boolean setRemoteFeedUrl(String url) {

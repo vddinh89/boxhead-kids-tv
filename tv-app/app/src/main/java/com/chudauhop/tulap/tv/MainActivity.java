@@ -3,12 +3,17 @@ package com.chudauhop.tulap.tv;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
+import android.util.LruCache;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -32,6 +37,9 @@ import com.chudauhop.tulap.tv.ui.SoundFx;
 import com.chudauhop.tulap.tv.ui.StarsBoardDialog;
 import com.chudauhop.tulap.tv.ui.TvUiHelper;
 
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,6 +55,8 @@ public class MainActivity extends Activity {
 
     private List<Episode> episodes = new ArrayList<>();
     private Episode selectedEpisode;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final LruCache<String, Bitmap> thumbCache = new LruCache<>(16);
 
     private Button profileBtn;
     private Button starsBtn;
@@ -373,6 +383,7 @@ public class MainActivity extends Activity {
         boolean earned = profiles.hasStar(ep.episode);
 
         if ("thumb_tap_01".equals(ep.thumbDrawable)) {
+            heroBgImage.setTag(null);
             heroBgImage.setVisibility(View.VISIBLE);
             heroBgImage.setImageResource(R.drawable.thumb_tap_01);
             heroBgEmoji.setVisibility(View.GONE);
@@ -388,6 +399,11 @@ public class MainActivity extends Activity {
                     TvUiHelper.dp(this, 20),
                     TvUiHelper.dp(this, 2),
                     0xFF554E8F));
+            if (ep.thumbUrl != null && ep.thumbUrl.startsWith("https://")) {
+                loadRemoteThumbAsync(ep.thumbUrl, heroBgImage, heroBgEmoji, ep.episode, true);
+            } else {
+                heroBgImage.setTag(null);
+            }
         }
 
         String statusTag = ep.isPlayable()
@@ -413,6 +429,65 @@ public class MainActivity extends Activity {
             heroCtaBtn.setBackground(TvUiHelper.focusableBackground(
                     this, 0xFF393463, 0xFF28244A, 0xFF5B53A1, 0xFF3E3875, 16, 0xFF6A62A6));
         }
+    }
+
+    private void loadRemoteThumbAsync(String urlStr, ImageView target, View fallback, int expectedEp, boolean isHero) {
+        Bitmap cached = thumbCache.get(urlStr);
+        if (cached != null) {
+            target.setTag(urlStr);
+            target.setImageBitmap(cached);
+            target.setVisibility(View.VISIBLE);
+            if (fallback != null) fallback.setVisibility(View.GONE);
+            return;
+        }
+        target.setTag(urlStr);
+        new Thread(() -> {
+            Bitmap bmp = downloadHttpsBitmap(urlStr, 3);
+            if (bmp == null) return;
+            thumbCache.put(urlStr, bmp);
+            mainHandler.post(() -> {
+                if (isFinishing()) return;
+                if (isHero && (selectedEpisode == null || selectedEpisode.episode != expectedEp)) return;
+                if (!urlStr.equals(target.getTag())) return;
+                target.setImageBitmap(bmp);
+                target.setVisibility(View.VISIBLE);
+                if (fallback != null) fallback.setVisibility(View.GONE);
+            });
+        }, "thumb-load").start();
+    }
+
+    private Bitmap downloadHttpsBitmap(String startUrl, int maxHops) {
+        String current = startUrl;
+        for (int hop = 0; hop <= maxHops; hop++) {
+            if (current == null || !current.toLowerCase().startsWith("https://")) return null;
+            HttpURLConnection conn = null;
+            try {
+                URI uri = new URI(current);
+                conn = (HttpURLConnection) uri.toURL().openConnection();
+                conn.setRequestMethod("GET");
+                conn.setInstanceFollowRedirects(false);
+                conn.setConnectTimeout(8000);
+                conn.setReadTimeout(8000);
+                int code = conn.getResponseCode();
+                if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                    String loc = conn.getHeaderField("Location");
+                    if (loc == null || loc.trim().isEmpty()) return null;
+                    current = uri.resolve(loc.trim()).toString();
+                    continue;
+                }
+                if (code >= 200 && code < 300) {
+                    try (InputStream is = conn.getInputStream()) {
+                        return BitmapFactory.decodeStream(is);
+                    }
+                }
+                return null;
+            } catch (Exception ignored) {
+                return null;
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        }
+        return null;
     }
 
     private void rebuildCarousel() {
@@ -458,6 +533,14 @@ public class MainActivity extends Activity {
                 emo.setGravity(Gravity.CENTER);
                 art.addView(emo, new FrameLayout.LayoutParams(
                         FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                if (ep.thumbUrl != null && ep.thumbUrl.startsWith("https://")) {
+                    ImageView iv = new ImageView(this);
+                    iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                    iv.setVisibility(View.GONE);
+                    art.addView(iv, new FrameLayout.LayoutParams(
+                            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                    loadRemoteThumbAsync(ep.thumbUrl, iv, emo, ep.episode, false);
+                }
             }
 
             TextView cornerBadge = new TextView(this);

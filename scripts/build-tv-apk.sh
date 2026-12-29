@@ -15,12 +15,12 @@ APP_MAIN="${ROOT}/tv-app/app/src/main"
 TEST_SRC="${ROOT}/tv-app/app/src/test/java"
 BUILD_DIR="${ROOT}/tv-app/build/offline-apk"
 OUT_DIR="${ROOT}/output/tv-app"
-APK_NAME="ChuDauHop-TuLap-TV-v1.0.0.apk"
+APK_NAME="ChuDauHop-TuLap-TV-v1.0.1.apk"
 
-KEYSTORE_DIR="${HOME}/.android"
-KEYSTORE="${KEYSTORE_DIR}/chudauhop-tv-sideload.jks"
-KEY_ALIAS="chudauhop_tv"
-KEY_PASS="chudauhop2026"
+# Local sideload testing keystore only (never used for Play Store production releases).
+KEYSTORE="${TV_KEYSTORE_PATH:-${HOME}/.android/chudauhop-tv-sideload.jks}"
+KEY_ALIAS="${TV_KEY_ALIAS:-chudauhop_tv}"
+KEY_PASS="${TV_KEYSTORE_PASS:-chudauhop2026}"
 
 if [[ "${1:-}" == "--regen" ]] || [[ ! -f "${APP_MAIN}/assets/episodes/tap-01/intro.mp4" ]] || [[ ! -f "${APP_MAIN}/assets/catalog.json" ]]; then
   echo "=== [1/7] Generating TV assets & catalog ==="
@@ -42,7 +42,12 @@ javac --release 11 -encoding UTF-8 -d "${BUILD_DIR}/test-classes" \
   "${APP_MAIN}/java/com/chudauhop/tulap/tv/data/ProfileManager.java" \
   "${TEST_SRC}/com/chudauhop/tulap/tv/CoreLogicTest.java"
 
-java -cp "${BUILD_DIR}/test-classes" com.chudauhop.tulap.tv.CoreLogicTest "${APP_MAIN}/assets/catalog.json"
+FEED_CAT="${OUT_DIR}/feed-catalog.json"
+if [[ -f "${FEED_CAT}" ]]; then
+  java -cp "${BUILD_DIR}/test-classes" com.chudauhop.tulap.tv.CoreLogicTest "${APP_MAIN}/assets/catalog.json" "${FEED_CAT}"
+else
+  java -cp "${BUILD_DIR}/test-classes" com.chudauhop.tulap.tv.CoreLogicTest "${APP_MAIN}/assets/catalog.json"
+fi
 
 echo "=== [3/7] Compiling Android resources with aapt2 ==="
 "${AAPT2}" compile --dir "${APP_MAIN}/res" -o "${BUILD_DIR}/res.zip"
@@ -55,8 +60,8 @@ echo "=== [3/7] Compiling Android resources with aapt2 ==="
   -0 .mp4 -0 .wav \
   --min-sdk-version 24 \
   --target-sdk-version 36 \
-  --version-code 1 \
-  --version-name 1.0.0 \
+  --version-code 2 \
+  --version-name 1.0.1 \
   --auto-add-overlay \
   "${BUILD_DIR}/res.zip"
 

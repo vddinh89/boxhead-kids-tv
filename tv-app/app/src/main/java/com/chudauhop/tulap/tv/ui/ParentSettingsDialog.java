@@ -198,6 +198,28 @@ public final class ParentSettingsDialog {
         TvUiHelper.attachFocusScale(syncBtn, 1.05f, sfx, null);
         actionRow.addView(syncBtn);
 
+        Button defaultBtn = new Button(activity);
+        defaultBtn.setText("↩  Mặc định");
+        defaultBtn.setAllCaps(false);
+        defaultBtn.setTextSize(14);
+        defaultBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        defaultBtn.setTextColor(TvUiHelper.COLOR_TEXT);
+        defaultBtn.setBackground(TvUiHelper.focusableBackground(
+                activity, 0xFF393463, 0xFF28244A, 0xFF7048E8, 0xFF5F3DC4, 14, 0xFF5B53A1));
+        LinearLayout.LayoutParams dLp = new LinearLayout.LayoutParams(
+                TvUiHelper.dp(activity, 140), TvUiHelper.dp(activity, 48));
+        dLp.rightMargin = TvUiHelper.dp(activity, 14);
+        defaultBtn.setLayoutParams(dLp);
+        defaultBtn.setOnClickListener(v -> {
+            if (sfx != null) sfx.playSelect();
+            profiles.resetRemoteFeedUrlToDefault();
+            feedInput.setText(ProfileManager.DEFAULT_REMOTE_FEED_URL);
+            syncStatus.setText("Đã khôi phục đường dẫn mặc định GitHub (tv-feed). Bấm Lưu & Đồng bộ!");
+            syncStatus.setTextColor(TvUiHelper.COLOR_GOLD);
+        });
+        TvUiHelper.attachFocusScale(defaultBtn, 1.05f, sfx, null);
+        actionRow.addView(defaultBtn);
+
         Button closeBtn = new Button(activity);
         closeBtn.setText("✓  Xong");
         closeBtn.setAllCaps(false);
@@ -208,7 +230,7 @@ public final class ParentSettingsDialog {
                 activity, TvUiHelper.COLOR_GOLD, TvUiHelper.COLOR_ORANGE,
                 0xFFFFE066, TvUiHelper.COLOR_GOLD, 14, 0xFFFFF3BF));
         closeBtn.setLayoutParams(new LinearLayout.LayoutParams(
-                TvUiHelper.dp(activity, 150), TvUiHelper.dp(activity, 48)));
+                TvUiHelper.dp(activity, 130), TvUiHelper.dp(activity, 48)));
         closeBtn.setOnClickListener(v -> {
             if (sfx != null) sfx.playSelect();
             dialog.dismiss();

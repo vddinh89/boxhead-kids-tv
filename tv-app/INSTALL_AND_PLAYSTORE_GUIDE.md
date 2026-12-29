@@ -1,88 +1,72 @@
-# Hướng Dẫn Cài Lên Smart TV & Đăng Ký Đưa Lên Google Play (2026)
+# Hướng Dẫn Cài Lên Smart TV & Tự Cập Nhật Tập Mới (2026)
 
 Ứng dụng: **Chú Đầu Hộp & Bé Cún Vàng — Phiêu Lưu Tự Lập** (`com.chudauhop.tulap.tv`)  
-File cài đặt sẵn: **`ChuDauHop-TuLap-TV-v1.0.0.apk`** (đã nhúng sẵn **Tập 1 HD 720p xem offline 100%**, bảng sưu tầm Ngôi Sao Tự Lập, hồ sơ bé, Cổng Phụ huynh toán học, hẹn giờ xem và danh sách 15 tập).
+Phiên bản mới nhất: **`ChuDauHop-TuLap-TV-v1.0.1.apk`** (`versionCode 2`, `targetSdk 36`, `minSdk 24`)
+
+---
+
+## Các đường dẫn GitHub đã gắn sẵn trong bản `v1.0.1`
+
+Repository: **`https://github.com/vddinh89/video-man`**
+- Nhánh mã nguồn sạch: **`kids-series-engine`**
+- Nhánh dữ liệu TV (tự động cập nhật, không làm nặng mã nguồn): **`tv-feed`**
+- Link **`catalog.json` mặc định (đã gắn cứng trong app):**  
+  `https://raw.githubusercontent.com/vddinh89/video-man/tv-feed/catalog.json`
+- Link tải trực tiếp file APK (cho app *Downloader* trên TV sau khi bật Public):  
+  `https://raw.githubusercontent.com/vddinh89/video-man/tv-feed/apk/ChuDauHop-TuLap-TV-latest.apk`
+- Link Chính sách Quyền riêng tư (sau khi bật GitHub Pages nhánh `tv-feed` / `/ (root)`):  
+  `https://vddinh89.github.io/video-man/privacy-policy.html`
+
+> **Bước kích hoạt 1 lần duy nhất (~10 giây) trên GitHub:**  
+> Hiện `vddinh89/video-man` đang để chế độ **Private**. Để TV nhà bạn tự tải `catalog.json` và stream video không cần đăng nhập:
+> 1. Vào **`https://github.com/vddinh89/video-man/settings`** → **Danger Zone → Change repository visibility → Public**.
+> 2. *(Khi chuẩn bị nộp Google Play)* Vào **Settings → Pages → Branch: `tv-feed`, Folder: `/ (root)` → Save** để kích hoạt link Privacy Policy công khai.
 
 ---
 
 ## Phần A — Thiết bị tương thích & 3 cách cài file APK lên TV
 
-### ✅ Thiết bị hỗ trợ
-- **Android TV / Google TV:** Sony, TCL, Casper, Xiaomi TV, Coocaa, Sharp, Philips chạy Android TV/Google TV.
+### Thiết bị hỗ trợ
+- **Android TV / Google TV:** Sony, TCL, Casper, Xiaomi TV, Coocaa, Sharp, Philips.
 - **TV Box / Stick:** Xiaomi Mi Box / TV Stick, FPT Play Box, Viettel TV360 Box (Android TV), Chromecast with Google TV, Amazon Fire TV Stick.
-- **Máy tính bảng / điện thoại Android** (cài thử nhanh được vì `leanback` không bắt buộc).
+- **Điện thoại / Máy tính bảng Android** (cài thử nhanh được vì `leanback` không bắt buộc).
 
-> ⚠️ **Lưu ý:** TV **Samsung (Tizen)** và **LG (WebOS)** đời gốc **không chạy file `.apk` Android**. Nếu nhà dùng TV Samsung/LG, hãy gắn thêm **TV Box / Chromecast with Google TV** (~600k–1,2 triệu) hoặc dùng file web `tap-01-tuong-tac.html` qua trình duyệt TV.
+> **Lưu ý:** TV **Samsung (Tizen)** và **LG (WebOS)** không chạy file `.apk` Android (cần gắn thêm TV Box / Chromecast with Google TV, hoặc mở file `tap-01-tuong-tac.html` qua trình duyệt TV).
 
-### Cách 1 — Cài bằng USB (dễ & ổn định nhất)
-1. Tải file `ChuDauHop-TuLap-TV-v1.0.0.apk` từ Google Drive vào máy tính, chép vào thư mục gốc của **USB** (định dạng FAT32/exFAT).
-2. Cắm USB vào cổng USB sau lưng TV.
-3. Trên TV, mở **CH Play (Google Play Store)** → cài app quản lý file như **FX File Explorer** hoặc **File Commander** hoặc **X-plore**.
-4. Mở **Cài đặt TV** → **Ứng dụng** → **Bảo mật & hạn chế** (hoặc *Truy cập ứng dụng đặc biệt*) → **Cài đặt ứng dụng không xác định** → Bật **Cho phép** cho app quản lý file vừa cài.
-5. Mở app quản lý file → vào USB → bấm chọn **`ChuDauHop-TuLap-TV-v1.0.0.apk`** → chọn **Cài đặt (Install)** → **Mở (Open)**!
+### Cách 1 — USB (dễ & ổn định nhất)
+1. Chép `ChuDauHop-TuLap-TV-v1.0.1.apk` vào USB (FAT32/exFAT) → cắm vào TV.
+2. Cài app quản lý file (**FX File Explorer** hoặc **X-plore**) từ CH Play.
+3. Bật **Cài đặt TV → Ứng dụng → Bảo mật & hạn chế → Cài đặt ứng dụng không xác định** cho app đó.
+4. Mở USB → bấm **`ChuDauHop-TuLap-TV-v1.0.1.apk`** → **Cài đặt → Mở**. *(Nếu đang có bản `v1.0.0`, cài đè trực tiếp sẽ giữ nguyên toàn bộ Ngôi Sao và hồ sơ bé!)*
 
-### Cách 2 — Gửi không dây từ điện thoại sang TV (**Send Files to TV**)
-1. Cài app **Send Files to TV** trên cả **điện thoại Android** và **Android TV** (cùng mạng Wi-Fi).
-2. Trên điện thoại: tải file `.apk` về máy → mở *Send Files to TV* → chọn **Send** → chọn `ChuDauHop-TuLap-TV-v1.0.0.apk` → chọn tên TV.
-3. Trên TV: mở *Send Files to TV* → chọn **Receive** → nhận xong bấm vào file → **Cài đặt** (nếu TV hỏi quyền, bật *Cho phép cài từ nguồn không xác định* cho *Send Files to TV*).
+### Cách 2 — Không dây từ điện thoại (*Send Files to TV*)
+1. Cài **Send Files to TV** trên cả điện thoại Android và TV (cùng Wi-Fi).
+2. Gửi `ChuDauHop-TuLap-TV-v1.0.1.apk` sang TV → bấm **Cài đặt**.
 
-### Cách 3 — Tải trực tiếp trên TV bằng **Downloader by AFTVnews**
-1. Trên TV, vào CH Play cài app **Downloader by AFTVnews** (logo màu cam).
-2. Bật quyền *Cài đặt ứng dụng không xác định* cho Downloader.
-3. Tạo link tải trực tiếp HTTPS cho file APK (ví dụ upload lên GitHub Releases công khai của repo hoặc máy chủ HTTPS) rồi nhập vào ô URL của Downloader → TV tự tải về và bật hộp thoại cài đặt.
-
-### Điều khiển trên Remote TV
-- **Trang chủ:** `◀ ▶` chọn tập · `▲` lên thanh menu (Hồ sơ bé / Sưu Tầm Sao / Phụ huynh) · `OK` xem ngay.
-- **Khi đang xem đoạn mở đầu:** `OK` để tạm dừng / bỏ qua đến màn chọn A/B · `BACK` để về trang chủ.
-- **Tại màn hình chọn A / B:** **`◀` (Trái) = Chọn A** · **`▶` (Phải) = Chọn B** · **`OK` = Xác nhận** (hỗ trợ cả phím số `1` / `2` nếu remote có bàn phím số).
+### Cách 3 — Tải trực tiếp trên TV (*Downloader by AFTVnews*)
+Sau khi bật **Public** cho `vddinh89/video-man`, mở app **Downloader** trên TV và nhập thẳng:  
+`https://raw.githubusercontent.com/vddinh89/video-man/tv-feed/apk/ChuDauHop-TuLap-TV-latest.apk`
 
 ---
 
-## Phần B — Tự động cập nhật tập mới hằng ngày (không cần cài lại APK)
+## Phần B — Thêm tập mới KHÔNG cần build lại APK
 
-1. Mở app trên TV → chọn **`🔒 Phụ huynh`** → giải phép tính nhỏ (Parental Gate).
-2. Tại ô **Đường dẫn catalog.json (HTTPS)**, nhập link HTTPS tới file `catalog.json` (mẫu chuẩn nằm trong `tv-app/store-assets/tv-catalog-template.json`).
-3. Upload các file video `intro.mp4`, `branch_a.mp4`, `branch_b.mp4` của Tập 2, 3, ... lên host HTTPS (ví dụ **Cloudflare R2**, **Firebase Storage**, **AWS S3**, hoặc **GitHub Releases**) và cập nhật đường dẫn HTTPS trong `catalog.json`.
-4. Bấm **`🔄 Lưu & Đồng bộ tập mới`** — mỗi lần mở app sau này, tập mới sẽ tự xuất hiện trên TV mà **không phải build hay nộp duyệt lại app**!
+1. Render & đóng gói Tập `N` bình thường (`python3 scripts/kids-tts-timeline.py --episode N`, `kids-build-audio.py`, `render-kids-episode.py`, `package-kids-episode.py`).
+2. Chạy **1 lệnh duy nhất**:
+   ```bash
+   python3 scripts/publish-tv-episode.py --episode N
+   ```
+   Script sẽ tự nén 3 clip HD 720p (`intro.mp4`, `branch_a.mp4`, `branch_b.mp4`) + `thumbnail.jpg`, cập nhật `catalog.json` và đẩy lên nhánh **`tv-feed`** của `vddinh89/video-man`.
+3. Lần tiếp theo mở app **Chú Đầu Hộp TV v1.0.1**, TV **tự động tải `catalog.json` mới** và mở khóa Tập `N` cùng ảnh bìa 3D mà **không phải cài lại APK**!  
+   *(Cũng có thể vào **🔒 Phụ huynh → ↩ Mặc định → 🔄 Lưu & Đồng bộ tập mới** để ép làm mới ngay lập tức.)*
 
 ---
 
-## Phần C — Đăng ký tài khoản & Đưa ứng dụng lên Google Play (Cập nhật quy định 2026)
+## Phần C — Đăng ký tài khoản & Đưa lên Google Play (chuẩn 2026)
 
-### Bước 1: Đăng ký tài khoản Google Play Developer
-1. Truy cập **https://play.google.com/console/signup** và đăng nhập bằng Gmail bạn muốn sở hữu app.
-2. Nộp lệ phí đăng ký **$25 USD (một lần duy nhất)** bằng thẻ Visa/Mastercard quốc tế.
-3. Chọn loại tài khoản:
-   - **Tài khoản Cá nhân (Personal):** Chỉ cần CCCD/Hộ chiếu + xác minh địa chỉ. **Lưu ý quy định 2026:** tài khoản cá nhân tạo sau 13/11/2023 **bắt buộc chạy Closed Testing (Thử nghiệm kín) với ít nhất 12 người dùng (12 Gmail khác nhau) cài và giữ app liên tục trong 14 ngày** rồi mới được nộp đơn mở Production công khai.
-   - **Tài khoản Tổ chức / Doanh nghiệp (Organization):** Cần giấy phép kinh doanh & mã **D-U-N-S** miễn phí từ Dun & Bradstreet (mất vài ngày–2 tuần), **được miễn** yêu cầu 12 tester / 14 ngày.
-
-### Bước 2: Đóng gói file phát hành `.aab` bằng Android Studio
-Google Play yêu cầu tải lên **`.aab` (Android App Bundle)** thay vì `.apk` cho ứng dụng mới:
-1. Cài **Android Studio** trên máy tính Windows/Mac.
-2. Kéo code nhánh `kids-series-engine`, mở thư mục **`tv-app/`** (đã có sẵn `settings.gradle`, `build.gradle`, `app/build.gradle` cấu hình **`targetSdk 36`** — đạt chuẩn 2026 cho cả Android TV lẫn điện thoại/máy tính bảng).
-3. Sao chép các file media vào `tv-app/app/src/main/assets/` (chạy `python3 scripts/generate-tv-assets.py`).
-4. Vào **Build → Generate Signed Bundle / APK → Android App Bundle (`.aab`)** → tạo file **Upload Keystore** riêng (cất giữ an toàn, **KHÔNG** đẩy lên GitHub!) → bật **Play App Signing** khi tạo app trên Play Console.
-
-> **Lưu ý:** File `ChuDauHop-TuLap-TV-v1.0.0.apk` được ký bằng khóa sideload thử nghiệm để cài thẳng lên TV; khi phát hành chính thức lên Google Play, hãy ký lại bằng Upload Keystore của riêng bạn!
-
-### Bước 3: Bật Android TV & tải tài nguyên lên Play Console
-Tất cả tài nguyên đồ họa và chính sách bảo mật **đã được tạo sẵn** trong thư mục Drive `TV-App-Android`:
-1. **Bật form factor Android TV:** *Test and release → Advanced settings → Form factors → Add form factor → **Android TV***.
-2. **Đồ họa cửa hàng (Store Listing):**
-   - App icon (`512×512`): `icon_512.png`
-   - TV Banner (`1280×720`): `tv_banner_1280x720.png`
-   - Feature Graphic (`1024×500`): `feature_graphic_1024x500.png`
-   - Ảnh chụp màn hình TV (`16:9`, tối thiểu 2 ảnh — chụp trực tiếp từ TV sau khi cài thử).
-3. **Chính sách Quyền riêng tư (Privacy Policy):** Đưa file `privacy-policy.html` lên một URL HTTPS công khai miễn phí (nhanh nhất là **GitHub Pages** hoặc Netlify), rồi dán URL vào mục *App content → Privacy policy*.
-
-### Bước 4: Tuân thủ Chính sách Trẻ em (**Google Play Families Policy**)
-Khi chọn đối tượng mục tiêu có **trẻ em (ví dụ: 5 tuổi trở xuống, 6–8 tuổi)**, kiểm tra nhanh các mục sau trong *App content*:
-- **Target audience & content:** Chọn nhóm tuổi trẻ em phù hợp; không bật quảng cáo.
-- **Data safety:** Khai báo *"Không thu thập dữ liệu, không chia sẻ dữ liệu bên thứ ba"*.
-- **Content rating (IARC):** Trả lời bảng hỏi — không bạo lực, không chat, không mua hàng → thường đạt nhãn **PEGI 3 / Everyone (Mọi lứa tuổi)**.
-- **Parental Gate (Cổng Phụ huynh):** Đã tích hợp sẵn câu hỏi phép nhân trước khi vào *Cài đặt Phụ huynh*!
-- **Bản quyền nhạc nền:** Giữ nguyên ghi công *Kevin MacLeod (incompetech.com), CC BY 4.0* trong mô tả cửa hàng.
-
-### Bước 5: Lưu ý tiến độ duyệt Android TV
-- Tạo bản phát hành ở track **Internal testing / Closed testing** (12 tester × 14 ngày nếu là tài khoản Cá nhân).
-- Sau khi gửi duyệt Production + Android TV Quality Review, Google thường duyệt trong **3–7 ngày làm việc** (nhóm app trẻ em & Android TV có thể mất thêm vài ngày để nhân viên kiểm tra remote D-pad, banner 1280×720, không cắt biên overscan).
+1. **Đăng ký Google Play Developer:** `https://play.google.com/console/signup` (phí **$25 USD một lần duy nhất**).
+   - **Cá nhân (Personal):** Xác minh CCCD/Hộ chiếu; tài khoản tạo sau 13/11/2023 bắt buộc chạy **Closed Testing ≥ 12 tester liên tục trong 14 ngày** trước khi mở Production.
+   - **Tổ chức / Doanh nghiệp (Organization):** Cần giấy phép & mã **D-U-N-S**, được miễn 12 tester / 14 ngày.
+2. **Đóng gói file `.aab`:** Mở thư mục `tv-app/` bằng **Android Studio** (đã cấu hình sẵn `targetSdk 36`, `versionCode 2`), chạy `python3 scripts/generate-tv-assets.py`, rồi vào **Build → Generate Signed Bundle / APK → Android App Bundle (`.aab`)** với Upload Keystore riêng & bật **Play App Signing**.
+3. **Bật Android TV & điền hồ sơ:** *Advanced settings → Form factors → **Android TV***; dùng sẵn `icon_512.png`, `tv_banner_1280x720.png`, `feature_graphic_1024x500.png` (trong Google Drive `TV-App-Android`), ≥ 2 ảnh chụp màn hình TV 16:9, và URL `https://vddinh89.github.io/video-man/privacy-policy.html`.
+4. **Tuân thủ Families Policy:** Không quảng cáo, không chat, không IAP, Data safety *"Không thu thập dữ liệu"*, Cổng Phụ huynh toán học đã tích hợp sẵn, giữ ghi công CC BY 4.0 cho nhạc nền (*Kevin MacLeod, incompetech.com*).

@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
@@ -71,7 +72,7 @@ public final class CatalogRepository {
         new Thread(() -> {
             HttpURLConnection conn = null;
             try {
-                URL url = new URL(httpsUrl.trim());
+                URL url = new URI(httpsUrl.trim()).toURL();
                 conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("GET");
                 conn.setConnectTimeout(TIMEOUT_MS);
