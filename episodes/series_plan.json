@@ -19,30 +19,47 @@
       "branchBLabel": "NẾU CHỌN B: CHƠI THÊM 5 PHÚT",
       "branchALabel": "NẾU CHỌN A: DỌN PHÒNG TRƯỚC",
       "badgeTitle": "SIÊU SAO GỌN GÀNG",
+      "moralSummary": "Xong việc trước — Chơi càng vui, càng an toàn!",
       "lines": {
+        "intro": {
+          "text": "Chào các bạn nhỏ! Hôm nay Chú Đầu Hộp và Bé Cún Vàng đang chơi trong phòng ngủ nhỏ xinh.",
+          "captions": ["Chào các bạn nhỏ thân yêu!", "Hai bạn đang ở trong phòng ngủ nhỏ."]
+        },
         "hook": {
-          "text": "Chiều rồi, đồ chơi bày khắp sàn nhưng máy game vẫn réo gọi Chú Đầu Hộp!",
+          "text": "Chiều rồi, đồ chơi bày khắp sàn nhưng máy game vẫn réo gọi Chú Đầu Hộp chơi mãi không ngừng!",
           "captions": ["Chiều rồi, đồ chơi bày khắp sàn,", "mà máy game vẫn réo gọi Đầu Hộp!"]
         },
         "dilemma": {
-          "text": "Bé Cún Vàng khẽ hích chân nhắc dọn phòng trước khi trời tối.",
-          "captions": ["Bé Cún Vàng khẽ hích chân nhắc", "dọn phòng trước khi trời tối."]
+          "text": "Bé Cún Vàng khẽ hích chân nhắc bạn nhỏ dọn phòng gọn gàng trước khi trời tối hẳn.",
+          "captions": ["Bé Cún Vàng khẽ hích chân nhắc", "dọn phòng gọn trước khi trời tối."]
         },
         "choice_prompt": {
           "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Ối! Càng chơi thêm càng lộn xộn, giẫm trúng khối gỗ nảy tưng tưng! Bé Cún cũng bị vùi luôn rồi!",
-          "captions": ["Ối! Càng chơi càng lộn xộn,", "giẫm khối gỗ nảy tưng tưng!", "Bé Cún cũng bị vùi luôn rồi!"]
+          "text": "Ối! Càng chơi thêm càng lộn xộn, Đầu Hộp giẫm trúng khối gỗ nảy tưng tưng rồi ngã bịch!",
+          "captions": ["Ối! Càng chơi càng lộn xộn,", "giẫm khối gỗ nảy tưng tưng!", "Rồi ngã bịch xuống thảm luôn!"]
+        },
+        "branch_b_lesson": {
+          "text": "Chỉ năm phút thôi mà cả phòng ngập đồ chơi, Bé Cún bị vùi chẳng thấy lối đi đâu nữa!",
+          "captions": ["Chỉ năm phút mà phòng ngập đồ chơi,", "Bé Cún chẳng thấy lối đi nữa!"]
         },
         "branch_a": {
-          "text": "Hay quá! Hai bạn cất vội đồ chơi vào rương, phòng thoáng sạch lấp lánh, nhận ngay Ngôi Sao Tự Lập!",
-          "captions": ["Hay quá! Hai bạn cất đồ vào rương,", "phòng sạch thoáng sáng lấp lánh,", "nhận ngay Ngôi Sao Tự Lập!"]
+          "text": "Hay quá! Chú Đầu Hộp tắt máy ngay, cùng Bé Cún cất từng khối gỗ gọn gàng vào rương!",
+          "captions": ["Hay quá! Đầu Hộp tắt máy ngay,", "cùng Bé Cún cất đồ vào rương!"]
+        },
+        "branch_a_reward": {
+          "text": "Căn phòng sạch thoáng sáng lấp lánh, hai bạn reo vui đón Ngôi Sao Tự Lập vàng rực rỡ!",
+          "captions": ["Căn phòng sạch thoáng lấp lánh,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "moral": {
+          "text": "Bé nhớ nhé, câu chuyện nhắc chúng mình rằng làm xong việc nhỏ trước sẽ giúp phòng an toàn và sạch đẹp. Khi không còn lo lắng việc dang dở, bé chơi vui hơn và tự hào về bản thân hơn đấy!",
+          "captions": ["Xong việc nhỏ giúp phòng an toàn,", "lại sạch đẹp và gọn gàng hơn!", "Hết lo việc dang dở nữa rồi,", "bé chơi vui và thật tự hào!"]
         },
         "takeaway": {
-          "text": "Chơi vui nhưng cất đúng chỗ! Hẹn gặp bé ở tập tiếp theo nhé!",
-          "captions": ["Chơi vui nhưng cất đúng chỗ!", "Hẹn gặp bé ở tập tiếp theo nhé!"]
+          "text": "Tối nay chơi xong, bé nhớ cất đồ chơi đúng chỗ nhé! Hẹn gặp bé ở tập tiếp theo!",
+          "captions": ["Chơi xong nhớ cất đồ đúng chỗ nhé!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -60,13 +77,18 @@
       "branchBLabel": "NẾU CHỌN B: XEM THÊM MỘT TẬP",
       "branchALabel": "NẾU CHỌN A: LÀM VIỆC NHÀ TRƯỚC",
       "badgeTitle": "DŨNG SĨ CHĂM CHỈ",
+      "moralSummary": "Làm xong việc nhà rồi xem tivi càng thích!",
       "lines": {
+        "intro": {
+          "text": "Chào mừng bé đến phòng khách ấm cúng của Chú Đầu Hộp và người bạn Bé Cún Vàng đáng yêu!",
+          "captions": ["Chào mừng bé đến phòng khách ấm cúng,", "cùng Chú Đầu Hộp và Bé Cún Vàng!"]
+        },
         "hook": {
-          "text": "Hoạt hình trên tivi hay quá chừng, mà gối và sách vẫn rơi đầy sofa!",
+          "text": "Phim hoạt hình trên tivi hay quá chừng, mà gối và sách vẫn rơi vương vãi đầy ghế sofa!",
           "captions": ["Hoạt hình trên tivi hay quá chừng,", "mà gối sách rơi đầy sofa!"]
         },
         "dilemma": {
-          "text": "Bé Cún Vàng mang chiếc gối nhỏ lại gần, mắt long lanh chờ bạn nhỏ.",
+          "text": "Bé Cún Vàng tha chiếc gối nhỏ lại gần, mắt long lanh chờ bạn Đầu Hộp cùng xếp gọn.",
           "captions": ["Bé Cún mang gối nhỏ lại gần,", "mắt long lanh chờ bạn nhỏ."]
         },
         "choice_prompt": {
@@ -74,16 +96,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Ôi chao! Xem mãi quên giờ, vấp cả chồng gối ngã bật ngửa, còn hết giờ chơi ngoài sân mất tiêu!",
-          "captions": ["Ôi! Xem mãi quên cả giờ,", "vấp chồng gối ngã bật ngửa,", "hết mất giờ chơi ngoài sân!"]
+          "text": "Ôi chao! Xem mãi quên cả giờ giấc, đứng dậy vội vàng vấp chồng gối ngã bật ngửa lên thảm!",
+          "captions": ["Ôi! Xem mãi quên cả giờ giấc,", "vấp chồng gối ngã bật ngửa!"]
+        },
+        "branch_b_lesson": {
+          "text": "Trời tối dần rồi mà phòng vẫn bừa bộn, cả hai hết luôn giờ ra sân chạy nhảy vui vẻ!",
+          "captions": ["Trời tối mà phòng vẫn bừa bộn,", "hết mất giờ chạy nhảy vui vẻ!"]
         },
         "branch_a": {
-          "text": "Tuyệt vời! Tắt tivi đúng lúc, xếp gối gọn gàng, phòng khách sáng bừng niềm vui và có Ngôi Sao Tự Lập!",
-          "captions": ["Tuyệt vời! Tắt tivi đúng lúc,", "xếp gối gọn, phòng khách sáng bừng,", "nhận ngay Ngôi Sao Tự Lập!"]
+          "text": "Tuyệt vời! Đầu Hộp tắt tivi đúng lúc, cùng Bé Cún xếp gối ngay ngắn và cất sách gọn!",
+          "captions": ["Tuyệt vời! Tắt tivi đúng lúc,", "cùng nhau xếp gối cất sách gọn!"]
+        },
+        "branch_a_reward": {
+          "text": "Phòng khách sáng bừng niềm vui, cả hai cùng vỗ tay đón Ngôi Sao Tự Lập lấp lánh!",
+          "captions": ["Phòng khách sáng bừng niềm vui,", "đón Ngôi Sao Tự Lập lấp lánh!"]
+        },
+        "moral": {
+          "text": "Qua câu chuyện này, bé hiểu rằng biết dừng đúng lúc giúp mình làm chủ thời gian thật giỏi. Làm xong việc nhà trước thì lúc nghỉ ngơi xem phim sẽ thoải mái và vui gấp đôi!",
+          "captions": ["Biết dừng đúng lúc thật là giỏi,", "bé làm chủ thời gian của mình!", "Làm xong việc nhà trước rồi nghỉ,", "niềm vui sẽ nhân gấp đôi luôn!"]
         },
         "takeaway": {
-          "text": "Làm xong việc nhà rồi xem tivi càng thích! Hẹn gặp bé tập sau!",
-          "captions": ["Làm xong rồi xem càng thích!", "Hẹn gặp bé ở tập tiếp theo!"]
+          "text": "Hôm nay bé thử phụ nhà xếp gối gọn nhé! Hẹn gặp bé ở tập tiếp theo!",
+          "captions": ["Hôm nay bé phụ xếp gối gọn nhé!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -101,30 +135,47 @@
       "branchBLabel": "NẾU CHỌN B: ĐỂ MAI HÃY HỌC",
       "branchALabel": "NẾU CHỌN A: MỞ SÁCH KHÁM PHÁ",
       "badgeTitle": "NHÀ THÁM HIỂM TÍ HON",
+      "moralSummary": "Học mỗi ngày một chút — Nhẹ nhàng mà giỏi nhanh!",
       "lines": {
+        "intro": {
+          "text": "Chào các bạn nhỏ! Hôm nay Chú Đầu Hộp và Bé Cún Vàng đang ngồi tại góc bàn học xinh xắn.",
+          "captions": ["Chào các bạn nhỏ ham học!", "Hai bạn đang ở góc bàn học xinh."]
+        },
         "hook": {
-          "text": "Trên bàn có quyển sách đầy điều kỳ diệu, nhưng chiếc máy cầm tay cứ nhấp nháy!",
+          "text": "Trên bàn có quyển sách đầy điều kỳ diệu, nhưng chiếc máy cầm tay cứ nhấp nháy rủ rê mãi!",
           "captions": ["Quyển sách đầy điều kỳ diệu,", "nhưng chiếc máy cứ nhấp nháy!"]
         },
         "dilemma": {
-          "text": "Chú Đầu Hộp gãi đầu: mở sách khám phá hay lười học thêm chút nữa đây?",
-          "captions": ["Đầu Hộp gãi đầu phân vân:", "mở sách hay lười học đây?"]
+          "text": "Chú Đầu Hộp gãi đầu phân vân: mở sách khám phá ngay hay để mai rồi hãy học đây nhỉ?",
+          "captions": ["Đầu Hộp gãi đầu phân vân:", "mở sách hay để mai hãy học?"]
         },
         "choice_prompt": {
           "text": "Con chọn A hay B? Nhấn chọn trong năm giây nhé!",
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Trời ơi! Để mai dồn lại thành núi bài tập cao ngất, bút chì lăn lốc cốc khắp cả sàn luôn!",
+          "text": "Trời ơi! Để mai dồn lại thành núi bài tập cao ngất, bút chì lăn lốc cốc khắp cả sàn!",
           "captions": ["Trời ơi! Núi bài tập cao ngất,", "bút chì lăn lốc cốc khắp sàn!"]
         },
+        "branch_b_lesson": {
+          "text": "Nhìn chồng vở cao hơn cả đầu, Đầu Hộp rối tung lên chẳng biết bắt đầu từ trang nào nữa!",
+          "captions": ["Chồng vở cao quá cả đầu luôn,", "rối tung chẳng biết học trang nào!"]
+        },
         "branch_a": {
-          "text": "Woa! Mỗi trang sách mở ra một bí mật vui, xếp gọn bàn học và bừng sáng Ngôi Sao Tự Lập!",
-          "captions": ["Woa! Sách mở ra bí mật vui,", "bàn học gọn gàng tinh tươm,", "bừng sáng Ngôi Sao Tự Lập!"]
+          "text": "Woa! Đầu Hộp vui vẻ mở sách khám phá từng trang hay, xếp bút màu ngay ngắn thật đẹp!",
+          "captions": ["Woa! Sách mở ra bí mật vui,", "bút màu xếp ngay ngắn thật đẹp!"]
+        },
+        "branch_a_reward": {
+          "text": "Bàn học tinh tươm sáng bừng, hai bạn hân hoan giơ tay đón Ngôi Sao Tự Lập vàng óng!",
+          "captions": ["Bàn học tinh tươm sáng bừng,", "đón Ngôi Sao Tự Lập vàng óng!"]
+        },
+        "moral": {
+          "text": "Câu chuyện nhỏ nhắn gửi bé rằng việc khó không đáng sợ nếu ta làm từng chút mỗi ngày. Càng trì hoãn việc càng nặng, còn chăm chỉ sớm sẽ giúp bé học nhẹ nhàng và thông minh hơn!",
+          "captions": ["Việc khó chẳng hề đáng sợ đâu,", "chỉ cần làm từng chút mỗi ngày!", "Chăm chỉ sớm giúp học nhẹ nhàng,", "bé thêm thông minh và tự tin!"]
         },
         "takeaway": {
-          "text": "Học mỗi ngày một chút sẽ thật giỏi! Hẹn gặp bé tập tiếp theo!",
-          "captions": ["Học mỗi ngày một chút thật vui!", "Hẹn gặp bé ở tập sau nhé!"]
+          "text": "Hôm nay bé mở sách khám phá một trang mới nhé! Hẹn gặp bé tập sau!",
+          "captions": ["Hôm nay khám phá một trang sách nhé!", "Hẹn gặp bé ở tập sau nhé!"]
         }
       }
     },
@@ -142,13 +193,18 @@
       "branchBLabel": "NẾU CHỌN B: BỎ QUA RỬA TAY",
       "branchALabel": "NẾU CHỌN A: SẠCH SẼ THƠM THO",
       "badgeTitle": "HIỆP SĨ SẠCH SẼ",
+      "moralSummary": "Giữ sạch mỗi ngày — Cơ thể khỏe, nhà luôn thơm!",
       "lines": {
+        "intro": {
+          "text": "Xin chào các bạn nhỏ! Hôm nay Chú Đầu Hộp và Bé Cún Vàng đang ghé góc bếp nhỏ tươi vui.",
+          "captions": ["Xin chào các bạn nhỏ!", "Hai bạn đang ở góc bếp nhỏ vui."]
+        },
         "hook": {
-          "text": "Vừa chơi cát xong, hai tay lấm lem mà đĩa bánh thơm đã chờ trên bàn!",
+          "text": "Vừa chơi ngoài sân xong, đôi tay còn lấm lem mà đĩa bánh thơm phức đã chờ sẵn trên bàn!",
           "captions": ["Vừa chơi xong, tay còn lấm lem,", "mà bánh thơm đã chờ trên bàn!"]
         },
         "dilemma": {
-          "text": "Bé Cún Vàng vẫy đuôi cạnh bồn rửa đầy bong bóng xà phòng lấp lánh.",
+          "text": "Bé Cún Vàng vẫy đuôi cạnh bồn rửa đầy bong bóng xà phòng lấp lánh nhắc bạn rửa tay.",
           "captions": ["Bé Cún vẫy đuôi cạnh bồn rửa", "đầy bong bóng xà phòng xinh!"]
         },
         "choice_prompt": {
@@ -156,16 +212,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Ái chà! Vết bẩn dính khắp bàn, cốc và cả mũi Bé Cún, giờ phải lau dọn gấp đôi luôn!",
-          "captions": ["Ái chà! Vết bẩn dính khắp nơi,", "giờ phải lau dọn gấp đôi luôn!"]
+          "text": "Ái chà! Vết bẩn dính lem hết cả bàn ăn, chiếc cốc xinh và cả chóp mũi Bé Cún luôn!",
+          "captions": ["Ái chà! Vết bẩn dính khắp bàn,", "lem cả chóp mũi Bé Cún luôn!"]
+        },
+        "branch_b_lesson": {
+          "text": "Bánh chưa kịp ngon mà cả góc bếp đã lấm lem, giờ hai bạn phải lau dọn gấp đôi!",
+          "captions": ["Bánh chưa ngon mà bếp lấm lem,", "giờ phải lau dọn gấp đôi luôn!"]
         },
         "branch_a": {
-          "text": "Bong bóng bay rộn ràng! Tay sạch thơm tho, góc bếp gọn gàng và nhận ngay Ngôi Sao Tự Lập!",
-          "captions": ["Bong bóng bay thật rộn ràng!", "Tay sạch thơm, bếp gọn gàng,", "nhận ngay Ngôi Sao Tự Lập!"]
+          "text": "Bong bóng bay rộn ràng! Đầu Hộp xoa bọt rửa tay kỹ càng rồi lau bàn ăn sạch bóng!",
+          "captions": ["Bong bóng bay thật rộn ràng!", "Tay sạch thơm, bàn ăn sạch bóng!"]
+        },
+        "branch_a_reward": {
+          "text": "Góc bếp gọn gàng thơm tho quá, hai bạn nhận ngay Ngôi Sao Tự Lập sáng ngời!",
+          "captions": ["Góc bếp gọn gàng thơm tho quá,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "moral": {
+          "text": "Ý nghĩa câu chuyện rất giản dị: đôi tay sạch sẽ là chiếc khiên nhỏ bảo vệ bụng khỏe mạnh mỗi ngày. Giữ vệ sinh sạch sẽ giúp bé luôn vui tươi và giữ ngôi nhà lúc nào cũng thơm tho!",
+          "captions": ["Đôi tay sạch như chiếc khiên nhỏ,", "bảo vệ bé luôn thật khỏe mạnh!", "Giữ vệ sinh giúp bé vui tươi,", "và ngôi nhà lúc nào cũng thơm!"]
         },
         "takeaway": {
-          "text": "Sạch sẽ giúp bé luôn khỏe mạnh! Hẹn gặp bé ở tập tiếp theo!",
-          "captions": ["Sạch sẽ giúp bé luôn khỏe!", "Hẹn gặp bé ở tập sau nhé!"]
+          "text": "Trước khi ăn, bé nhớ rửa tay bằng xà phòng nhé! Hẹn gặp bé tập sau!",
+          "captions": ["Trước khi ăn nhớ rửa tay sạch nhé!", "Hẹn gặp bé ở tập sau nhé!"]
         }
       }
     },
@@ -183,13 +251,18 @@
       "branchBLabel": "NẾU CHỌN B: ĐỂ TUNG TÓE",
       "branchALabel": "NẾU CHỌN A: GẤP CHĂN GỌN GÀNG",
       "badgeTitle": "CHỦ NHÂN GỌN GÀNG",
+      "moralSummary": "Khởi đầu gọn gàng — Cả ngày đều vui vẻ!",
       "lines": {
+        "intro": {
+          "text": "Chào buổi sáng các bạn nhỏ! Chú Đầu Hộp và Bé Cún Vàng vừa thức dậy trong căn phòng ấm áp.",
+          "captions": ["Chào buổi sáng các bạn nhỏ!", "Hai bạn vừa thức dậy thật tươi."]
+        },
         "hook": {
-          "text": "Nắng mai gõ cửa rồi, chiếc chăn nhỏ vẫn cuộn tròn như chú sâu lười!",
+          "text": "Nắng mai gõ cửa rồi mà chiếc chăn nhỏ vẫn cuộn tròn trên giường như một chú sâu lười!",
           "captions": ["Nắng mai gõ cửa phòng rồi,", "chăn vẫn cuộn như chú sâu lười!"]
         },
         "dilemma": {
-          "text": "Chú Đầu Hộp nên gấp chăn trước hay chạy đi chơi luôn đây nhỉ?",
+          "text": "Đầu Hộp phân vân: gấp chăn gọn gàng trước hay chạy vội ra chơi cùng bạn ngay bây giờ?",
           "captions": ["Gấp chăn ngay khi thức dậy,", "hay chạy đi chơi luôn đây nhỉ?"]
         },
         "choice_prompt": {
@@ -197,16 +270,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Bộp! Chạy vội vướng chăn ngã nhào xuống thảm, đồ chơi bay tứ tung hài ơi là hài!",
+          "text": "Bộp! Chạy vội vướng ngay mép chăn ngã nhào xuống thảm, đồ chơi xung quanh bay tứ tung!",
           "captions": ["Bộp! Vướng chăn ngã nhào xuống thảm,", "đồ chơi bay tung tóe luôn!"]
         },
+        "branch_b_lesson": {
+          "text": "Chiếc giường rối bù làm căn phòng chật hẳn lại, buổi sáng bỗng mất vui rồi nè!",
+          "captions": ["Giường rối bù làm phòng chật lại,", "buổi sáng bỗng mất vui mất rồi!"]
+        },
         "branch_a": {
-          "text": "Chỉ một phút thôi, giường êm ngay ngắn, cả căn phòng tươi tắn đón Ngôi Sao Tự Lập!",
-          "captions": ["Chỉ một phút, giường êm ngay ngắn,", "phòng tươi tắn đón Ngôi Sao Tự Lập!"]
+          "text": "Chỉ mất một phút thôi, Chú Đầu Hộp vuốt chăn phẳng phiu, đặt gối xinh thật ngay ngắn!",
+          "captions": ["Chỉ một phút vuốt chăn phẳng phiu,", "đặt gối xinh thật ngay ngắn!"]
+        },
+        "branch_a_reward": {
+          "text": "Cả căn phòng bừng sáng tươi tắn, hai bạn hào hứng đón Ngôi Sao Tự Lập rạng ngời!",
+          "captions": ["Căn phòng bừng sáng tươi tắn,", "đón Ngôi Sao Tự Lập rạng ngời!"]
+        },
+        "moral": {
+          "text": "Câu chuyện nhắc bé rằng một việc nhỏ gọn gàng mỗi sáng giống như bước thắng lợi đầu tiên trong ngày. Khi tự tay gấp chăn xong, bé sẽ thấy mình thật lớn và tràn đầy năng lượng!",
+          "captions": ["Gấp chăn sáng như thắng lợi đầu tiên,", "cho cả ngày mới đầy năng lượng!", "Tự tay làm việc nhỏ mỗi sáng,", "bé thấy mình lớn hơn mỗi ngày!"]
         },
         "takeaway": {
-          "text": "Buổi sáng gọn gàng, cả ngày vui vẻ! Hẹn gặp bé tập sau nhé!",
-          "captions": ["Sáng gọn gàng, cả ngày vui!", "Hẹn gặp bé tập sau nhé!"]
+          "text": "Sáng mai dậy, bé nhớ tự gấp chăn của mình nhé! Hẹn gặp bé tập sau!",
+          "captions": ["Sáng mai nhớ tự gấp chăn nhé!", "Hẹn gặp bé ở tập sau nhé!"]
         }
       }
     },
@@ -224,13 +309,18 @@
       "branchBLabel": "NẾU CHỌN B: VỨT BỪA LÊN GHẾ",
       "branchALabel": "NẾU CHỌN A: CẤT ĐÚNG CHỖ",
       "badgeTitle": "THÁM TỬ NGĂN NẮP",
+      "moralSummary": "Đồ vật có nhà — Cất đúng, tìm thật dễ!",
       "lines": {
+        "intro": {
+          "text": "Chào các bạn nhỏ! Chú Đầu Hộp và Bé Cún Vàng đang thư giãn ở phòng khách sáng sủa.",
+          "captions": ["Chào các bạn nhỏ thân mến!", "Hai bạn đang ở phòng khách sáng."]
+        },
         "hook": {
-          "text": "Đến giờ tắt tivi đi dạo rồi, mà điều khiển cứ nằm lăn lóc trên sàn!",
+          "text": "Đến giờ tắt tivi đi dạo rồi, mà chiếc điều khiển cứ nằm lăn lóc khắp nơi trên sàn!",
           "captions": ["Đến giờ tắt tivi rồi,", "mà điều khiển lăn lóc trên sàn!"]
         },
         "dilemma": {
-          "text": "Bé Cún Vàng chạy lại chiếc khay gỗ như muốn rủ bạn cất gọn.",
+          "text": "Bé Cún Vàng chạy lại cạnh chiếc khay gỗ nhỏ, như muốn rủ Đầu Hộp cất đồ đúng chỗ.",
           "captions": ["Bé Cún đứng cạnh chiếc khay gỗ,", "rủ Đầu Hộp cất gọn đồ."]
         },
         "choice_prompt": {
@@ -238,16 +328,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Ối! Đồ đạc lẫn vào nhau khiến cả hai tìm mãi không ra, nảy tưng tưng như trò trốn tìm!",
+          "text": "Ối! Đồ đạc vứt bừa lẫn hết vào nhau, cả hai nhảy tưng tưng lục tung mãi không thấy!",
           "captions": ["Ối! Đồ đạc lẫn hết vào nhau,", "tìm mãi không ra đâu mất tiêu!"]
         },
+        "branch_b_lesson": {
+          "text": "Tốn bao nhiêu thời gian đi tìm chỉ vì lúc trước không chịu đặt đồ về đúng khay gỗ!",
+          "captions": ["Tốn bao nhiêu công sức đi tìm,", "chỉ vì quên cất về đúng chỗ!"]
+        },
         "branch_a": {
-          "text": "Xong ngay! Mọi món đồ về đúng nhà của nó, sáng bừng Ngôi Sao Tự Lập rực rỡ!",
-          "captions": ["Mọi món đồ về đúng chỗ,", "sáng bừng Ngôi Sao Tự Lập!"]
+          "text": "Xong ngay! Đầu Hộp nhẹ tay đặt điều khiển và từng món đồ trở về đúng chiếc khay xinh!",
+          "captions": ["Mọi món đồ về đúng khay xinh,", "phòng khách gọn đẹp ngay tức thì!"]
+        },
+        "branch_a_reward": {
+          "text": "Ngôi nhà ngăn nắp sáng bừng, hai bạn vui sướng nhận Ngôi Sao Tự Lập rực rỡ!",
+          "captions": ["Ngôi nhà ngăn nắp sáng bừng,", "nhận Ngôi Sao Tự Lập rực rỡ!"]
+        },
+        "moral": {
+          "text": "Mỗi món đồ đều có một ngôi nhà riêng, giống như chúng mình vậy! Khi bé cất đồ đúng chỗ sau khi dùng, lần sau cần đến sẽ tìm thấy ngay và chẳng còn phải loay hoay nữa!",
+          "captions": ["Mỗi món đồ đều có nhà riêng,", "cất đúng chỗ giữ nhà ngăn nắp!", "Lần sau cần là thấy liền tay,", "chẳng tốn công tìm kiếm nữa đâu!"]
         },
         "takeaway": {
-          "text": "Đồ vật cũng thích về đúng nhà đấy! Hẹn gặp bé tập tiếp!",
-          "captions": ["Đồ vật cũng thích về đúng nhà!", "Hẹn gặp bé ở tập tiếp!"]
+          "text": "Bé nhớ kiểm tra đồ quanh mình đã về đúng chỗ chưa nhé! Hẹn gặp tập sau!",
+          "captions": ["Nhớ đưa đồ về đúng chỗ nhé!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -265,13 +367,18 @@
       "branchBLabel": "NẾU CHỌN B: BỎ DỞ ĐỂ CHƠI GAME",
       "branchALabel": "NẾU CHỌN A: LÀM XONG RỒI CHƠI",
       "badgeTitle": "NGÔI SAO KIÊN TRÌ",
+      "moralSummary": "Làm xong đến nơi đến chốn — Niềm vui trọn vẹn!",
       "lines": {
+        "intro": {
+          "text": "Xin chào các họa sĩ nhí! Hôm nay Chú Đầu Hộp và Bé Cún Vàng đang vẽ tại bàn học.",
+          "captions": ["Xin chào các họa sĩ nhí!", "Hai bạn đang vẽ tại bàn học."]
+        },
         "hook": {
-          "text": "Bức tranh đang tô dở rất đẹp, thì tiếng chuông game lại kêu tí tách!",
+          "text": "Bức tranh đang tô dở đẹp ơi là đẹp, thì tiếng chuông máy game lại kêu tí tách rủ rê!",
           "captions": ["Bức tranh đang tô dở rất đẹp,", "thì máy game lại kêu tí tách!"]
         },
         "dilemma": {
-          "text": "Bé Cún Vàng nghiêng đầu cổ vũ Đầu Hộp kiên trì hoàn thành.",
+          "text": "Bé Cún Vàng nghiêng đầu cổ vũ bạn nhỏ kiên trì hoàn thành nốt nét màu cuối cùng.",
           "captions": ["Bé Cún nghiêng đầu cổ vũ,", "bạn nhỏ có kiên trì không?"]
         },
         "choice_prompt": {
@@ -279,16 +386,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Chà! Chạy qua chạy lại làm đổ cả hộp bút màu, bức tranh bị lem một vệt to đùng!",
+          "text": "Chà! Vội chạy qua chạy lại làm đổ cả hộp bút màu, bức tranh bị lem một vệt to đùng!",
           "captions": ["Chà! Đổ mất cả hộp bút màu,", "bức tranh lem một vệt to đùng!"]
         },
+        "branch_b_lesson": {
+          "text": "Bức tranh chẳng xong mà game cũng chẳng vui, Đầu Hộp tiếc ngẩn ngơ nhìn trang giấy lem!",
+          "captions": ["Tranh chẳng xong, chơi chẳng vui,", "tiếc ngẩn ngơ nhìn trang giấy lem!"]
+        },
         "branch_a": {
-          "text": "Woa! Hoàn thành tranh xong vừa đẹp vừa tự hào, nhận ngay Ngôi Sao Tự Lập vàng óng!",
-          "captions": ["Tranh xong vừa đẹp vừa tự hào,", "nhận ngay Ngôi Sao Tự Lập!"]
+          "text": "Woa! Đầu Hộp tập trung tô xong từng màu rực rỡ, rồi cất ngay ngắn cả hộp bút chì!",
+          "captions": ["Đầu Hộp tập trung tô thật đẹp,", "cất ngay ngắn cả hộp bút chì!"]
+        },
+        "branch_a_reward": {
+          "text": "Bức tranh hoàn hảo quá chừng, hai bạn tự hào đón Ngôi Sao Tự Lập vàng óng!",
+          "captions": ["Bức tranh vừa đẹp vừa tự hào,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "moral": {
+          "text": "Bé ơi, sự kiên trì giống như phép màu biến việc đang dở thành tác phẩm tuyệt đẹp! Hoàn thành đến nơi đến chốn trước khi chơi giúp bé tập trung giỏi hơn và thêm tự tin mỗi ngày!",
+          "captions": ["Kiên trì như một phép màu xinh,", "biến việc dở thành thật tuyệt đẹp!", "Làm xong đến nơi đến chốn nhé,", "bé tập trung giỏi và tự tin!"]
         },
         "takeaway": {
-          "text": "Làm việc gì cũng xong đến nơi đến chốn nhé bé!",
-          "captions": ["Làm xong đến nơi đến chốn nhé!", "Hẹn gặp bé ở tập sau!"]
+          "text": "Làm việc gì cũng cố gắng xong trọn vẹn nhé bé! Hẹn gặp bé tập sau!",
+          "captions": ["Làm xong trọn vẹn nhé bé ơi!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -306,13 +425,18 @@
       "branchBLabel": "NẾU CHỌN B: QUÊN TƯỚI CÂY",
       "branchALabel": "NẾU CHỌN A: CHĂM CÂY XANH TỐT",
       "badgeTitle": "BÀN TAY XANH",
+      "moralSummary": "Chăm chỉ mỗi ngày — Niềm vui rồi sẽ nở hoa!",
       "lines": {
+        "intro": {
+          "text": "Chào các bạn nhỏ yêu thiên nhiên! Hai bạn đang ghé thăm góc vườn xanh cạnh khung cửa sổ.",
+          "captions": ["Chào các bạn yêu thiên nhiên!", "Hai bạn đang ở góc vườn xanh."]
+        },
         "hook": {
-          "text": "Chậu hoa nhỏ bên cửa sổ đang rủ lá vì khát nước quá chừng!",
+          "text": "Chậu hoa nhỏ bên cửa sổ đang rủ lá buồn thiu vì trời nắng nóng, khát nước quá chừng!",
           "captions": ["Chậu hoa nhỏ bên cửa sổ", "đang rủ lá vì khát nước!"]
         },
         "dilemma": {
-          "text": "Chú Đầu Hộp cầm bình tưới, Bé Cún Vàng chạy vòng quanh háo hức.",
+          "text": "Chú Đầu Hộp cầm bình tưới nhỏ trên tay, Bé Cún Vàng vẫy đuôi háo hức chờ bạn quyết định.",
           "captions": ["Đầu Hộp cầm bình tưới nhỏ,", "Bé Cún vẫy đuôi chờ đón."]
         },
         "choice_prompt": {
@@ -320,16 +444,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Úi! Mải chơi quên bẵng, gió thổi làm lá khô bay lả tả khắp sân luôn rồi!",
+          "text": "Úi! Mải chơi quên bẵng chậu cây, gió thổi làm lá khô bay lả tả khắp sân nhà luôn!",
           "captions": ["Úi! Mải chơi quên tưới cây,", "lá rơi lả tả khắp cả sân!"]
         },
+        "branch_b_lesson": {
+          "text": "Nhìn bông hoa cúi đầu ủ rũ, hai bạn buồn hiu vì đã lỡ chần chừ để sau!",
+          "captions": ["Bông hoa cúi đầu buồn hiu quá,", "chỉ vì lỡ chần chừ để sau!"]
+        },
         "branch_a": {
-          "text": "Kìa! Vừa tưới xong, hoa cúc nở vàng rực rỡ, trao tặng Ngôi Sao Tự Lập lung linh!",
+          "text": "Kìa! Đầu Hộp nhẹ nhàng tưới từng giọt nước mát lành, Bé Cún mừng rỡ nhảy vòng quanh!",
+          "captions": ["Tưới từng giọt nước thật mát lành,", "Bé Cún mừng rỡ nhảy vòng quanh!"]
+        },
+        "branch_a_reward": {
+          "text": "Hoa cúc bung nở vàng rực rỡ ngay, trao tặng Ngôi Sao Tự Lập lung linh tươi sáng!",
           "captions": ["Hoa nở vàng rực rỡ ngay!", "Trao tặng Ngôi Sao Tự Lập!"]
         },
+        "moral": {
+          "text": "Cây cối cũng cần được yêu thương và chăm sóc đúng giờ mỗi ngày. Sự chăm chỉ tuy nhỏ bé nhưng mang lại những bông hoa tươi đẹp nhất cho chính ngôi nhà thân yêu của bé!",
+          "captions": ["Cây xanh cần chăm sóc đúng giờ,", "cũng như tình yêu thương mỗi ngày!", "Chăm chỉ tuy thật nhỏ bé thôi,", "nhưng mang lại hoa đẹp cho nhà!"]
+        },
         "takeaway": {
-          "text": "Chăm chỉ mỗi ngày, niềm vui nở hoa! Hẹn bé tập tiếp!",
-          "captions": ["Chăm chỉ giúp niềm vui nở hoa!", "Hẹn gặp bé tập sau nhé!"]
+          "text": "Bé thử phụ nhà tưới nước cho một chậu cây nhỏ nhé! Hẹn gặp tập sau!",
+          "captions": ["Bé phụ tưới một chậu cây nhé!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -347,13 +483,18 @@
       "branchBLabel": "NẾU CHỌN B: ĐỂ SÁNG MAI SOẠN",
       "branchALabel": "NẾU CHỌN A: SOẠN CẶP TỪ TỐI",
       "badgeTitle": "BÉ CHỦ ĐỘNG",
+      "moralSummary": "Chuẩn bị sẵn sàng — Ngày mới thật thảnh thơi!",
       "lines": {
+        "intro": {
+          "text": "Chào các bạn nhỏ! Trời tối êm dịu rồi, Đầu Hộp và Bé Cún Vàng đang ở trong phòng ngủ.",
+          "captions": ["Chào các bạn nhỏ buổi tối!", "Hai bạn đang ở trong phòng ngủ."]
+        },
         "hook": {
-          "text": "Tối rồi mà sách vở, hộp bút và đồ chơi vẫn chưa phân loại xong!",
+          "text": "Đã sắp đến giờ ngủ mà sách vở, hộp bút và đồ chơi vẫn chưa phân loại gọn gàng!",
           "captions": ["Tối rồi mà sách vở hộp bút", "vẫn nằm rải rác trên sàn!"]
         },
         "dilemma": {
-          "text": "Soạn cặp gọn gàng từ tối hay chơi game rồi mai tính?",
+          "text": "Nên soạn sẵn chiếc cặp từ tối nay hay chơi game thêm rồi để sáng mai tính tiếp?",
           "captions": ["Soạn cặp ngay từ tối nay,", "hay để sáng mai cuống cuồng?"]
         },
         "choice_prompt": {
@@ -361,16 +502,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Ái chà! Quên vở, sót bút, sáng chạy loạn làm đồ chơi văng tưng bừng như pháo hoa!",
+          "text": "Ái chà! Quên vở sót bút, sáng ra chạy loạn làm đồ chơi văng tưng bừng như pháo hoa!",
           "captions": ["Ái chà! Quên vở lại sót bút,", "sáng chạy loạn khắp cả phòng!"]
         },
+        "branch_b_lesson": {
+          "text": "Bụng hồi hộp, chân luống cuống, cả hai chẳng kịp ăn sáng ngon lành mà vẫn trễ giờ!",
+          "captions": ["Vừa hồi hộp lại vừa luống cuống,", "chẳng kịp ăn sáng mà trễ giờ!"]
+        },
         "branch_a": {
-          "text": "Thật thảnh thơi! Sách vở ngay ngắn trong cặp, ngủ ngon mơ đẹp cùng Ngôi Sao Tự Lập!",
-          "captions": ["Sách vở ngay ngắn trong cặp,", "nhận ngay Ngôi Sao Tự Lập!"]
+          "text": "Thật thảnh thơi! Đầu Hộp xếp sách vở ngay ngắn vào cặp và đặt sẵn cạnh cửa phòng!",
+          "captions": ["Sách vở ngay ngắn trong ba lô,", "đặt sẵn ngay ngắn cạnh cửa phòng!"]
+        },
+        "branch_a_reward": {
+          "text": "Ngủ ngon mơ đẹp nào, hai bạn vui sướng nhận ngay Ngôi Sao Tự Lập sáng ngời!",
+          "captions": ["Ngủ ngon mơ đẹp biết bao nhiêu,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "moral": {
+          "text": "Câu chuyện dạy bé bí quyết của người tự lập: chuẩn bị sẵn sàng từ tối giúp buổi sáng bình tĩnh và vui tươi. Không còn vội vàng, bé sẽ tự tin bước vào ngày mới thật rạng rỡ!",
+          "captions": ["Chuẩn bị sẵn từ tối hôm trước,", "sáng mai bình tĩnh thật vui tươi!", "Không còn vội vàng luống cuống nữa,", "bé đón ngày mới thật tự tin!"]
         },
         "takeaway": {
-          "text": "Chủ động chuẩn bị giúp ngày mới thật vui! Hẹn bé tập sau!",
-          "captions": ["Chủ động giúp ngày mới thật vui!", "Hẹn gặp bé tập sau nhé!"]
+          "text": "Tối nay bé tự soạn sẵn đồ cho ngày mai nhé! Hẹn gặp bé tập sau!",
+          "captions": ["Tối nay tự soạn sẵn đồ nhé!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -388,13 +541,18 @@
       "branchBLabel": "NẾU CHỌN B: XEM SÁT QUÁ LÂU",
       "branchALabel": "NẾU CHỌN A: NGHỈ MẮT, DỌN SẠCH",
       "badgeTitle": "BÉ TINH MẮT",
+      "moralSummary": "Giữ mắt sáng, góc ngồi sạch — Khỏe vui mỗi ngày!",
       "lines": {
+        "intro": {
+          "text": "Chào các bạn nhỏ! Chiều nay Chú Đầu Hộp và Bé Cún Vàng đang xem phim tại phòng khách.",
+          "captions": ["Chào các bạn nhỏ đáng yêu!", "Hai bạn đang ở tại phòng khách."]
+        },
         "hook": {
-          "text": "Mắt mỏi rồi, vỏ bánh rơi trên thảm nhưng tivi vẫn nhấp nháy vui nhộn!",
+          "text": "Mắt đã mỏi rồi, vỏ bánh rơi đầy thảm nhưng chiếc tivi vẫn sáng nhấp nháy vui nhộn!",
           "captions": ["Mắt mỏi, vỏ bánh rơi trên thảm,", "nhưng tivi vẫn sáng nhấp nháy!"]
         },
         "dilemma": {
-          "text": "Bé Cún Vàng kéo nhẹ áo nhắc Đầu Hộp giữ mắt sáng và phòng sạch.",
+          "text": "Bé Cún Vàng kéo nhẹ áo nhắc bạn tắt màn hình nghỉ mắt và dọn sạch góc ngồi.",
           "captions": ["Bé Cún nhắc bạn nhỏ nghỉ mắt", "và dọn sạch góc ngồi xem."]
         },
         "choice_prompt": {
@@ -402,16 +560,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Ui da! Hoa mắt vấp phải gối, đổ cả khay vụn bánh hài không nhặt được miệng!",
+          "text": "Ui da! Hoa mắt vấp phải gối, làm đổ luôn cả khay vụn bánh hài không nhặt được miệng!",
           "captions": ["Ui da! Hoa mắt vấp phải gối,", "vụn bánh đổ khắp cả thảm!"]
         },
+        "branch_b_lesson": {
+          "text": "Mắt mỏi nhừ mà thảm lại dính đầy vụn bánh, chẳng còn thấy dễ chịu chút nào cả!",
+          "captions": ["Mắt mỏi nhừ, thảm đầy vụn bánh,", "chẳng còn dễ chịu chút nào cả!"]
+        },
         "branch_a": {
-          "text": "Thật dễ chịu! Tắt tivi nghỉ mắt, thảm sạch tinh tươm và đón Ngôi Sao Tự Lập!",
-          "captions": ["Nghỉ mắt thật dễ chịu quá!", "Thảm sạch tinh, sáng Ngôi Sao Tự Lập!"]
+          "text": "Thật dễ chịu! Đầu Hộp tắt tivi nghỉ mắt, cùng Bé Cún nhặt sạch từng mảnh vụn bánh!",
+          "captions": ["Nghỉ mắt thật dễ chịu biết bao!", "Cùng nhau nhặt sạch từng vụn bánh!"]
+        },
+        "branch_a_reward": {
+          "text": "Thảm sạch tinh tươm và mắt sáng khỏe, hai bạn đón Ngôi Sao Tự Lập lung linh!",
+          "captions": ["Thảm sạch tinh, đôi mắt sáng khỏe,", "đón Ngôi Sao Tự Lập lung linh!"]
+        },
+        "moral": {
+          "text": "Đôi mắt sáng là kho báu quý nhất của bé để ngắm nhìn thế giới rộng lớn! Biết dừng xem đúng giờ và giữ chỗ ngồi sạch sẽ giúp bé luôn khỏe mạnh và thật tươi tỉnh!",
+          "captions": ["Đôi mắt sáng là kho báu quý,", "giúp bé ngắm cả thế giới đẹp!", "Dừng đúng giờ, giữ sạch góc ngồi,", "bé luôn khỏe mạnh và tươi tỉnh!"]
         },
         "takeaway": {
-          "text": "Đôi mắt sáng là kho báu của bé! Hẹn gặp bé tập sau!",
-          "captions": ["Đôi mắt sáng là kho báu quý!", "Hẹn gặp bé tập tiếp theo!"]
+          "text": "Xem một lúc nhớ cho mắt nghỉ và giữ sạch chỗ ngồi nhé! Hẹn tập sau!",
+          "captions": ["Nhớ cho mắt nghỉ đúng giờ nhé!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -429,13 +599,18 @@
       "branchBLabel": "NẾU CHỌN B: BỎ QUA CÂU HỎI",
       "branchALabel": "NẾU CHỌN A: TÒ MÒ KHÁM PHÁ",
       "badgeTitle": "BÉ THÔNG THÁI",
+      "moralSummary": "Mỗi câu hỏi nhỏ mở ra một thế giới mới!",
       "lines": {
+        "intro": {
+          "text": "Chào các nhà thám hiểm nhí! Hôm nay hai bạn đang ngồi ở góc tò mò đầy sách hay.",
+          "captions": ["Chào các nhà thám hiểm nhí!", "Hai bạn đang ở góc sách hay."]
+        },
         "hook": {
-          "text": "Tại sao mây lại trôi nhỉ? Một câu hỏi thú vị đang chờ trong trang sách!",
+          "text": "Tại sao những đám mây trắng lại trôi nhỉ? Câu hỏi thú vị đang chờ trong trang sách!",
           "captions": ["Tại sao mây lại trôi nhỉ?", "Câu hỏi đang chờ trong trang sách!"]
         },
         "dilemma": {
-          "text": "Tự mở sách tìm hiểu hay lắc đầu bỏ qua cho đỡ mệt?",
+          "text": "Chú Đầu Hộp nên tự mở sách tìm câu trả lời hay lắc đầu bỏ qua cho đỡ mệt?",
           "captions": ["Tự mở sách tìm câu trả lời,", "hay bỏ qua cho nhanh đây nhỉ?"]
         },
         "choice_prompt": {
@@ -443,16 +618,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Hơ! Bỏ qua rồi vẫn tò mò, loay hoay làm rơi cả chồng sách tung tóe buồn cười quá!",
+          "text": "Hơ! Bỏ qua rồi vẫn tò mò, loay hoay mãi làm rơi cả chồng sách tung tóe buồn cười!",
           "captions": ["Bỏ qua mà lòng vẫn tò mò,", "đánh rơi cả chồng sách luôn!"]
         },
+        "branch_b_lesson": {
+          "text": "Câu hỏi vẫn còn nguyên trong đầu, vừa rối bời vừa bỏ lỡ bao nhiêu điều hay ho!",
+          "captions": ["Câu hỏi vẫn còn nguyên trong đầu,", "bỏ lỡ mất bao điều hay ho!"]
+        },
         "branch_a": {
-          "text": "A ha! Tìm ra đáp án siêu hay, đầu sáng như sao băng cùng Ngôi Sao Tự Lập!",
-          "captions": ["A ha! Đáp án hay tuyệt vời!", "Nhận ngay Ngôi Sao Tự Lập!"]
+          "text": "A ha! Hai bạn cùng lật từng trang sách tranh, chăm chú tìm ra đáp án siêu bất ngờ!",
+          "captions": ["Hai bạn cùng lật từng trang sách,", "tìm ra đáp án siêu bất ngờ!"]
+        },
+        "branch_a_reward": {
+          "text": "Hiểu biết sáng lên như sao băng, hai bạn rạng rỡ đón Ngôi Sao Tự Lập vàng tươi!",
+          "captions": ["Hiểu biết sáng lên như sao băng,", "nhận ngay Ngôi Sao Tự Lập!"]
+        },
+        "moral": {
+          "text": "Không có câu hỏi nào là ngốc nghếch đâu bé nhé! Mỗi lần bé tò mò và kiên nhẫn tự tìm đáp án, trí não sẽ mở ra một cánh cửa mới đầy điều kỳ diệu đáng yêu!",
+          "captions": ["Mỗi câu hỏi đều rất đáng quý,", "kiên nhẫn tìm sẽ thấy điều hay!", "Tri thức mở cánh cửa kỳ diệu,", "giúp bé khôn lớn thật tự hào!"]
         },
         "takeaway": {
-          "text": "Mỗi câu hỏi mở ra một thế giới mới! Hẹn gặp bé tập sau!",
-          "captions": ["Mỗi câu hỏi mở thế giới mới!", "Hẹn gặp bé ở tập sau!"]
+          "text": "Hôm nay bé hỏi một câu vì sao rồi cùng tìm hiểu nhé! Hẹn tập sau!",
+          "captions": ["Hôm nay thử hỏi một câu vì sao!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -470,13 +657,18 @@
       "branchBLabel": "NẾU CHỌN B: KỆ RÁC ĐÓ THÔI",
       "branchALabel": "NẾU CHỌN A: QUÉT SẠCH CÙNG CÚN",
       "badgeTitle": "ĐẠI SỨ SẠCH ĐẸP",
+      "moralSummary": "Việc nhà vui hơn khi cả nhà cùng chung tay!",
       "lines": {
+        "intro": {
+          "text": "Chào các bạn nhỏ! Buổi chiều gió mát, Chú Đầu Hộp và Bé Cún Vàng đang dọn góc sân.",
+          "captions": ["Chào các bạn nhỏ buổi chiều!", "Hai bạn đang ở góc bếp sân."]
+        },
         "hook": {
-          "text": "Gió chiều thổi lá rơi khắp hiên nhà, làm sao để góc sân đẹp lại đây?",
+          "text": "Gió thổi lá khô rơi kín khắp hiên nhà, làm sao để góc sân sạch đẹp trở lại đây?",
           "captions": ["Gió chiều thổi lá rơi khắp hiên,", "làm sao cho sân đẹp lại đây?"]
         },
         "dilemma": {
-          "text": "Bé Cún Vàng chạy đi lấy chiếc chổi nhỏ mời Đầu Hộp cùng làm.",
+          "text": "Bé Cún Vàng chạy đi lấy chiếc chổi nhỏ mời Đầu Hộp cùng chung tay quét dọn nào.",
           "captions": ["Bé Cún mời bạn cùng quét lá,", "bạn nhỏ chọn cách nào nhỉ?"]
         },
         "choice_prompt": {
@@ -484,16 +676,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Gió vù vù gom cả đống lá bay ngược vào mặt, Bé Cún hắt xì nhảy tưng tưng!",
+          "text": "Gió vù vù gom cả đống lá bay ngược vào mặt, Bé Cún hắt xì nhảy tưng tưng lên!",
           "captions": ["Gió thổi lá bay ngược vào mặt,", "Bé Cún hắt xì nhảy tưng tưng!"]
         },
+        "branch_b_lesson": {
+          "text": "Kệ đó thì lá càng nhiều thêm, gió thổi văng vào tận bếp làm dọn mãi chẳng xong!",
+          "captions": ["Kệ đó thì lá càng nhiều hơn,", "bay vào bếp dọn mãi chẳng xong!"]
+        },
         "branch_a": {
-          "text": "Sân sạch bóng mát rượi! Hai bạn đập tay ăn mừng dưới Ngôi Sao Tự Lập sáng ngời!",
+          "text": "Hai bạn phối hợp nhịp nhàng, quét gọn từng chiếc lá vàng gom lại thật sạch sẽ!",
+          "captions": ["Hai bạn quét lá thật nhịp nhàng,", "gom gọn lại sạch sẽ tinh tươm!"]
+        },
+        "branch_a_reward": {
+          "text": "Sân sạch bóng mát rượi, hai bạn đập tay ăn mừng dưới Ngôi Sao Tự Lập sáng ngời!",
           "captions": ["Sân sạch bóng mát rượi luôn!", "Đón ngay Ngôi Sao Tự Lập!"]
         },
+        "moral": {
+          "text": "Việc nhà không hề nặng nhọc nếu chúng mình cùng làm với nhau bằng niềm vui! Khi mỗi người góp một bàn tay nhỏ, ngôi nhà trở nên sạch đẹp và ngập tràn tiếng cười!",
+          "captions": ["Việc nhà chẳng hề nặng nhọc đâu,", "khi cùng nhau làm thật vui vẻ!", "Mỗi người góp một bàn tay nhỏ,", "nhà mình sạch đẹp ngập tiếng cười!"]
+        },
         "takeaway": {
-          "text": "Việc nhà vui hơn khi cùng làm! Hẹn gặp bé ở tập tiếp!",
-          "captions": ["Việc nhà vui khi cùng nhau làm!", "Hẹn gặp bé tập sau nhé!"]
+          "text": "Hôm nay bé phụ người lớn quét góc nhỏ nhé! Hẹn gặp bé ở tập sau!",
+          "captions": ["Hôm nay phụ quét góc nhỏ nhé!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -511,13 +715,18 @@
       "branchBLabel": "NẾU CHỌN B: VỘI BỎ CUỘC",
       "branchALabel": "NẾU CHỌN A: KIÊN TRÌ XẾP LẠI",
       "badgeTitle": "KIẾN TRÚC SƯ NHÍ",
+      "moralSummary": "Ngã thì xếp lại — Kiên trì giúp bé thành công!",
       "lines": {
+        "intro": {
+          "text": "Chào các kiến trúc sư nhí! Đầu Hộp và Bé Cún Vàng đang thi xếp tháp tại xưởng nhỏ.",
+          "captions": ["Chào các kiến trúc sư nhí!", "Hai bạn đang xếp tháp gỗ xinh."]
+        },
         "hook": {
-          "text": "Tòa tháp đồ chơi vừa nghiêng đổ, mảnh gỗ lăn tròn quanh đôi chân!",
+          "text": "Tòa tháp đồ chơi vừa nghiêng đổ cái rầm, những mảnh gỗ lăn tròn quanh đôi chân!",
           "captions": ["Tòa tháp đồ chơi vừa nghiêng đổ,", "mảnh gỗ lăn tròn quanh chân!"]
         },
         "dilemma": {
-          "text": "Chú Đầu Hộp kiên trì xếp lại hay bỏ cuộc chạy sang chơi game?",
+          "text": "Chú Đầu Hộp sẽ kiên trì xếp lại từ đầu hay bỏ cuộc chạy sang bấm máy game?",
           "captions": ["Kiên trì xếp lại từ đầu,", "hay bỏ cuộc sang chơi game?"]
         },
         "choice_prompt": {
@@ -525,16 +734,28 @@
           "captions": ["Con chọn A hay B? Nhấn chọn ngay nhé!"]
         },
         "branch_b": {
-          "text": "Ôi! Chơi vội mà giẫm trúng khối vuông đỏ, nảy lên trần rồi rơi đánh bịch!",
+          "text": "Ôi! Chơi vội mà giẫm trúng khối vuông đỏ, nảy lên cao rồi rơi đánh bịch xuống thảm!",
           "captions": ["Ôi! Giẫm trúng khối vuông đỏ,", "nảy lên cao rồi rơi đánh bịch!"]
         },
+        "branch_b_lesson": {
+          "text": "Vừa bỏ cuộc giữa chừng vừa làm phòng rối tung, tòa tháp ước mơ chẳng thể hoàn thành!",
+          "captions": ["Vội bỏ cuộc giữa chừng rồi,", "tháp ước mơ chẳng thể xong được!"]
+        },
         "branch_a": {
-          "text": "Xuất sắc! Tháp gỗ gọn đẹp hơn cả ban đầu, rạng rỡ Ngôi Sao Tự Lập!",
+          "text": "Xuất sắc! Đầu Hộp hít sâu rồi khéo léo đặt từng khối gỗ vuông chắc chắn hơn nhiều!",
+          "captions": ["Đầu Hộp bình tĩnh xếp thật khéo,", "từng khối gỗ chắc chắn hơn nhiều!"]
+        },
+        "branch_a_reward": {
+          "text": "Tháp gỗ gọn đẹp hơn cả ban đầu, rạng rỡ tỏa sáng cùng Ngôi Sao Tự Lập!",
           "captions": ["Tháp gỗ gọn đẹp hơn ban đầu,", "rạng rỡ Ngôi Sao Tự Lập!"]
         },
+        "moral": {
+          "text": "Trong cuộc sống ai cũng có lúc làm hỏng hoặc vấp ngã, đó là điều hết sức bình thường! Điều quan trọng là bé biết thử lại bình tĩnh, càng kiên trì thì thành quả càng đẹp!",
+          "captions": ["Làm hỏng rồi thử lại cũng vui,", "ai cũng có lúc cần kiên nhẫn!", "Đừng vội bỏ cuộc khi gặp khó,", "thử lại sẽ thành công thật đẹp!"]
+        },
         "takeaway": {
-          "text": "Ngã thì xếp lại, bé làm được mà! Hẹn gặp bé tập sau!",
-          "captions": ["Ngã thì xếp lại, bé làm được!", "Hẹn gặp bé tập sau nhé!"]
+          "text": "Lần sau lỡ làm đổ, bé cười tươi rồi xếp lại nhé! Hẹn tập sau!",
+          "captions": ["Lỡ đổ thì cười rồi xếp lại!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -552,13 +773,18 @@
       "branchBLabel": "NẾU CHỌN B: XEM TIVI SUỐT TỐI",
       "branchALabel": "NẾU CHỌN A: ĐỌC MỘT TRANG SÁCH",
       "badgeTitle": "BẠN CỦA SÁCH HAY",
+      "moralSummary": "Mỗi trang sách nhỏ nâng cánh trí tưởng tượng bay cao!",
       "lines": {
+        "intro": {
+          "text": "Chào buổi tối các bạn nhỏ! Phòng khách yên bình thật hợp để đọc truyện cùng nhau.",
+          "captions": ["Chào buổi tối các bạn nhỏ!", "Phòng khách yên bình thật dễ chịu."]
+        },
         "hook": {
-          "text": "Ngoài trời mát dịu, quyển truyện tranh mới đang đợi trên ghế sofa!",
+          "text": "Ngoài trời mát dịu, quyển truyện tranh mới tinh đang nằm chờ trên ghế sofa êm ái!",
           "captions": ["Quyển truyện tranh mới rất hay", "đang đợi trên ghế sofa!"]
         },
         "dilemma": {
-          "text": "Bé Cún Vàng nằm ngay bên cạnh, muốn nghe một câu chuyện trước khi ngủ.",
+          "text": "Bé Cún Vàng nằm ngay bên cạnh, muốn nghe một câu chuyện ấm áp trước khi đi ngủ.",
           "captions": ["Bé Cún nằm ngay bên cạnh,", "chờ nghe một câu chuyện vui."]
         },
         "choice_prompt": {
@@ -569,13 +795,25 @@
           "text": "Ồn ào quá! Cả hai ngáp ngắn ngáp dài, chẳng nghe rõ truyện mà đồ vẫn ngổn ngang!",
           "captions": ["Ồn ào quá, ngáp ngắn ngáp dài,", "chẳng đọc được trang sách nào!"]
         },
+        "branch_b_lesson": {
+          "text": "Màn hình sáng mãi làm đôi mắt mệt mỏi, giấc ngủ ngon cũng trốn đi mất tiêu!",
+          "captions": ["Màn hình sáng mãi làm mệt mắt,", "giấc ngủ ngon trốn đi mất tiêu!"]
+        },
         "branch_a": {
-          "text": "Êm ái làm sao! Từng trang sách mở ra đầy mơ mộng cùng Ngôi Sao Tự Lập!",
+          "text": "Êm ái làm sao! Tắt tivi rồi, hai bạn cùng lật trang sách tràn ngập tranh vẽ xinh!",
+          "captions": ["Tắt tivi thật êm ái quá,", "cùng lật trang sách tranh thật xinh!"]
+        },
+        "branch_a_reward": {
+          "text": "Cả căn phòng đầy mơ mộng dịu dàng, lấp lánh đón Ngôi Sao Tự Lập vàng tươi!",
           "captions": ["Từng trang sách đầy mơ mộng,", "lấp lánh Ngôi Sao Tự Lập!"]
         },
+        "moral": {
+          "text": "Mỗi tối dành vài phút đọc sách thay cho màn hình sáng giúp trí tưởng tượng của bé bay thật cao. Không chỉ học được nhiều điều hay, bé còn ngủ ngon và sâu giấc hơn đấy!",
+          "captions": ["Đọc sách tối thay màn hình sáng,", "cho trí tưởng tượng bay thật cao!", "Vừa học thêm bao nhiêu điều hay,", "lại giúp bé ngủ ngon hơn đấy!"]
+        },
         "takeaway": {
-          "text": "Mỗi tối một câu chuyện nhỏ, trí tưởng tượng bay cao!",
-          "captions": ["Mỗi tối đọc một chuyện nhỏ,", "trí tưởng tượng bay thật cao!"]
+          "text": "Tối nay bé chọn một quyển sách nhỏ để đọc nhé! Hẹn gặp tập sau!",
+          "captions": ["Tối nay đọc một trang sách nhé!", "Hẹn gặp bé ở tập tiếp theo!"]
         }
       }
     },
@@ -593,13 +831,18 @@
       "branchBLabel": "NẾU CHỌN B: CHỜ NGƯỜI LỚN GIÚP",
       "branchALabel": "NẾU CHỌN A: TỰ GIÁC, TỰ LẬP",
       "badgeTitle": "QUÁN QUÂN TỰ LẬP",
+      "moralSummary": "Tự lập từ việc nhỏ — Bé trưởng thành thật ngầu!",
       "lines": {
+        "intro": {
+          "text": "Chào mừng bé đến ngày hội tổng kết cùng Chú Đầu Hộp và Bé Cún Vàng đáng yêu!",
+          "captions": ["Chào mừng đến ngày hội tự lập!", "Cùng Đầu Hộp và Bé Cún Vàng!"]
+        },
         "hook": {
-          "text": "Hôm nay có nhiều việc nhỏ thú vị, Đầu Hộp có tự làm được không nào?",
+          "text": "Hôm nay có thật nhiều việc nhỏ thú vị quanh nhà, Đầu Hộp có tự làm nổi không?",
           "captions": ["Hôm nay có nhiều việc nhỏ vui,", "Đầu Hộp có tự làm được không?"]
         },
         "dilemma": {
-          "text": "Tự giác làm phần việc của mình hay ngồi chờ người lớn làm hộ?",
+          "text": "Mình sẽ tự giác làm phần việc của mình hay ngồi chờ người lớn làm hộ tất cả?",
           "captions": ["Tự giác làm việc của mình,", "hay ngồi chờ ai đó làm hộ?"]
         },
         "choice_prompt": {
@@ -610,13 +853,25 @@
           "text": "Chờ mãi chẳng xong, mọi thứ dồn đống làm hai bạn nhảy lò cò tránh đồ hài quá!",
           "captions": ["Chờ mãi chẳng xong việc gì,", "hai bạn nhảy lò cò tránh đồ!"]
         },
+        "branch_b_lesson": {
+          "text": "Nếu cứ ỷ lại chờ người khác thì mình chẳng học được kỹ năng hay ho nào cả!",
+          "captions": ["Ỷ lại chờ người khác làm hộ,", "sẽ chẳng học được gì hay đâu!"]
+        },
         "branch_a": {
-          "text": "Hoan hô! Tự tay làm xong thấy mình lớn thật nhiều, rực sáng Ngôi Sao Tự Lập!",
+          "text": "Hoan hô! Đầu Hộp tự tay làm từng việc một, nhanh nhẹn, sạch sẽ và gọn gàng lắm!",
+          "captions": ["Tự tay làm từng việc nhỏ xinh,", "nhanh nhẹn, sạch sẽ và gọn gàng!"]
+        },
+        "branch_a_reward": {
+          "text": "Mình đã lớn thật nhiều rồi, cùng reo vang dưới Ngôi Sao Tự Lập rực sáng nhất!",
           "captions": ["Hoan hô! Mình lớn thêm rồi!", "Rực sáng Ngôi Sao Tự Lập!"]
         },
+        "moral": {
+          "text": "Tự lập không bắt đầu từ việc to lớn, mà từ những việc nhỏ bé tự tay làm mỗi ngày: sạch sẽ, gọn gàng, chăm chỉ và ham học hỏi. Bé tự làm được là bé thật tuyệt vời!",
+          "captions": ["Tự lập bắt đầu từ việc nhỏ,", "sạch sẽ, gọn gàng, chăm mỗi ngày!", "Thêm ham học hỏi điều mới mẻ,", "bé tự lập thật là tuyệt vời!"]
+        },
         "takeaway": {
-          "text": "Bé tự lập là bé thật ngầu! Hẹn gặp bé ở hành trình mới!",
-          "captions": ["Bé tự lập là bé thật ngầu!", "Hẹn gặp bé chặng tiếp theo!"]
+          "text": "Cảm ơn bé đã đồng hành cùng tụi mình! Hẹn gặp bé ở hành trình mới!",
+          "captions": ["Cảm ơn bé đã luôn đồng hành!", "Hẹn gặp bé chặng tiếp theo nhé!"]
         }
       }
     }

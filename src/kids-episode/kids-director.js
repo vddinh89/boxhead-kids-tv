@@ -59,6 +59,8 @@ async function init() {
   const elEsTextA = document.getElementById('es-text-a');
   const elEsTextB = document.getElementById('es-text-b');
   const elStarBadge = document.getElementById('star-badge');
+  const elMoralCard = document.getElementById('moral-card');
+  const elMoralMain = document.getElementById('moral-main');
   const elTakeaway = document.getElementById('takeaway-card');
   const elTakeMain = document.getElementById('takeaway-main');
   const elTakeSub = document.getElementById('takeaway-sub');
@@ -74,6 +76,7 @@ async function init() {
   elEsTextA.textContent = `${tl.choiceA.icon} ${tl.choiceA.label}`;
   elEsTextB.textContent = `${tl.choiceB.icon} ${tl.choiceB.label}`;
   elStarBadge.textContent = `★ HUY HIỆU: ${tl.badgeTitle} ★`;
+  elMoralMain.textContent = tl.moralSummary || tl.badgeTitle;
   elTakeMain.textContent = `${tl.badgeTitle} — ĐẦU HỘP & BÉ CÚN`;
   elTakeSub.textContent = 'Chăm chỉ · Gọn gàng · Sạch sẽ · Ham học hỏi';
 
@@ -97,6 +100,7 @@ async function init() {
     let victoryGlow = 0.0;
     let chestLidAngle = 0.0;
     let showStar = false;
+    let starY = 2.75;
     let confProgress = -1.0;
 
     // Reset overlays
@@ -105,6 +109,7 @@ async function init() {
     elChoice.style.opacity = '0';
     elEndscreen.style.opacity = '0';
     elStarBadge.style.opacity = '0';
+    elMoralCard.style.opacity = '0';
     elTakeaway.style.opacity = '0';
     elFlash.style.opacity = '0';
 
@@ -193,36 +198,63 @@ async function init() {
     }
 
     if (t < A.choice.start) {
-      // === ACT 1: Story Hook & Dilemma ===
+      // === ACT 1: Welcome Wave, Story Hook & Dilemma ===
       const u = (t - A.hook.start) / (A.choice.start - A.hook.start);
       setToysScattered(0, 0);
       chestLidAngle = 0.45; // slightly open upward toward back wall
 
-      // Chú Đầu Hộp sits/stands excitedly facing screen on left (-1.75, 0, 1.0)
-      stickman.root.position.set(-1.55, 0.0, 0.95);
-      stickman.root.rotation.set(0, lerp(-1.15, -0.35, smoothstep(0.55, 0.92, u)), 0);
       stickman.resetPose();
-      const bob = Math.sin(t * 7.2) * 0.04;
-      stickman.hips.position.y = 0.62 + bob;
-      stickman.torsoPivot.rotation.x = 0.14;
-      stickman.leftArm.pivot.rotation.set(-0.9, 0, -0.18);
-      stickman.rightArm.pivot.rotation.set(-0.9, 0, 0.18);
-      if (u > 0.6) {
-        stickman.headPivot.rotation.y = Math.sin((u - 0.6) * 8) * 0.25;
+      if (u < 0.30) {
+        // Beat 1: Cheerful intro wave toward kids!
+        const wu = u / 0.30;
+        stickman.root.position.set(lerp(-0.55, -1.05, smoothstep(0.55, 1.0, wu)), 0.0, 0.85);
+        stickman.root.rotation.set(0, lerp(Math.PI, -0.75, smoothstep(0.65, 1.0, wu)), 0);
+        stickman.hips.position.y = 0.62 + Math.abs(Math.sin(t * 6.0)) * 0.03;
+        stickman.rightArm.pivot.rotation.set(0, 0, 2.25 + Math.sin(t * 9.0) * 0.28);
+        stickman.leftArm.pivot.rotation.set(-0.2, 0, -0.25);
+
+        dog.root.position.set(lerp(1.35, 0.85, wu), 0, 1.05);
+        dog.root.rotation.set(0, Math.PI + 0.25, 0);
+        dog.setSit(t, 0.24);
+        dog.root.position.y = Math.abs(Math.sin(t * 5.2)) * 0.06;
+      } else if (u < 0.68) {
+        // Beat 2: Temptation hook! Chú Đầu Hộp eagerly focuses on play/distraction
+        const hu = (u - 0.30) / 0.38;
+        stickman.root.position.set(lerp(-1.05, -1.55, smoothstep(0.0, 0.35, hu)), 0.0, 0.95);
+        stickman.root.rotation.set(0, -1.15, 0);
+        const bob = Math.sin(t * 7.8) * 0.045;
+        stickman.hips.position.y = 0.62 + bob;
+        stickman.torsoPivot.rotation.x = 0.16;
+        stickman.leftArm.pivot.rotation.set(-0.95, 0, -0.18);
+        stickman.rightArm.pivot.rotation.set(-0.95, 0, 0.18);
+
+        const du = smoothstep(0.10, 0.90, hu);
+        dog.root.position.set(lerp(0.85, -0.30, du), 0, lerp(1.05, 1.02, du));
+        dog.root.rotation.set(0, -Math.PI / 2 + 0.15, 0);
+        if (du < 0.95) dog.setTrot(t * 10.5, 0.62, t);
+        else dog.setSit(t, 0.24);
+      } else {
+        // Beat 3: Dilemma! Glancing between temptation and tidy chest
+        const du2 = (u - 0.68) / 0.32;
+        stickman.root.position.set(-1.55, 0.0, 0.95);
+        stickman.root.rotation.set(0, lerp(-1.15, -0.35, smoothstep(0.0, 0.75, du2)), 0);
+        const bob = Math.sin(t * 6.4) * 0.035;
+        stickman.hips.position.y = 0.62 + bob;
+        stickman.torsoPivot.rotation.x = 0.12;
+        stickman.leftArm.pivot.rotation.set(-0.75, 0, -0.22);
+        stickman.rightArm.pivot.rotation.set(-0.75, 0, 0.22);
+        stickman.headPivot.rotation.y = Math.sin(du2 * 8.5) * 0.28;
+
+        dog.root.position.set(-0.30, 0, 1.02);
+        dog.root.rotation.set(0, -Math.PI / 2 + 0.38, 0);
+        dog.setSit(t, 0.28);
       }
 
-      // Bé Cún Vàng trots from toy chest toward Đầu Hộp nudging gently!
-      const du = smoothstep(0.25, 0.85, u);
-      dog.root.position.set(lerp(1.45, -0.35, du), 0, lerp(1.35, 1.05, du));
-      dog.root.rotation.set(0, -Math.PI / 2 + (du > 0.85 ? 0.35 : 0), 0);
-      if (du < 0.95) dog.setTrot(t * 10.5, 0.62, t);
-      else dog.setSit(t, 0.22);
-
       // Opening episode badge
-      elEpBadge.style.opacity = String(smoothstep(0.15, 0.65, t) * (1 - smoothstep(A.choice.start - 0.8, A.choice.start - 0.15, t)));
+      elEpBadge.style.opacity = String(smoothstep(0.20, 0.70, t) * (1 - smoothstep(A.choice.start - 0.85, A.choice.start - 0.18, t)));
 
-      camPos.set(lerp(-0.4, 0.0, u), lerp(2.65, 2.35, u), lerp(-6.1, -5.5, u));
-      camLook.set(lerp(-0.35, -0.15, u), 1.35, 1.45);
+      camPos.set(lerp(-0.25, 0.0, u), lerp(2.55, 2.35, u), lerp(-6.0, -5.45, u));
+      camLook.set(lerp(-0.2, -0.15, u), 1.35, 1.40);
     } else if (t < A.branchB.start) {
       // === ACT 2: Interactive Choice Screen (A vs B + 5s live countdown!) ===
       const u = (t - A.choice.start) / (A.branchB.start - A.choice.start);
@@ -260,11 +292,11 @@ async function init() {
       const frac = t < cdStart ? 0 : (cdDur - remain) / cdDur;
       elCountArc.style.strokeDashoffset = String(frac * RING_CIRC);
     } else if (t < A.branchA.start) {
-      // === ACT 3B: Branch B Funny Consequence ===
+      // === ACT 3B: Branch B Funny Consequence & Gentle Lesson ===
       const bt = t - A.branchB.start;
       const bd = A.branchA.start - A.branchB.start;
       const u = bt / bd;
-      duskAmount = smoothstep(0.0, 0.45, u) * 0.82;
+      duskAmount = smoothstep(0.0, 0.42, u) * 0.82;
       chestLidAngle = 0.0;
 
       elBanner.className = 'mode-b';
@@ -276,7 +308,7 @@ async function init() {
         elFlash.style.opacity = String(smoothstep(A.branchA.start - 0.35, A.branchA.start - 0.05, t) * 0.88);
       }
 
-      if (u < 0.28) {
+      if (u < 0.22) {
         // Still stubbornly playing game!
         setToysScattered(bt, 0);
         stickman.root.position.set(-1.35, 0, 0.95);
@@ -288,9 +320,9 @@ async function init() {
         dog.root.position.set(1.15, 0, 0.55);
         dog.root.rotation.set(0, -1.3, 0);
         dog.setSit(t, 0.0);
-      } else if (u < 0.58) {
+      } else if (u < 0.46) {
         // Hilarious cartoon BOING trip on a toy block!!
-        const tu = (u - 0.28) / 0.30;
+        const tu = (u - 0.22) / 0.24;
         const hopY = Math.sin(tu * Math.PI) * 1.48;
         setToysScattered(bt, Math.sin(tu * Math.PI) * 0.22);
         stickman.root.position.set(lerp(-1.25, -0.15, tu), hopY, 0.85);
@@ -304,8 +336,8 @@ async function init() {
         dog.root.rotation.set(0, Math.PI + 0.3, 0);
         dog.setTrot(t * 16, 0.5, t);
       } else {
-        // Funny clutter pile around Chú Đầu Hộp & Bé Cún Vàng peeking out!
-        const fu = smoothstep(0.58, 0.78, u);
+        // Funny clutter pile around Chú Đầu Hộp & gentle reflection for branch_b_lesson
+        const fu = smoothstep(0.46, 0.62, u);
         for (let i = 0; i < world.toys.length; i++) {
           const ty = world.toys[i];
           ty.mesh.visible = true;
@@ -319,10 +351,11 @@ async function init() {
         stickman.root.position.set(-0.2, 0, 0.85);
         stickman.root.rotation.set(0, Math.PI, 0);
         stickman.resetPose();
-        // Slumped "oops!" posture (head bowed, shoulders drooped)
-        stickman.hips.position.y = 0.54;
+        // Slumped "oops!" posture with gentle head-shake & breathing bob
+        stickman.hips.position.y = 0.54 + Math.sin(bt * 2.4) * 0.02;
         stickman.torsoPivot.rotation.x = 0.26;
-        stickman.headPivot.rotation.x = 0.34;
+        stickman.headPivot.rotation.x = 0.32;
+        stickman.headPivot.rotation.y = Math.sin(bt * 3.2) * 0.18;
         stickman.leftArm.pivot.rotation.set(0.15, 0, -0.15);
         stickman.rightArm.pivot.rotation.set(0.15, 0, 0.15);
 
@@ -334,12 +367,13 @@ async function init() {
 
       camPos.set(lerp(-0.2, 0.25, u), 2.35, -5.75);
       camLook.set(0.05, 1.25, 1.15);
-    } else if (t < A.takeaway.start) {
+    } else if (t < (A.moral ? A.moral.start : A.takeaway.start)) {
       // === ACT 3A: Branch A Independent Tidy & Magical Victory ===
+      const end3A = A.moral ? A.moral.start : A.takeaway.start;
       const at = t - A.branchA.start;
-      const ad = A.takeaway.start - A.branchA.start;
+      const ad = end3A - A.branchA.start;
       const u = at / ad;
-      victoryGlow = smoothstep(0.15, 0.72, u);
+      victoryGlow = smoothstep(0.12, 0.65, u);
 
       // Brief rewind flash dissipates cleanly
       if (at < 0.32) {
@@ -349,16 +383,16 @@ async function init() {
       // Show Branch A banner while tidying, cleanly hand off to golden Star Badge at climax
       elBanner.className = 'mode-a';
       elBanner.textContent = tl.branchALabel;
-      elBanner.style.opacity = String(smoothstep(0.15, 0.45, at) * (1 - smoothstep(0.62, 0.70, u)));
+      elBanner.style.opacity = String(smoothstep(0.15, 0.45, at) * (1 - smoothstep(0.50, 0.58, u)));
 
-      // Hinged lid wide open upward while tidying -> snaps cleanly shut at u=0.68!
-      chestLidAngle = u < 0.66 ? 1.35 : lerp(1.35, 0.0, smoothstep(0.66, 0.74, u));
+      // Hinged lid wide open upward while tidying -> snaps cleanly shut at u=0.54..0.60!
+      chestLidAngle = u < 0.54 ? 1.35 : lerp(1.35, 0.0, smoothstep(0.54, 0.60, u));
 
-      // All 14 toys arc joyfully one by one into the wooden toy chest!
+      // All 14 toys arc joyfully one by one into the wooden toy chest across 0.05..0.52
       for (let i = 0; i < world.toys.length; i++) {
         const ty = world.toys[i];
-        const tStart = 0.06 + (i / 14) * 0.50;
-        const tEnd = tStart + 0.13;
+        const tStart = 0.05 + (i / 14) * 0.37;
+        const tEnd = tStart + 0.10;
         if (u < tStart) {
           ty.mesh.visible = true;
           ty.mesh.position.set(ty.scatX, ty.scatY, ty.scatZ);
@@ -377,7 +411,7 @@ async function init() {
         }
       }
 
-      if (u < 0.68) {
+      if (u < 0.56) {
         // Energetic joyful tidying motion back and forth
         const sway = Math.sin(at * 5.2);
         stickman.root.position.set(lerp(-0.4, 1.55, (sway + 1) * 0.5), Math.abs(Math.cos(at * 5.2)) * 0.14, 0.85);
@@ -393,12 +427,13 @@ async function init() {
       } else {
         // Sparkling tidy room + joyful V-arm celebration + 3D Spinning Ngôi Sao Tự Lập!!
         showStar = true;
-        confProgress = (u - 0.68) / 0.32;
-        elStarBadge.style.opacity = String(smoothstep(0.68, 0.78, u));
-        const popScale = lerp(0.65, 1.0, smoothstep(0.68, 0.80, u)) + Math.sin(at * 6.0) * 0.03;
+        starY = 2.75;
+        confProgress = (u - 0.56) / 0.44;
+        elStarBadge.style.opacity = String(smoothstep(0.56, 0.66, u));
+        const popScale = lerp(0.65, 1.0, smoothstep(0.56, 0.68, u)) + Math.sin(at * 6.0) * 0.03;
         elStarBadge.style.transform = `translateX(-50%) scale(${popScale.toFixed(3)})`;
 
-        const hop = Math.max(0, Math.sin((at - ad * 0.68) * 7.0)) * 0.34;
+        const hop = Math.max(0, Math.sin((at - ad * 0.56) * 7.0)) * 0.34;
         stickman.root.position.set(-0.35, hop, 0.65);
         stickman.root.rotation.set(0, Math.PI, 0);
         stickman.resetPose();
@@ -406,21 +441,53 @@ async function init() {
         stickman.rightArm.pivot.rotation.z = 2.55 + hop * 0.4;
         stickman.headPivot.rotation.x = -0.14;
 
-        dog.root.position.set(0.95, Math.max(0, Math.sin((at - ad * 0.68) * 8.5 + 0.8)) * 0.25, 0.75);
+        dog.root.position.set(0.95, Math.max(0, Math.sin((at - ad * 0.56) * 8.5 + 0.8)) * 0.25, 0.75);
         dog.root.rotation.set(0, Math.PI + 0.25, 0);
         dog.setTrot(t * 15, 0.45, t);
       }
 
       camPos.set(lerp(0.2, 0.0, u), lerp(2.4, 2.25, u), lerp(-5.8, -5.6, u));
       camLook.set(0.2, 1.48, 1.35);
+    } else if (A.moral && t < A.takeaway.start) {
+      // === ACT 4A: Dedicated Moral Closing ("BÀI HỌC HÔM NAY") ===
+      const mt = t - A.moral.start;
+      const md = A.takeaway.start - A.moral.start;
+      const u = mt / md;
+      victoryGlow = 1.0;
+      chestLidAngle = 0.0;
+      showStar = true;
+      starY = 2.95; // hover slightly higher to keep generous breathing room above #moral-card
+      confProgress = 0.4 + u * 0.35;
+      for (const ty of world.toys) ty.mesh.visible = false;
+
+      elMoralCard.style.opacity = String(smoothstep(0.10, 0.45, mt) * (1 - smoothstep(md - 0.45, md - 0.05, mt)));
+
+      // Warm, attentive nodding & expressive open-arm explanation toward the viewer
+      stickman.root.position.set(-0.42, 0.0, 0.52);
+      stickman.root.rotation.set(0, Math.PI + 0.10, 0);
+      stickman.resetPose();
+      stickman.hips.position.y = 0.62 + Math.sin(mt * 3.0) * 0.02;
+      stickman.headPivot.rotation.x = Math.sin(mt * 3.4) * 0.11;
+      stickman.headPivot.rotation.y = Math.sin(mt * 1.9) * 0.10;
+      stickman.leftArm.pivot.rotation.set(-0.55 + Math.sin(mt * 4.0) * 0.18, 0, -0.55);
+      stickman.rightArm.pivot.rotation.set(-0.55 + Math.cos(mt * 4.0) * 0.18, 0, 0.55);
+
+      // Bé Cún Vàng happy bounce
+      dog.root.position.set(0.82, Math.abs(Math.sin(mt * 5.2)) * 0.09, 0.62);
+      dog.root.rotation.set(0, Math.PI + 0.28, 0);
+      dog.setSit(t, 0.26);
+
+      camPos.set(lerp(0.0, -0.05, u), 2.18, lerp(-5.55, -5.15, u));
+      camLook.set(0.05, 1.44, 1.18);
     } else {
-      // === ACT 4: Positive Takeaway & Cheerful Wave Goodbye ===
+      // === ACT 4B: Positive Takeaway & Cheerful Wave Goodbye ===
       const tt = t - A.takeaway.start;
       const td = tl.totalDuration - A.takeaway.start;
       const u = tt / td;
       victoryGlow = 1.0;
       chestLidAngle = 0.0;
       showStar = true;
+      starY = 2.75;
       confProgress = 0.6 + u * 0.4;
       for (const ty of world.toys) ty.mesh.visible = false;
 
@@ -445,7 +512,7 @@ async function init() {
     world.chestLidPivot.rotation.x = chestLidAngle;
     world.starGroup.visible = showStar;
     if (showStar) {
-      world.starGroup.position.set(-0.35, 2.75 + Math.sin(t * 3.8) * 0.12, 1.05);
+      world.starGroup.position.set(-0.35, starY + Math.sin(t * 3.8) * 0.12, 1.05);
       // Gentle playful front-facing sway so the 5-point star silhouette always shines clearly!
       world.starMesh.rotation.y = Math.sin(t * 2.2) * 0.42;
       world.starMesh.rotation.z = Math.sin(t * 3.1) * 0.14;

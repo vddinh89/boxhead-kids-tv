@@ -67,15 +67,17 @@ def render_smoke(tl: dict, smoke_dir: Path, port: int):
     bd = A["branchB"]["end"] - A["branchB"]["start"]
     ad = A["branchA"]["end"] - A["branchA"]["start"]
     shots = [
-        ("01_hook.png", A["hook"]["start"] + 1.5, "main"),
-        ("02_dilemma.png", A["choice"]["start"] - 1.2, "main"),
-        ("03_choice_overlay.png", A["choice"]["countdownStart"] + 1.4, "main"),
-        ("04_branchB_boing.png", A["branchB"]["start"] + bd * 0.43, "main"),
-        ("05_branchB_mess.png", A["branchB"]["start"] + bd * 0.80, "main"),
-        ("06_branchA_tidy.png", A["branchA"]["start"] + ad * 0.35, "main"),
-        ("07_branchA_star.png", A["branchA"]["start"] + ad * 0.82, "main"),
-        ("08_takeaway.png", A["takeaway"]["start"] + 1.8, "main"),
-        ("09_clip1_endscreen.png", tl["clip1EndScreen"]["holdStart"] + 2.5, "endscreen"),
+        ("01_intro.png", A["hook"]["start"] + 1.8, "main"),
+        ("02_hook.png", A["hook"]["start"] + (A["choice"]["start"] - A["hook"]["start"]) * 0.48, "main"),
+        ("03_dilemma.png", A["choice"]["start"] - 1.2, "main"),
+        ("04_choice_overlay.png", A["choice"]["countdownStart"] + 1.4, "main"),
+        ("05_branchB_boing.png", A["branchB"]["start"] + bd * 0.34, "main"),
+        ("06_branchB_lesson.png", A["branchB"]["start"] + bd * 0.78, "main"),
+        ("07_branchA_tidy.png", A["branchA"]["start"] + ad * 0.30, "main"),
+        ("08_branchA_star.png", A["branchA"]["start"] + ad * 0.78, "main"),
+        ("09_moral_card.png", A["moral"]["start"] + (A["moral"]["end"] - A["moral"]["start"]) * 0.45, "main"),
+        ("10_takeaway.png", A["takeaway"]["start"] + 1.8, "main"),
+        ("11_clip1_endscreen.png", tl["clip1EndScreen"]["holdStart"] + 2.5, "endscreen"),
     ]
     with sync_playwright() as p:
         browser, page, errors = open_page(p, port)

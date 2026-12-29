@@ -109,51 +109,68 @@ async def main() -> None:
     rate = plan.get("rate", "+2%")
     pitch = plan.get("pitch", "+4Hz")
 
-    order = ["hook", "dilemma", "choice_prompt", "branch_b", "branch_a", "takeaway"]
+    order = [
+        "intro", "hook", "dilemma", "choice_prompt",
+        "branch_b", "branch_b_lesson",
+        "branch_a", "branch_a_reward",
+        "moral", "takeaway",
+    ]
+    active_order = [k for k in order if k in ep["lines"]]
     durs = {}
     wavs = {}
-    for key in order:
+    for key in active_order:
         mp3 = tts_dir / f"{key}.mp3"
         wav = tts_dir / f"{key}.wav"
         await synth_one(ep["lines"][key]["text"], voice, rate, pitch, mp3)
         durs[key] = convert_trim(mp3, wav)
         wavs[key] = str(wav.relative_to(ROOT))
-        print(f"  {key:14s} ({voice}): {durs[key]:.3f}s")
+        print(f"  {key:16s} ({voice}): {durs[key]:.3f}s")
 
-    # Compute crisp interactive episode acts (24 fps)
+    # Compute rich interactive episode acts (24 fps, ~75-85s full with moral closing)
     hook_start = 0.0
-    hook_vo_start = 0.45
-    dilemma_vo_start = round(hook_vo_start + durs["hook"] + 0.42, 3)
-    choice_start = round(max(9.2, dilemma_vo_start + durs["dilemma"] + 0.65), 3)
+    cur = 0.55
+    starts = {}
+    if "intro" in durs:
+        starts["intro"] = round(cur, 3)
+        cur = starts["intro"] + durs["intro"] + 0.55
+    starts["hook"] = round(cur, 3)
+    cur = starts["hook"] + durs["hook"] + 0.50
+    starts["dilemma"] = round(cur, 3)
+    choice_start = round(max(14.5 if "intro" in durs else 9.2, starts["dilemma"] + durs["dilemma"] + 0.85), 3)
 
-    choice_vo_start = round(choice_start + 0.25, 3)
-    countdown_start = round(max(choice_start + 1.8, choice_vo_start + durs["choice_prompt"] + 0.10), 3)
+    starts["choice_prompt"] = round(choice_start + 0.30, 3)
+    countdown_start = round(max(choice_start + 2.0, starts["choice_prompt"] + durs["choice_prompt"] + 0.15), 3)
     branch_b_start = round(countdown_start + 5.15, 3)
 
-    b_vo_start = round(branch_b_start + 0.45, 3)
-    branch_a_start = round(max(branch_b_start + 8.0, b_vo_start + durs["branch_b"] + 1.40), 3)
+    starts["branch_b"] = round(branch_b_start + 0.50, 3)
+    b_end_vo = starts["branch_b"] + durs["branch_b"]
+    if "branch_b_lesson" in durs:
+        starts["branch_b_lesson"] = round(b_end_vo + 0.55, 3)
+        b_end_vo = starts["branch_b_lesson"] + durs["branch_b_lesson"]
+    branch_a_start = round(max(branch_b_start + (12.0 if "branch_b_lesson" in durs else 8.0), b_end_vo + 1.35), 3)
 
-    a_vo_start = round(branch_a_start + 0.55, 3)
-    takeaway_start = round(max(branch_a_start + 9.0, a_vo_start + durs["branch_a"] + 1.45), 3)
+    starts["branch_a"] = round(branch_a_start + 0.55, 3)
+    a_end_vo = starts["branch_a"] + durs["branch_a"]
+    if "branch_a_reward" in durs:
+        starts["branch_a_reward"] = round(a_end_vo + 0.55, 3)
+        a_end_vo = starts["branch_a_reward"] + durs["branch_a_reward"]
+    moral_start = round(max(branch_a_start + (13.0 if "branch_a_reward" in durs else 9.0), a_end_vo + 1.45), 3)
 
-    take_vo_start = round(takeaway_start + 0.40, 3)
-    total_dur = round(max(takeaway_start + 4.4, take_vo_start + durs["takeaway"] + 1.15), 3)
+    if "moral" in durs:
+        starts["moral"] = round(moral_start + 0.55, 3)
+        takeaway_start = round(max(moral_start + 11.0, starts["moral"] + durs["moral"] + 1.25), 3)
+    else:
+        takeaway_start = moral_start
+
+    starts["takeaway"] = round(takeaway_start + 0.45, 3)
+    total_dur = round(max(takeaway_start + 6.5, starts["takeaway"] + durs["takeaway"] + 1.40), 3)
 
     clip1_join = round(branch_b_start - 0.40, 3)  # just before Full MP4 fades out #choice-overlay at branch_b_start - 0.35
     clip1_total_dur = round(max(27.0, branch_b_start + 8.5), 3)  # guaranteed >= 27.0s (> 25.0s YouTube End Screen minimum; >= 8.5s End Screen hold)
 
-    starts = {
-        "hook": hook_vo_start,
-        "dilemma": dilemma_vo_start,
-        "choice_prompt": choice_vo_start,
-        "branch_b": b_vo_start,
-        "branch_a": a_vo_start,
-        "takeaway": take_vo_start,
-    }
-
     vo_lines = []
     captions = []
-    for key in order:
+    for key in active_order:
         st = starts[key]
         du = round(durs[key], 3)
         vo_lines.append({
@@ -190,6 +207,7 @@ async def main() -> None:
         "branchBLabel": ep["branchBLabel"],
         "branchALabel": ep["branchALabel"],
         "badgeTitle": ep["badgeTitle"],
+        "moralSummary": ep.get("moralSummary", ep["badgeTitle"]),
         "fps": 24,
         "width": 1280,
         "height": 720,
@@ -208,7 +226,8 @@ async def main() -> None:
             "hook": {"start": hook_start, "end": choice_start},
             "choice": {"start": choice_start, "countdownStart": countdown_start, "end": branch_b_start},
             "branchB": {"start": branch_b_start, "end": branch_a_start},
-            "branchA": {"start": branch_a_start, "end": takeaway_start},
+            "branchA": {"start": branch_a_start, "end": moral_start},
+            "moral": {"start": moral_start, "end": takeaway_start},
             "takeaway": {"start": takeaway_start, "end": total_dur},
         },
         "vo": vo_lines,

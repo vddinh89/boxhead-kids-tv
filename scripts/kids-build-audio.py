@@ -147,9 +147,10 @@ def main() -> None:
     bark1 = load_f32(BASE_AUDIO / "dog_bark_1.wav", channels=1)
     bark2 = load_f32(BASE_AUDIO / "dog_bark_2.wav", channels=1)
 
-    # Cute puppy barks in hook & celebration
-    place_add(mix, bark1, A["hook"]["start"] + 2.6, gain=0.14, pan=-0.2)
-    place_add(mix, bark2, A["branchA"]["start"] + 0.72 * (A["branchA"]["end"] - A["branchA"]["start"]), gain=0.15, pan=0.25)
+    # Cute puppy barks in intro/hook & takeaway celebration
+    place_add(mix, bark1, A["hook"]["start"] + 1.8, gain=0.13, pan=-0.2)
+    place_add(mix, bark1, A["choice"]["start"] - 2.4, gain=0.14, pan=-0.15)
+    place_add(mix, bark2, A["takeaway"]["start"] + 0.8, gain=0.14, pan=0.25)
 
     # 5 crisp countdown ticks during Act 2 Choice Screen
     cd0 = A["choice"]["countdownStart"]
@@ -159,16 +160,20 @@ def main() -> None:
 
     # Funny Branch B cartoon BOING & squeak!
     bd = A["branchB"]["end"] - A["branchB"]["start"]
-    place_add(mix, boing[:int(1.2 * SR)], A["branchB"]["start"] + bd * 0.30, gain=0.28, pan=-0.1)
-    place_add(mix, squeak, A["branchB"]["start"] + bd * 0.62, gain=0.24, pan=0.25)
-    place_add(mix, drop, A["branchB"]["start"] + bd * 0.66, gain=0.26, pan=0.1)
+    place_add(mix, boing[:int(1.2 * SR)], A["branchB"]["start"] + bd * 0.24, gain=0.28, pan=-0.1)
+    place_add(mix, squeak, A["branchB"]["start"] + bd * 0.46, gain=0.24, pan=0.25)
+    place_add(mix, drop, A["branchB"]["start"] + bd * 0.50, gain=0.26, pan=0.1)
 
     # Cheerful Branch A toy-tidy pops + star victory fanfare!
     ad = A["branchA"]["end"] - A["branchA"]["start"]
     for i in range(10):
-        place_add(mix, drop, A["branchA"]["start"] + ad * (0.08 + i * 0.052), gain=0.18, pan=-0.35 + i * 0.07)
-    place_add(mix, confirm, A["branchA"]["start"] + ad * 0.68, gain=0.36, pan=0.0)
-    place_add(mix, synth_star_fanfare(), A["branchA"]["start"] + ad * 0.68, gain=0.72, pan=0.0)
+        place_add(mix, drop, A["branchA"]["start"] + ad * (0.06 + i * 0.044), gain=0.18, pan=-0.35 + i * 0.07)
+    place_add(mix, confirm, A["branchA"]["start"] + ad * 0.58, gain=0.36, pan=0.0)
+    place_add(mix, synth_star_fanfare(), A["branchA"]["start"] + ad * 0.58, gain=0.72, pan=0.0)
+
+    # Warm gentle chime entering Moral closing ("Bài học hôm nay")
+    if A.get("moral") and A["moral"]["end"] > A["moral"]["start"]:
+        place_add(mix, confirm, A["moral"]["start"] + 0.25, gain=0.22, pan=0.0)
 
     # Soft peak ceiling (<= -1.2 dBFS)
     def apply_limiter(arr: np.ndarray) -> tuple[np.ndarray, float]:
@@ -196,7 +201,7 @@ def main() -> None:
 
     reps_c1 = int(np.ceil(n_c1 / len(bgm_raw)))
     bgm_c1 = np.tile(bgm_raw, (reps_c1, 1))[:n_c1].copy()
-    vo_c1 = [v for v in tl["vo"] if v["id"] in ("hook", "dilemma", "choice_prompt")]
+    vo_c1 = [v for v in tl["vo"] if v["id"] in ("intro", "hook", "dilemma", "choice_prompt")]
     duck_c1 = build_duck_env(n_c1, vo_c1, base=0.25, duck=0.105, fade_s=0.30)
     fi_c1 = np.clip(t_c1 / 0.8, 0.0, 1.0)
     fo_c1 = np.clip((clip1_total_dur - t_c1) / 1.0, 0.0, 1.0)
@@ -209,7 +214,8 @@ def main() -> None:
         gain = np.clip(0.20 / rms, 0.55, 1.85)
         place_add(mix_c1, clip, v["start"], gain=gain, pan=0.0)
 
-    place_add(mix_c1, bark1, A["hook"]["start"] + 2.6, gain=0.14, pan=-0.2)
+    place_add(mix_c1, bark1, A["hook"]["start"] + 1.8, gain=0.13, pan=-0.2)
+    place_add(mix_c1, bark1, A["choice"]["start"] - 2.4, gain=0.14, pan=-0.15)
     for s in range(5):
         place_add(mix_c1, pluck, cd0 + s, gain=0.34, pan=0.0)
     place_add(mix_c1, bong, cd0 + 5.0, gain=0.36, pan=0.0)
