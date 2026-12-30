@@ -48,7 +48,7 @@
     }
     screen = name;
     ui.textContent = '';
-    ui.className = stage ? 'overlay' : '';
+    ui.className = name === 'playing' ? 'playing' : (stage ? 'overlay' : '');
     if (title) add('h1', title);
     if (hint) add('p', hint);
   }
@@ -245,7 +245,7 @@
     home();
   }
   if (window.bundled) start(window.bundled);
-  else fetch('../catalog.json').then(r => r.json()).then(start).catch(() => {
+  else fetch('../catalog.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(start).catch(() => {
     page('error','Không tải được danh sách tập');
     button('Thử lại',() => location.reload(),ui,true);
   });
