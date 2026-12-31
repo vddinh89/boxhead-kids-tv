@@ -77,12 +77,7 @@ try {
     await press('1');
     await finish('branch_a');
     await see('SIÊU SAO');
-    await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 461 })));
-    await see('★ 1 / 15');
-    await page.reload();
-    await see('★ 1 / 15');
-    await press('ArrowRight');
-    await see('Chiếc Tivi Bí Thuật');
+    await see('Tập tiếp theo');
     await press('Enter');
     await page.waitForFunction(() => {
       const v = document.querySelector('video');
@@ -91,6 +86,9 @@ try {
     await assertPlayingTransparent();
     await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 461 })));
     await see('Chiếc Tivi Bí Thuật');
+    await see('★ 1 / 15');
+    await page.reload();
+    await see('★ 1 / 15');
     await press('ArrowUp');
     await press('Enter');
     await press('ArrowRight');
@@ -109,6 +107,49 @@ try {
     await page.close();
     console.log('Passed', url);
   }
+
+  // Test bundled LG webOS IPK remote-catalog sync (offline Ep 1 + remote HTTPS Ep 2)
+  const ipkPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  ipkPage.setDefaultTimeout(5000);
+  const ipkErrors = [];
+  ipkPage.on('pageerror', e => ipkErrors.push(e.message));
+  const bundledOnlyEp1 = {
+    schemaVersion: 1,
+    seriesTitle: catalog.seriesTitle,
+    episodes: catalog.episodes.map(e => e.episode === 1
+      ? Object.assign({}, e, { playable: true })
+      : Object.assign({}, e, { playable: false, thumbUrl: '', introSource: '', branchASource: '', branchBSource: '' }))
+  };
+  const remoteEp2 = {
+    schemaVersion: 1,
+    seriesTitle: catalog.seriesTitle,
+    episodes: catalog.episodes.map(e => e.episode === 2
+      ? Object.assign({}, e, {
+          playable: true,
+          thumbUrl: 'https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-02/thumbnail.jpg',
+          introSource: 'https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-02/intro.mp4',
+          branchASource: 'https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-02/branch_a.mp4',
+          branchBSource: 'https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-02/branch_b.mp4'
+        })
+      : e)
+  };
+  await ipkPage.route('https://vddinh89.github.io/boxhead-kids-tv/catalog.json', route =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(remoteEp2) })
+  );
+  await ipkPage.addInitScript(({ bundled, cached }) => {
+    window.bundled = bundled;
+    localStorage.setItem('boxhead-catalog-v1', JSON.stringify(cached));
+  }, { bundled: bundledOnlyEp1, cached: remoteEp2 });
+  await ipkPage.goto(base + '/tv/index.html');
+  await ipkPage.getByText('2/15 tập sẵn sàng', { exact: false }).waitFor();
+  await ipkPage.keyboard.press('ArrowRight');
+  await ipkPage.getByText('Chiếc Tivi Bí Thuật', { exact: false }).waitFor();
+  await ipkPage.getByText('Xem ngay', { exact: false }).waitFor();
+  const thumbSrc = await ipkPage.locator('img').first().getAttribute('src');
+  assert.equal(thumbSrc, 'https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-02/thumbnail.jpg');
+  assert.deepEqual(ipkErrors, []);
+  await ipkPage.close();
+  console.log('Passed bundled IPK remote-sync test');
 } finally {
   server.close();
   await browser.close();

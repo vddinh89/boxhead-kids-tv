@@ -9,7 +9,11 @@
   try { Object.assign(data, JSON.parse(localStorage.getItem(key))); }
   catch (_) { persistent = false; }
 
-  let episodes, index = 0, screen, stage, activeSince, folder;
+  const remoteCatalogUrl = 'https://vddinh89.github.io/boxhead-kids-tv/catalog.json';
+  const cacheKey = 'boxhead-catalog-v1';
+  let bundledIds = new Set();
+
+  let episodes, index = 0, screen, stage, activeSince;
   function save() {
     try { localStorage.setItem(key, JSON.stringify(data)); }
     catch (_) { persistent = false; }
@@ -88,12 +92,67 @@
       ['10 phút','20 phút','30 phút','Không giới hạn'],
       i => { data.limit = limits[i]; save(); home(); }, limits.indexOf(data.limit));
   }
+  function epDir(ep) {
+    return 'episodes/tap-' + String(ep.episode).padStart(2, '0') + '/';
+  }
+  function isHttps(u) {
+    return typeof u === 'string' && u.indexOf('https://') === 0;
+  }
+  function mediaUrl(ep, file) {
+    if (!ep) return '';
+    if (!window.bundled) return '../' + epDir(ep) + file;
+    if (bundledIds.has(ep.episode)) return epDir(ep) + file;
+    if (file === 'thumbnail.jpg') return isHttps(ep.thumbUrl) ? ep.thumbUrl : '';
+    if (file === 'intro.mp4') return isHttps(ep.introSource) ? ep.introSource : '';
+    if (file === 'branch_a.mp4') return isHttps(ep.branchASource) ? ep.branchASource : '';
+    if (file === 'branch_b.mp4') return isHttps(ep.branchBSource) ? ep.branchBSource : '';
+    return '';
+  }
+  function mergeCatalog(baseEps, remoteEps) {
+    const map = new Map();
+    if (Array.isArray(baseEps)) {
+      baseEps.forEach(e => {
+        if (e && Number.isInteger(e.episode) && e.episode > 0) map.set(e.episode, Object.assign({}, e));
+      });
+    }
+    if (Array.isArray(remoteEps)) {
+      remoteEps.forEach(r => {
+        if (!r || !Number.isInteger(r.episode) || r.episode <= 0) return;
+        const base = map.get(r.episode);
+        if (bundledIds.has(r.episode) && base) {
+          map.set(r.episode, Object.assign({}, base, {
+            title: r.title || base.title,
+            habit: r.habit || base.habit,
+            moralSummary: r.moralSummary || base.moralSummary,
+            badgeTitle: r.badgeTitle || base.badgeTitle,
+            choiceALabel: r.choiceALabel || base.choiceALabel,
+            choiceBLabel: r.choiceBLabel || base.choiceBLabel,
+            playable: true
+          }));
+          return;
+        }
+        const intro = isHttps(r.introSource) ? r.introSource : '';
+        const brA = isHttps(r.branchASource) ? r.branchASource : '';
+        const brB = isHttps(r.branchBSource) ? r.branchBSource : '';
+        const thumb = isHttps(r.thumbUrl) ? r.thumbUrl : '';
+        const playable = !!(r.playable && intro && brA && brB);
+        map.set(r.episode, Object.assign({}, base || {}, r, {
+          thumbUrl: thumb,
+          introSource: intro,
+          branchASource: brA,
+          branchBSource: brB,
+          playable: playable
+        }));
+      });
+    }
+    return Array.from(map.values()).sort((a, b) => a.episode - b.episode);
+  }
   function home() {
     stop();
     if (!window.bundled && history.state && history.state.inside) history.back();
     page('home');
     const ep = episodes[index];
-    folder = (window.bundled ? '' : '../') + 'episodes/tap-' + String(ep.episode).padStart(2,'0') + '/';
+    const ready = episodes.filter(e => e.playable).length;
     const header = add('header','Chú Đầu Hộp & Bé Cún Vàng');
     const tools = add('div','',header);
     button(names[data.kid],profiles,tools);
@@ -101,16 +160,17 @@
     button('Phụ huynh',gate,tools);
     const section = add('section','');
     const intro = add('article','',section);
-    add('strong','Tập ' + ep.episode + '   /   ' + ep.habit,intro);
+    add('strong','Tập ' + ep.episode + ' / ' + ep.habit + '   ·   ' + ready + '/' + episodes.length + ' tập sẵn sàng',intro);
     add('h1',ep.title,intro);
     add('p',ep.moralSummary,intro);
     button(ep.playable ? '▶  Xem ngay' : 'Sắp ra mắt', () => {
       if (ep.playable) play('intro');
     },intro,true);
-    if (ep.playable) {
+    const thumb = mediaUrl(ep, 'thumbnail.jpg');
+    if (ep.playable && thumb) {
       const image = add('img','',section);
       image.alt = ep.title;
-      image.src = folder + 'thumbnail.jpg';
+      image.src = thumb;
       image.onclick = () => play('intro');
     } else add('div',ep.episode,section).className = 'poster';
     const nav = add('nav','');
@@ -165,8 +225,14 @@
   }
   function play(part) {
     stop();
+    const src = mediaUrl(episodes[index], part + '.mp4');
+    if (!src) {
+      stage = part;
+      failed();
+      return;
+    }
     stage = part;
-    video.src = folder + part + '.mp4';
+    video.src = src;
     resume();
   }
   video.onerror = failed;
@@ -194,7 +260,13 @@
         save();
       }
       page('result','★ ' + ep.badgeTitle,ep.moralSummary);
-      button('Xem lại',() => play('intro'),ui,true);
+      const nextIdx = (index + 1 < episodes.length && episodes[index + 1].playable) ? index + 1 : -1;
+      if (nextIdx >= 0) {
+        button('Tập tiếp theo  ▶', () => { index = nextIdx; play('intro'); }, ui, true);
+        button('Xem lại', () => play('intro'));
+      } else {
+        button('Xem lại', () => play('intro'), ui, true);
+      }
     }
     backButton();
   };
@@ -244,8 +316,33 @@
     save();
     home();
   }
-  if (window.bundled) start(window.bundled);
-  else fetch('../catalog.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(start).catch(() => {
+  if (window.bundled) {
+    bundledIds = new Set(window.bundled.episodes.filter(e => e.playable).map(e => e.episode));
+    let initialEps = window.bundled.episodes;
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (cached && Array.isArray(cached.episodes) && cached.episodes.length) {
+        initialEps = mergeCatalog(initialEps, cached.episodes);
+      }
+    } catch (_) {}
+    start({ episodes: initialEps });
+    if (navigator.onLine !== false && typeof fetch === 'function') {
+      fetch(remoteCatalogUrl, { cache: 'no-cache' })
+        .then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
+        .then(remote => {
+          if (!remote || !Array.isArray(remote.episodes) || !remote.episodes.length) return;
+          try { localStorage.setItem(cacheKey, JSON.stringify(remote)); } catch (_) {}
+          const currentEp = episodes[index] ? episodes[index].episode : null;
+          episodes = mergeCatalog(window.bundled.episodes, remote.episodes);
+          if (currentEp !== null) {
+            const found = episodes.findIndex(e => e.episode === currentEp);
+            if (found >= 0) index = found;
+          }
+          if (screen === 'home') home();
+        })
+        .catch(() => {});
+    }
+  } else fetch('../catalog.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(start).catch(() => {
     page('error','Không tải được danh sách tập');
     button('Thử lại',() => location.reload(),ui,true);
   });

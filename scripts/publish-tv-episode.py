@@ -198,6 +198,17 @@ def update_catalog(repo: str, branch: str, ep_num: int | None, tl: dict | None) 
             entry["introSource"] = f"{base}/intro.mp4"
             entry["branchASource"] = f"{base}/branch_a.mp4"
             entry["branchBSource"] = f"{base}/branch_b.mp4"
+        else:
+            ep_pad = f"{num:02d}"
+            ep_assets_dir = DOCS_DIR / "episodes" / f"tap-{ep_pad}"
+            req_files = ("intro.mp4", "branch_a.mp4", "branch_b.mp4", "thumbnail.jpg")
+            if all((ep_assets_dir / name).is_file() and (ep_assets_dir / name).stat().st_size > 0 for name in req_files):
+                base = f"https://raw.githubusercontent.com/{repo}/{branch}/docs/episodes/tap-{ep_pad}"
+                entry["playable"] = True
+                entry["thumbUrl"] = f"{base}/thumbnail.jpg"
+                entry["introSource"] = f"{base}/intro.mp4"
+                entry["branchASource"] = f"{base}/branch_a.mp4"
+                entry["branchBSource"] = f"{base}/branch_b.mp4"
 
         episodes_out.append(entry)
 
@@ -220,6 +231,7 @@ def main() -> None:
     parser.add_argument("--apk", type=str, default=None, help="Path to signed APK to publish as latest")
     parser.add_argument("--repo", default="vddinh89/boxhead-kids-tv")
     parser.add_argument("--branch", default="main")
+    parser.add_argument("--remote", default="origin")
     parser.add_argument("--no-push", action="store_true")
     args = parser.parse_args()
 
@@ -265,14 +277,22 @@ def main() -> None:
         commit_parts.append(apk_path.name)
 
     if not args.no_push:
-        run(["git", "add", "docs/"], cwd=ROOT)
-        status = subprocess.check_output(["git", "status", "--porcelain", "docs/"], cwd=str(ROOT), text=True).strip()
+        stage_paths = ["docs/"]
+        plan_status = subprocess.check_output(
+            ["git", "status", "--porcelain", "episodes/series_plan.json"],
+            cwd=str(ROOT),
+            text=True,
+        ).strip()
+        if plan_status:
+            stage_paths.append("episodes/series_plan.json")
+        run(["git", "add"] + stage_paths, cwd=ROOT)
+        status = subprocess.check_output(["git", "status", "--porcelain"] + stage_paths, cwd=str(ROOT), text=True).strip()
         if not status:
-            print("No changes in docs/ to commit.")
+            print("No changes in docs/ or episodes/series_plan.json to commit.")
         else:
             msg = "Update docs/ TV feed: " + (", ".join(commit_parts) if commit_parts else "site/catalog")
             run(["git", "commit", "-m", msg], cwd=ROOT)
-            run(["git", "push", "origin", args.branch], cwd=ROOT)
+            run(["git", "push", args.remote, args.branch], cwd=ROOT)
             sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=str(ROOT), text=True).strip()
             print(f"SUCCESS: Pushed to {args.repo}@{args.branch} ({sha})")
 
