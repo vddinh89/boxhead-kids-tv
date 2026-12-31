@@ -131,7 +131,7 @@ try {
           branchASource: 'https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-02/branch_a.mp4',
           branchBSource: 'https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-02/branch_b.mp4'
         })
-      : e)
+      : (e.episode === 1 ? e : Object.assign({}, e, { playable: false, thumbUrl: '', introSource: '', branchASource: '', branchBSource: '' })))
   };
   await ipkPage.route('https://vddinh89.github.io/boxhead-kids-tv/catalog.json', route =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(remoteEp2) })

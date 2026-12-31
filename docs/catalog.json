@@ -53,12 +53,12 @@
       "choiceALabel": "📚 Mở sách khám phá trước nhé!",
       "choiceBLabel": "😴 Để mai học, chơi máy đã!",
       "bgmCredit": "Carefree — Kevin MacLeod (incompetech.com), CC BY 4.0",
-      "durationSec": 70,
-      "playable": false,
-      "thumbUrl": "",
-      "introSource": "",
-      "branchASource": "",
-      "branchBSource": ""
+      "durationSec": 69,
+      "playable": true,
+      "thumbUrl": "https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-03/thumbnail.jpg",
+      "introSource": "https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-03/intro.mp4",
+      "branchASource": "https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-03/branch_a.mp4",
+      "branchBSource": "https://raw.githubusercontent.com/vddinh89/boxhead-kids-tv/main/docs/episodes/tap-03/branch_b.mp4"
     },
     {
       "episode": 4,

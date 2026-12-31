@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { StickmanRig, DogRig } from '/src/characters.js';
 import { createKidsTextures } from './kids-textures.js';
 import { buildKidsRoom } from './kids-world.js';
@@ -27,10 +28,15 @@ async function init() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.04;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#cceeff');
+  scene.fog = new THREE.FogExp2('#dff1ff', 0.014);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.45;
+  pmrem.dispose();
   const camera = new THREE.PerspectiveCamera(44, WIDTH / HEIGHT, 0.1, 80);
 
   const tex = createKidsTextures(tl.room, tl.wallSign);
@@ -91,7 +97,7 @@ async function init() {
       const ty = world.toys[i];
       ty.mesh.visible = true;
       ty.mesh.position.set(ty.scatX, ty.scatY + Math.abs(Math.sin(wobbleT * 6 + i)) * extraBump, ty.scatZ);
-      ty.mesh.rotation.set(0, ty.rotY, 0);
+      ty.mesh.rotation.set(ty.scatRotX || 0, ty.rotY, ty.scatRotZ || 0);
     }
   }
 
@@ -347,7 +353,11 @@ async function init() {
             lerp(ty.scatY, ty.bY, fu) + (1 - fu) * Math.sin(fu * Math.PI) * 0.9,
             lerp(ty.scatZ, ty.bZ, fu)
           );
-          ty.mesh.rotation.set(fu * 0.3, ty.rotY + fu * 0.8, fu * 0.2);
+          ty.mesh.rotation.set(
+            lerp(ty.scatRotX || 0, (ty.bRotX || 0) + (ty.bRotZ ? 0 : 0.04 * Math.sin(i)), fu),
+            ty.rotY + fu * (ty.bRotZ ? 0.5 : 0.25),
+            lerp(ty.scatRotZ || 0, (ty.bRotZ || 0) + (ty.bRotZ ? 0 : 0.04 * Math.cos(i * 1.7)), fu)
+          );
         }
         stickman.root.position.set(-0.2, 0, 0.85);
         stickman.root.rotation.set(0, Math.PI, 0);
@@ -397,7 +407,7 @@ async function init() {
         if (u < tStart) {
           ty.mesh.visible = true;
           ty.mesh.position.set(ty.scatX, ty.scatY, ty.scatZ);
-          ty.mesh.rotation.set(0, ty.rotY, 0);
+          ty.mesh.rotation.set(ty.scatRotX || 0, ty.rotY, ty.scatRotZ || 0);
         } else if (u < tEnd) {
           const pu = (u - tStart) / (tEnd - tStart);
           ty.mesh.visible = true;
