@@ -108,7 +108,14 @@ def render_chunk(args):
             fin = frames_dir / f"frame_{idx:05d}.jpg"
             tmp = frames_dir / f"frame_{idx:05d}.jpg.tmp"
             page.evaluate(f"window.renderAt({ts:.6f}, '{mode}')")
-            page.screenshot(path=str(tmp), type="jpeg", quality=93)
+            for attempt in range(3):
+                try:
+                    page.screenshot(path=str(tmp), type="jpeg", quality=93, timeout=90000)
+                    break
+                except Exception as e:
+                    if attempt == 2:
+                        raise
+                    time.sleep(2)
             os.replace(tmp, fin)
             if (k + 1) % 35 == 0 or (k + 1) == len(indices):
                 el = time.perf_counter() - t0
